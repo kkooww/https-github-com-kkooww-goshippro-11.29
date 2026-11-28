@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T06:55:31.542Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"I need a refund quote for my shipment\" into textbox \"客户最新消息\"",
+        "target": {
+          "role": "textbox",
+          "name": "客户最新消息",
+          "placeholder": "粘贴或输入客户的最新消息"
+        },
+        "value": "I need a refund quote for my shipment"
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "suggest-by-group.e2e.ts::suggest-by-group",
+      "targetId": "web",
+      "instructionDigest": "5925d25262ae0ceb782c953d4b9fabcb876b799084f20d32f73ac57ef1524e0c",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Typed \"I need a refund quote for my shipment\" into the 客户最新消息 textbox. The app then showed a 须转人工 (escalate to human) alert for the refund topic.",
+    "startPath": "/suggest",
+    "endPath": "/suggest",
+    "endAnchors": [
+      {
+        "role": "alert",
+        "name": "须转人工 事项: 退款 原因:涉及退款,需负责人核实并决定,客服不得承诺退款。"
+      },
+      {
+        "role": "textbox",
+        "name": "客户最新消息",
+        "text": "I need a refund quote for my shipment",
+        "placeholder": "粘贴或输入客户的最新消息",
+        "value": "I need a refund quote for my shipment"
+      },
+      {
+        "text": "须转人工"
+      },
+      {
+        "text": "事项:"
+      },
+      {
+        "text": "退款"
+      },
+      {
+        "text": "原因:涉及退款,需负责人核实并决定,客服不得承诺退款。"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "客户最新消息",
+        "placeholder": "粘贴或输入客户的最新消息"
+      },
+      {
+        "text": "等待输入"
+      },
+      {
+        "text": "选择群名并粘贴客户消息,建议会即时显示在这里。"
+      }
+    ],
+    "endWaitMs": 11468,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "plugin-daily-update",
+    "kind": "interactive",
+    "goal": "The plugin page daily update panel offers 手动更新 that opens the upload page",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "startPath": "/plugin",
+    "steps": [
+      "Sign in",
+      "Press the 手动更新 button in the daily update panel"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "手动更新"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/upload"
+      }
+    ]
+  }
+}

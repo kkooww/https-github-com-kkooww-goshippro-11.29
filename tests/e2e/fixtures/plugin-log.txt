@@ -1,0 +1,1 @@
+{"formatVersion":1,"exportedAt":"2026-11-27T06:00:00.000Z","records":[{"id":"r1","occurredAt":"2026-11-27T05:00:00.000Z","groupName":"Rivera Shipping","scenarioId":"s1","topic":"delay","suggestionId":"o1","suggestionText":"Hello, we will check the status.","finalText":"Hello, we are checking the status now."}]}

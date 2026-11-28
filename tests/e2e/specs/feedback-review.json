@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "feedback-review",
+    "kind": "interactive",
+    "goal": "Import a plugin log file and see the original versus edited text",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open 选择与修改记录 from the sidebar",
+      "Upload fixtures/plugin-log.txt to the log file input",
+      "Press 确认导入"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "处理方案中心"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/feedback"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "确认导入"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "we are checking the status now"
+      }
+    ],
+    "fixtures": [
+      {
+        "kind": "txt",
+        "name": "plugin-log.txt",
+        "text": "{\"formatVersion\":1,\"exportedAt\":\"2026-11-27T06:00:00.000Z\",\"records\":[{\"id\":\"r1\",\"occurredAt\":\"2026-11-27T05:00:00.000Z\",\"groupName\":\"Rivera Shipping\",\"scenarioId\":\"s1\",\"topic\":\"delay\",\"suggestionId\":\"o1\",\"suggestionText\":\"Hello, we will check the status.\",\"finalText\":\"Hello, we are checking the status now.\"}]}"
+      }
+    ]
+  }
+}

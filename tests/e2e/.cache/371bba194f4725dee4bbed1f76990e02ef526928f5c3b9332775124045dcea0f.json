@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T06:55:31.540Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"Rivera Shipping Rivera\" in \"Rivera Shipping\"",
+        "target": {
+          "role": "button",
+          "name": "Rivera Shipping Rivera",
+          "within": "Rivera Shipping"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "suggest-by-group.e2e.ts::suggest-by-group",
+      "targetId": "web",
+      "instructionDigest": "53a7cd2fe5bb4ef442366da4221c48bf521c79e324805e1ad6ddef38f4811562",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Selected Rivera Shipping; the 群名 textbox now shows \"Rivera Shipping\" and the other groups are filtered out.",
+    "startPath": "/suggest",
+    "endPath": "/suggest",
+    "endAnchors": [
+      {
+        "role": "textbox",
+        "name": "群名",
+        "placeholder": "搜索或输入群名",
+        "value": "Rivera Shipping"
+      },
+      {
+        "role": "button",
+        "name": "Rivera Shipping Rivera",
+        "states": [
+          "pressed"
+        ]
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "textbox",
+        "name": "群名",
+        "placeholder": "搜索或输入群名"
+      },
+      {
+        "text": "Alpha Group"
+      },
+      {
+        "text": "Acme"
+      },
+      {
+        "text": "Beta Group"
+      },
+      {
+        "text": "Globex"
+      },
+      {
+        "role": "button",
+        "name": "Rivera Shipping Rivera"
+      },
+      {
+        "role": "listitem",
+        "name": "Alpha Group Acme"
+      },
+      {
+        "role": "button",
+        "name": "Alpha Group Acme"
+      }
+    ],
+    "endWaitMs": 11337,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

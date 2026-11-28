@@ -1,0 +1,76 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T07:01:55.214Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "upload",
+        "summary": "upload \"fixtures/plugin-log.txt\" to button \"选择记录文件\"",
+        "target": {
+          "role": "button",
+          "name": "选择记录文件"
+        },
+        "paths": [
+          "fixtures/plugin-log.txt"
+        ]
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "feedback-review.e2e.ts::feedback-review",
+      "targetId": "web",
+      "instructionDigest": "17f9529174dd50c606769f4f4018665ccd8ced488b85b3b822a50edc65df54e1",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "Uploaded fixtures/plugin-log.txt; the page shows \"plugin-log.txt\", \"共 1 条记录待导入\", and 取消 and 确认导入 buttons. I did not press 确认导入.",
+    "startPath": "/feedback",
+    "endPath": "/feedback",
+    "endAnchors": [
+      {
+        "role": "button",
+        "name": "选择记录文件",
+        "value": "C:\\fakepath\\plugin-log.txt"
+      },
+      {
+        "text": "plugin-log.txt"
+      },
+      {
+        "text": "共 1 条记录待导入。已导入过的记录会被跳过。"
+      },
+      {
+        "role": "button",
+        "name": "取消"
+      },
+      {
+        "role": "button",
+        "name": "确认导入"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "button",
+        "name": "选择记录文件"
+      }
+    ],
+    "endWaitMs": 11562,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

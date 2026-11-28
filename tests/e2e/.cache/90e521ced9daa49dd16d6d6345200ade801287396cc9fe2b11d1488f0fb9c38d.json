@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T06:55:31.539Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"按群名建议\"",
+        "target": {
+          "role": "link",
+          "name": "按群名建议"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "suggest-by-group.e2e.ts::suggest-by-group",
+      "targetId": "web",
+      "instructionDigest": "ff82c713b185501c12e1a338ed49874b3c98c53349f77b0adaf1b7d11ceba6b3",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "已从侧边栏打开“按群名建议”(/suggest)。页面显示群名列表(Rivera Shipping、Alpha Group、Beta Group)和客户最新消息输入框。尚未选择任何群。",
+    "startPath": "/",
+    "endPath": "/suggest",
+    "endAnchors": [
+      {
+        "text": "GoShipPro / 按群名建议"
+      },
+      {
+        "role": "heading",
+        "name": "按群名建议"
+      },
+      {
+        "role": "heading",
+        "name": "群名与客户消息"
+      },
+      {
+        "text": "群名"
+      },
+      {
+        "role": "textbox",
+        "name": "群名",
+        "placeholder": "搜索或输入群名"
+      },
+      {
+        "text": "Rivera Shipping"
+      },
+      {
+        "text": "Rivera"
+      },
+      {
+        "text": "Alpha Group"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "role": "heading",
+        "name": "流水线步骤"
+      },
+      {
+        "text": "未开始 7 · 进行中 0 · 部分完成 0 · 已完成 0"
+      },
+      {
+        "text": "上传并解析 CSV"
+      },
+      {
+        "text": "已解析 0/13 份数据表,消息 0 条"
+      },
+      {
+        "text": "未开始"
+      }
+    ],
+    "endWaitMs": 11715,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

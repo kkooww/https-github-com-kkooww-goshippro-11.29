@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "suggest-by-group",
+    "kind": "interactive",
+    "goal": "Pick a mapped group and see must-transfer for a quote request",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open 按群名建议 from the sidebar",
+      "Select the group Rivera Shipping",
+      "Enter the customer message I need a refund quote for my shipment"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "处理方案中心"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/suggest"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Rivera Shipping"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "须转人工"
+      }
+    ]
+  }
+}

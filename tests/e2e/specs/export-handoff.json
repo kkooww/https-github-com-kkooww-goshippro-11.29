@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "export-handoff",
+    "kind": "interactive",
+    "goal": "Open the export and handoff page and see the de-identified package notice",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the 导出与交接 page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "GoShipPro"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "下载完整交接包"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "按表导出(已脱敏)"
+      }
+    ]
+  }
+}

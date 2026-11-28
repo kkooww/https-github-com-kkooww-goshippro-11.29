@@ -1,0 +1,55 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-28T17:57:15.297Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"导出插件知识包\"",
+        "target": {
+          "role": "button",
+          "name": "导出插件知识包"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "plugin-export.e2e.ts::plugin-export",
+      "targetId": "web",
+      "instructionDigest": "b91385312f43afd3c4cc5bd338fd8ca3cea1a6016a7d42a5508d9d2a5307984b",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "Pressed 导出插件知识包; toast shows \"知识包 20261128-1757 已下载并记录(0 个已批准选项)\".",
+    "startPath": "/plugin",
+    "endPath": "/plugin",
+    "endAnchors": [
+      {
+        "text": "知识包 20261128-1757 已下载并记录(0 个已批准选项)"
+      },
+      {
+        "role": "listitem",
+        "name": "知识包 20261128-1757 已下载并记录(0 个已批准选项)"
+      }
+    ],
+    "endWaitMs": 13497,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

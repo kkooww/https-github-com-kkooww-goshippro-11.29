@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "home-guide-and-update",
+    "kind": "interactive",
+    "goal": "Signed-in member sees the start guide on the home page and the 手动更新 button opens the upload page",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press the 手动更新 button on the home page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "如何打开并开始使用"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/upload"
+      }
+    ]
+  }
+}

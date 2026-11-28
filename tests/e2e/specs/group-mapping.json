@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "group-mapping",
+    "kind": "interactive",
+    "goal": "Add and batch import group to customer mappings and find them after a reload",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open 群名对应表 from the sidebar",
+      "Add a mapping with group name Rivera Shipping and customer Rivera and press the add button",
+      "Paste the lines Alpha Group,Acme and Beta Group,Globex into the batch import box and press the import button",
+      "Reload the page",
+      "Open 群名对应表 from the sidebar"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "处理方案中心"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/groups"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "Rivera Shipping"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "Alpha Group"
+      },
+      {
+        "afterStep": 4,
+        "expectText": "处理方案中心"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Rivera Shipping"
+      },
+      {
+        "afterStep": 5,
+        "expectText": "Alpha Group"
+      }
+    ]
+  }
+}

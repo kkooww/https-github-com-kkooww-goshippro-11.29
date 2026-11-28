@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T06:54:46.315Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"群名对应表\"",
+        "target": {
+          "role": "link",
+          "name": "群名对应表"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "group-mapping.e2e.ts::group-mapping",
+      "targetId": "web",
+      "instructionDigest": "691bdd20ffa1438f62742f96f959745a9d7e8b3245a01e2e0e2fe01693a3d1f1",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "已从侧边栏打开群名对应表(/groups),页面显示“对应关系(0)”和“添加对应关系”表单(群名、客户、添加对应按钮)。",
+    "startPath": "/",
+    "endPath": "/groups",
+    "endAnchors": [
+      {
+        "role": "alert",
+        "name": "没有对应关系的群,插件不会给出建议 知识包只包含这里登记过的群。群名对不上客户的群不会进入知识包,Chrome 插件在这些群里不显示任何建议。一个群名只能对应一个客户。"
+      },
+      {
+        "text": "GoShipPro / 群名对应表"
+      },
+      {
+        "role": "heading",
+        "name": "群名对应表"
+      },
+      {
+        "text": "没有对应关系的群,插件不会给出建议"
+      },
+      {
+        "text": "知识包只包含这里登记过的群。群名对不上客户的群不会进入知识包,Chrome 插件在这些群里不显示任何建议。一个群名只能对应一个客户。"
+      },
+      {
+        "role": "heading",
+        "name": "对应关系(0)"
+      },
+      {
+        "text": "还没有群名对应关系"
+      },
+      {
+        "text": "在右侧添加第一条,或批量粘贴导入。登记后重新导出知识包,插件才会为该群显示建议。"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "role": "heading",
+        "name": "流水线步骤"
+      },
+      {
+        "text": "未开始 7 · 进行中 0 · 部分完成 0 · 已完成 0"
+      },
+      {
+        "text": "上传并解析 CSV"
+      },
+      {
+        "text": "已解析 0/13 份数据表,消息 0 条"
+      },
+      {
+        "text": "未开始"
+      }
+    ],
+    "endWaitMs": 11560,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

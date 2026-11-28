@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "plugin-export",
+    "kind": "interactive",
+    "goal": "Export the knowledge pack and download the browser plugin",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open 插件知识包 from the sidebar",
+      "Press 导出插件知识包",
+      "Press 下载浏览器插件"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "处理方案中心"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/plugin"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "chrome://extensions"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "chrome://extensions"
+      },
+      {
+        "afterStep": 3,
+        "expectText": "chrome://extensions"
+      }
+    ]
+  }
+}

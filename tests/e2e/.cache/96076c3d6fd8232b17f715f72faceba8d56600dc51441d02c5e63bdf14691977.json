@@ -1,0 +1,106 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T08:40:31.543Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"手动更新\" (2 of 2)",
+        "target": {
+          "role": "link",
+          "name": "手动更新",
+          "position": {
+            "index": 1,
+            "of": 2
+          }
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "home-guide-and-update.e2e.ts::home-guide-and-update",
+      "targetId": "web",
+      "instructionDigest": "3e80ab6dc931bb67e53f716fa9360eef185849286b48176876287b97f28982a1",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "我点了首页主内容区里的 手动更新 链接。页面跳到了 /upload,显示\"上传与数据字典\"页,上面有上传 CSV 区域。",
+    "startPath": "/",
+    "endPath": "/upload",
+    "endAnchors": [
+      {
+        "role": "alert",
+        "name": "隐藏的群客户页签是过期快照 该页签只能作为线索,不能当作现行事实,使用前需人工核对。"
+      },
+      {
+        "text": "GoShipPro / 上传与数据字典"
+      },
+      {
+        "role": "heading",
+        "name": "上传与数据字典"
+      },
+      {
+        "role": "heading",
+        "name": "上传 CSV"
+      },
+      {
+        "text": "重新上传(增量,重叠 48 小时)"
+      },
+      {
+        "text": "全量上传:发送全部数据行;重复上传同一文件时,相同的行会被识别为重复,不会新增。"
+      },
+      {
+        "text": "将 13 份 CSV 导出文件拖到此处,可一次选择多个"
+      },
+      {
+        "text": "按表头文字自动识别页签,原文件只读,不会被修改。"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "text": "每日更新 = 上传增量 CSV,在应用内审核,再重新导出知识包。"
+      },
+      {
+        "text": "如何打开并开始使用"
+      },
+      {
+        "text": "点击收起"
+      },
+      {
+        "text": "无需自建网站:直接在浏览器中打开本应用的访问链接,用 Internet Identity 登录即可使用;尚未获批的成员请等待管理员批准。"
+      },
+      {
+        "text": "登录应用"
+      }
+    ],
+    "endWaitMs": 11768,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

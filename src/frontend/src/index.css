@@ -1,0 +1,245 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/assets/fonts/DMSans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", "PingFang SC", "Hiragino Sans GB",
+      "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    --font-body: "DM Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei",
+      "Noto Sans SC", sans-serif;
+    --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+    --radius: 0.375rem;
+
+    /* Cool paper neutrals (hue 235), deep ink-teal primary */
+    --background: 0.975 0.004 235;
+    --foreground: 0.22 0.025 245;
+    --card: 0.995 0.002 235;
+    --card-foreground: 0.22 0.025 245;
+    --popover: 0.995 0.002 235;
+    --popover-foreground: 0.22 0.025 245;
+
+    --primary: 0.42 0.085 215;
+    --primary-foreground: 0.985 0.005 215;
+
+    --secondary: 0.94 0.01 235;
+    --secondary-foreground: 0.3 0.03 245;
+    --muted: 0.955 0.007 235;
+    --muted-foreground: 0.48 0.025 245;
+
+    --accent: 0.93 0.03 205;
+    --accent-foreground: 0.32 0.07 215;
+
+    --destructive: 0.52 0.2 25;
+    --destructive-foreground: 0.985 0.005 25;
+
+    --success: 0.5 0.12 155;
+    --success-foreground: 0.985 0.005 155;
+    --warning: 0.8 0.15 80;
+    --warning-foreground: 0.28 0.06 70;
+
+    /* Extra semantic: info (pending review / neutral state) */
+    --info: 0.52 0.13 255;
+    --info-foreground: 0.985 0.005 255;
+
+    --border: 0.9 0.008 235;
+    --input: 0.88 0.01 235;
+    --ring: 0.52 0.1 215;
+
+    --chart-1: 0.5 0.1 215;
+    --chart-2: 0.55 0.12 155;
+    --chart-3: 0.72 0.15 80;
+    --chart-4: 0.55 0.19 25;
+    --chart-5: 0.55 0.13 285;
+
+    /* Dark ink sidebar */
+    --sidebar: 0.24 0.035 245;
+    --sidebar-foreground: 0.9 0.012 235;
+    --sidebar-primary: 0.78 0.1 200;
+    --sidebar-primary-foreground: 0.2 0.04 245;
+    --sidebar-accent: 0.3 0.04 245;
+    --sidebar-accent-foreground: 0.97 0.005 235;
+    --sidebar-border: 0.32 0.035 245;
+    --sidebar-ring: 0.78 0.1 200;
+
+    --shadow-color: 245 0.04 245;
+  }
+
+  .dark {
+    --background: 0.18 0.02 245;
+    --foreground: 0.93 0.01 235;
+    --card: 0.22 0.025 245;
+    --card-foreground: 0.93 0.01 235;
+    --popover: 0.25 0.028 245;
+    --popover-foreground: 0.93 0.01 235;
+
+    --primary: 0.76 0.1 205;
+    --primary-foreground: 0.18 0.03 245;
+
+    --secondary: 0.27 0.028 245;
+    --secondary-foreground: 0.88 0.012 235;
+    --muted: 0.26 0.025 245;
+    --muted-foreground: 0.68 0.02 240;
+
+    --accent: 0.32 0.05 215;
+    --accent-foreground: 0.92 0.04 205;
+
+    --destructive: 0.68 0.17 22;
+    --destructive-foreground: 0.18 0.03 25;
+
+    --success: 0.72 0.14 155;
+    --success-foreground: 0.18 0.03 155;
+    --warning: 0.82 0.14 82;
+    --warning-foreground: 0.2 0.04 75;
+
+    --info: 0.72 0.12 250;
+    --info-foreground: 0.18 0.03 255;
+
+    --border: 0.32 0.025 245;
+    --input: 0.34 0.028 245;
+    --ring: 0.76 0.1 205;
+
+    --chart-1: 0.76 0.1 205;
+    --chart-2: 0.72 0.14 155;
+    --chart-3: 0.82 0.14 82;
+    --chart-4: 0.68 0.17 22;
+    --chart-5: 0.72 0.12 285;
+
+    --sidebar: 0.15 0.025 245;
+    --sidebar-foreground: 0.9 0.012 235;
+    --sidebar-primary: 0.78 0.1 200;
+    --sidebar-primary-foreground: 0.18 0.03 245;
+    --sidebar-accent: 0.25 0.03 245;
+    --sidebar-accent-foreground: 0.97 0.005 235;
+    --sidebar-border: 0.28 0.03 245;
+    --sidebar-ring: 0.78 0.1 200;
+  }
+
+  * {
+    @apply border-border;
+  }
+  html {
+    font-size: 15px;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: "tnum" 1, "cv11" 1;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition-property: color, background-color, border-color,
+      text-decoration-color, fill, stroke, outline-color, opacity, box-shadow,
+      transform, filter, backdrop-filter;
+    transition-duration: 0.3s;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Tabular numbers for dense data */
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+
+  /* Dense data table helpers */
+  .table-dense th {
+    @apply bg-muted text-muted-foreground text-xs font-semibold uppercase tracking-wider px-3 py-2 text-left whitespace-nowrap;
+  }
+  .table-dense td {
+    @apply px-3 py-2 text-sm border-t border-border align-top;
+  }
+  .table-dense tbody tr:hover {
+    @apply bg-accent/50;
+  }
+
+  /* Status / risk badges: soft tint bg + strong fg + 1px tinted border */
+  .badge-risk-high {
+    background-color: oklch(var(--destructive) / 0.1);
+    color: oklch(var(--destructive));
+    border: 1px solid oklch(var(--destructive) / 0.3);
+  }
+  .badge-risk-mid {
+    background-color: oklch(var(--warning) / 0.22);
+    color: oklch(var(--warning-foreground));
+    border: 1px solid oklch(var(--warning) / 0.6);
+  }
+  .badge-risk-low,
+  .badge-status-approved {
+    background-color: oklch(var(--success) / 0.1);
+    color: oklch(var(--success));
+    border: 1px solid oklch(var(--success) / 0.3);
+  }
+  .badge-status-pending {
+    background-color: oklch(var(--info) / 0.1);
+    color: oklch(var(--info));
+    border: 1px solid oklch(var(--info) / 0.3);
+  }
+  .badge-status-expired {
+    background-color: oklch(var(--muted));
+    color: oklch(var(--muted-foreground));
+    border: 1px solid oklch(var(--border));
+  }
+  .badge-status-escalated {
+    background-color: oklch(var(--destructive));
+    color: oklch(var(--destructive-foreground));
+    border: 1px solid oklch(var(--destructive));
+  }
+
+  /* Left risk rail on rows / cards */
+  .rail-high {
+    box-shadow: inset 3px 0 0 oklch(var(--destructive));
+  }
+  .rail-mid {
+    box-shadow: inset 3px 0 0 oklch(var(--warning));
+  }
+  .rail-low {
+    box-shadow: inset 3px 0 0 oklch(var(--success));
+  }
+  .rail-info {
+    box-shadow: inset 3px 0 0 oklch(var(--info));
+  }
+
+  /* Subtle ruled-paper background for page headers */
+  .bg-ruled {
+    background-image: linear-gradient(
+      oklch(var(--border) / 0.5) 1px,
+      transparent 1px
+    );
+    background-size: 100% 22px;
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: oklch(var(--border)) transparent;
+  }
+}

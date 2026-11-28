@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "plan-center-view",
+    "kind": "interactive",
+    "goal": "Open the plan center and see the approval and evidence view",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open 处理方案中心 from the sidebar"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "处理方案中心"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/plans"
+      }
+    ]
+  }
+}

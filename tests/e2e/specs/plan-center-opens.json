@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "plan-center-opens",
+    "kind": "interactive",
+    "goal": "Signed-in user opens the plan center from the navigation and sees its page or its guiding empty state",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press 处理方案中心 in the navigation"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "处理方案中心"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/plans"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "处理方案中心"
+      }
+    ]
+  }
+}

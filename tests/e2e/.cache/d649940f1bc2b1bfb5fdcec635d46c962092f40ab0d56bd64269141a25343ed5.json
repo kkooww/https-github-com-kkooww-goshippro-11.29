@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T06:54:46.316Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Rivera Shipping\" into textbox \"群名\"",
+        "target": {
+          "role": "textbox",
+          "name": "群名",
+          "placeholder": "与 WhatsApp 群名称完全一致"
+        },
+        "value": "Rivera Shipping"
+      },
+      {
+        "name": "type",
+        "summary": "type \"Rivera\" into combobox \"客户\"",
+        "target": {
+          "role": "combobox",
+          "name": "客户",
+          "placeholder": "选择已有客户,或直接输入"
+        },
+        "value": "Rivera"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"添加对应\"",
+        "target": {
+          "role": "button",
+          "name": "添加对应"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "group-mapping.e2e.ts::group-mapping",
+      "targetId": "web",
+      "instructionDigest": "71d305c686fd8a0863f8aff1cc66b31e46ba926c5c9ee3b464cdffb2d149ca00",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "我添加了 Rivera Shipping → Rivera 这条对应关系。列表现在显示\"对应关系(1)\",表格里有这一行。",
+    "startPath": "/groups",
+    "endPath": "/groups",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "对应关系(1)"
+      },
+      {
+        "role": "textbox",
+        "name": "搜索群名或客户",
+        "placeholder": "搜索群名或客户"
+      },
+      {
+        "role": "columnheader",
+        "name": "群名"
+      },
+      {
+        "role": "columnheader",
+        "name": "客户"
+      },
+      {
+        "role": "columnheader",
+        "name": "更新时间"
+      },
+      {
+        "role": "columnheader",
+        "name": "操作"
+      },
+      {
+        "role": "cell",
+        "name": "Rivera Shipping"
+      },
+      {
+        "role": "cell",
+        "name": "Rivera"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "对应关系(0)"
+      },
+      {
+        "text": "还没有群名对应关系"
+      },
+      {
+        "text": "在右侧添加第一条,或批量粘贴导入。登记后重新导出知识包,插件才会为该群显示建议。"
+      }
+    ],
+    "endWaitMs": 12273,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

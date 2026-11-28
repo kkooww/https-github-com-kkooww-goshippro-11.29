@@ -1,0 +1,21 @@
+{
+  "overview": "一个中文客服工作台:上传 WhatsApp 群聊记录后自动生成脱敏案例、规则、回复模板和回复选项,审批后自动同步到 Chrome 插件。",
+  "features": [
+    "上传聊天记录 CSV,可续传不重复写入",
+    "上传后自动生成脱敏案例、规则、回复模板和 1-3 个回复选项",
+    "自动推断群名与客户对应关系",
+    "总览页显示自动处理进度并可重试",
+    "回复选项一键或批量审批",
+    "必须转人工事项只提示转人工",
+    "Chrome 插件自动同步已批准的建议,点选只填入输入框"
+  ],
+  "category": "internal-tool",
+  "tags": [
+    "customer-support",
+    "knowledge-base",
+    "whatsapp",
+    "chrome-extension",
+    "chinese"
+  ],
+  "last_updated": "2026-11-28T17:04:54.836Z"
+}

@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T06:54:46.317Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "type",
+        "summary": "type \"Alpha Group,Acme\\nBeta Group,Globex\" into textbox \"批量粘贴\"",
+        "target": {
+          "role": "textbox",
+          "name": "批量粘贴",
+          "placeholder": "每行一条:群名,客户 也支持制表符分隔(可直接从表格复制)"
+        },
+        "value": "Alpha Group,Acme\nBeta Group,Globex"
+      },
+      {
+        "name": "tap",
+        "summary": "tap button \"导入 2 条\"",
+        "target": {
+          "role": "button",
+          "name": "导入 2 条"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "group-mapping.e2e.ts::group-mapping",
+      "targetId": "web",
+      "instructionDigest": "4a568ad2a7ec261babc8fe784e9e89d76906f348cec4a39fec9f4041fee9b53a",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "我把两行文本粘贴进批量粘贴框,按了“导入 2 条”。页面显示“导入完成:新增 2 条,更新 0 条,跳过 0 条。”,列表为“对应关系(3)”,新增了 Alpha Group→Acme 和 Beta Group→Globex。",
+    "startPath": "/groups",
+    "endPath": "/groups",
+    "endAnchors": [
+      {
+        "role": "status",
+        "name": "导入完成:新增 2 条,更新 0 条,跳过 0 条。"
+      },
+      {
+        "role": "heading",
+        "name": "对应关系(3)"
+      },
+      {
+        "role": "cell",
+        "name": "Alpha Group"
+      },
+      {
+        "role": "cell",
+        "name": "Acme"
+      },
+      {
+        "role": "button",
+        "name": "编辑「Alpha Group」"
+      },
+      {
+        "role": "button",
+        "name": "删除「Alpha Group」"
+      },
+      {
+        "role": "cell",
+        "name": "Beta Group"
+      },
+      {
+        "role": "cell",
+        "name": "Globex"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "对应关系(1)"
+      }
+    ],
+    "endWaitMs": 12800,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

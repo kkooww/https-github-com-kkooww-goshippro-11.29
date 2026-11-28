@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T06:56:06.281Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"选择与修改记录\"",
+        "target": {
+          "role": "link",
+          "name": "选择与修改记录"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "feedback-review.e2e.ts::feedback-review",
+      "targetId": "web",
+      "instructionDigest": "329a965f97b571c26c210544212e7160646e9e54ca5367a6b855a18528c3050f",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "点击侧边栏「选择与修改记录」后,页面进入 /feedback,显示标题「选择与修改记录」和「导入插件记录文件」区域。",
+    "startPath": "/",
+    "endPath": "/feedback",
+    "endAnchors": [
+      {
+        "text": "GoShipPro / 选择与修改记录"
+      },
+      {
+        "role": "heading",
+        "name": "选择与修改记录"
+      },
+      {
+        "text": "「已采纳优化」的记录只作为之后审核方案时的参考资料,不会自动改动任何方案,也不会进入插件知识包。"
+      },
+      {
+        "text": "还没有导入记录"
+      },
+      {
+        "text": "在下方选择插件导出的记录文件并导入后,这里会显示每次建议的选择和修改。"
+      },
+      {
+        "role": "heading",
+        "name": "导入插件记录文件"
+      },
+      {
+        "text": "选择插件导出的记录文件。文件只在本页读取,导入前会自动隐藏号码、金额等敏感内容。"
+      },
+      {
+        "role": "button",
+        "name": "选择记录文件"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "role": "heading",
+        "name": "流水线步骤"
+      },
+      {
+        "text": "未开始 7 · 进行中 0 · 部分完成 0 · 已完成 0"
+      },
+      {
+        "text": "上传并解析 CSV"
+      },
+      {
+        "text": "已解析 0/13 份数据表,消息 0 条"
+      },
+      {
+        "text": "未开始"
+      }
+    ],
+    "endWaitMs": 11514,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

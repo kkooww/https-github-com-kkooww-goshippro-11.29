@@ -1,0 +1,108 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T07:01:55.216Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"确认导入\"",
+        "target": {
+          "role": "button",
+          "name": "确认导入"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "feedback-review.e2e.ts::feedback-review",
+      "targetId": "web",
+      "instructionDigest": "7d70f621a542dec229f939defc7f3fac30b083c1ce49732c365807d28bcd209d",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "我按了 确认导入。页面显示\"导入完成:新增 1 条,跳过 0 条(已存在)。\"。待审核列表里新增了一条 Rivera Shipping 的记录,全部和待审核两个标签的计数都变成了 1。",
+    "startPath": "/feedback",
+    "endPath": "/feedback",
+    "endAnchors": [
+      {
+        "role": "status",
+        "name": "导入完成:新增 1 条,跳过 0 条(已存在)。"
+      },
+      {
+        "text": "待审核"
+      },
+      {
+        "text": "Rivera Shipping"
+      },
+      {
+        "text": "主题:delay"
+      },
+      {
+        "text": "建议原文"
+      },
+      {
+        "text": "Hello, we"
+      },
+      {
+        "text": "will"
+      },
+      {
+        "text": "check"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "还没有导入记录"
+      },
+      {
+        "text": "在下方选择插件导出的记录文件并导入后,这里会显示每次建议的选择和修改。"
+      },
+      {
+        "role": "button",
+        "name": "选择记录文件",
+        "value": "C:\\fakepath\\plugin-log.txt"
+      },
+      {
+        "text": "plugin-log.txt"
+      },
+      {
+        "text": "共 1 条记录待导入。已导入过的记录会被跳过。"
+      },
+      {
+        "role": "button",
+        "name": "取消"
+      },
+      {
+        "role": "button",
+        "name": "确认导入"
+      },
+      {
+        "role": "tab",
+        "name": "全部 0",
+        "text": "全部",
+        "states": [
+          "selected"
+        ]
+      }
+    ],
+    "endWaitMs": 12594,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

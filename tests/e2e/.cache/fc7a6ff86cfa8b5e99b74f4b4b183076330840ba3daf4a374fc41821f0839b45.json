@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T08:40:50.027Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"手动更新\" (2 of 2)",
+        "target": {
+          "role": "link",
+          "name": "手动更新",
+          "position": {
+            "index": 1,
+            "of": 2
+          }
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "plugin-daily-update.e2e.ts::plugin-daily-update",
+      "targetId": "web",
+      "instructionDigest": "fe87785ed4109667db14a2948d1969d298851855a9928a7f86612c6a02d459ab",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "我按了每日更新面板里的 手动更新 链接。应用跳转到 /upload,显示“上传与数据字典”页面。",
+    "startPath": "/plugin",
+    "endPath": "/upload",
+    "endAnchors": [
+      {
+        "role": "alert",
+        "name": "隐藏的群客户页签是过期快照 该页签只能作为线索,不能当作现行事实,使用前需人工核对。"
+      },
+      {
+        "text": "GoShipPro / 上传与数据字典"
+      },
+      {
+        "role": "heading",
+        "name": "上传与数据字典"
+      },
+      {
+        "text": "上传 CSV、查看数据字典与覆盖报告"
+      },
+      {
+        "role": "heading",
+        "name": "上传 CSV"
+      },
+      {
+        "text": "重新上传(增量,重叠 48 小时)"
+      },
+      {
+        "text": "全量上传:发送全部数据行;重复上传同一文件时,相同的行会被识别为重复,不会新增。"
+      },
+      {
+        "text": "将 13 份 CSV 导出文件拖到此处,可一次选择多个"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "alert",
+        "name": "目前还没有已批准的回复选项,导出的知识包只含群名对应表和必须转人工清单,插件不会给出任何建议。 可先到「处理方案中心」审核批准方案后再导出;现在也可以先导出现有部分。"
+      },
+      {
+        "text": "GoShipPro / 插件知识包"
+      },
+      {
+        "role": "heading",
+        "name": "插件知识包"
+      },
+      {
+        "text": "导出已批准方案与转人工清单,供 Chrome 插件使用"
+      },
+      {
+        "role": "heading",
+        "name": "导出插件知识包"
+      },
+      {
+        "role": "button",
+        "name": "导出插件知识包"
+      },
+      {
+        "text": "目前还没有已批准的回复选项,导出的知识包只含群名对应表和必须转人工清单,插件不会给出任何建议。 可先到「处理方案中心」审核批准方案后再导出;现在也可以先导出现有部分。"
+      },
+      {
+        "text": "知识包版本"
+      }
+    ],
+    "endWaitMs": 11708,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

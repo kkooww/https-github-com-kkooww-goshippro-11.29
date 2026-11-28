@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T05:59:27.050Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"处理方案中心\"",
+        "target": {
+          "role": "link",
+          "name": "处理方案中心"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "plan-center-opens.e2e.ts::plan-center-opens",
+      "targetId": "web",
+      "instructionDigest": "b13f84ad13638025dee690d423df6bf610877a8c5f4ec766e7699db4b50ac852",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "点击导航中的“处理方案中心”后，页面跳转到 /plans，显示标题“处理方案中心”。页面还显示空状态“还没有可整理的处理方案”。",
+    "startPath": "/",
+    "endPath": "/plans",
+    "endAnchors": [
+      {
+        "text": "GoShipPro / 处理方案中心"
+      },
+      {
+        "role": "heading",
+        "name": "处理方案中心"
+      },
+      {
+        "text": "还没有可整理的处理方案"
+      },
+      {
+        "text": "处理方案来自已通过审核的案例,以及已通过或待审的规则与回复模板。请先上传 CSV 并生成案例。"
+      },
+      {
+        "role": "link",
+        "name": "前往上传页"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "role": "heading",
+        "name": "流水线步骤"
+      },
+      {
+        "text": "未开始 7 · 进行中 0 · 部分完成 0 · 已完成 0"
+      },
+      {
+        "text": "上传并解析 CSV"
+      },
+      {
+        "text": "已解析 0/13 份数据表,消息 0 条"
+      },
+      {
+        "text": "未开始"
+      }
+    ],
+    "endWaitMs": 11637,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "upload-page-loads",
+    "kind": "interactive",
+    "goal": "Signed-in admin opens the upload page and it still loads, also after a reload",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "startPath": "/upload",
+    "steps": [
+      "Sign in",
+      "Reload the page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectPath": "/upload"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/upload"
+      }
+    ]
+  }
+}

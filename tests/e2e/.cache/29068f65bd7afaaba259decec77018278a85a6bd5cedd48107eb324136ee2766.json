@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T03:58:09.308Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"使用 Internet Identity 登录\"",
+        "target": {
+          "role": "button",
+          "name": "使用 Internet Identity 登录"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "manual-v2.e2e.ts::manual-v2",
+      "targetId": "web",
+      "instructionDigest": "b14d7f6228d1e208c20bff37df14e9b724e2487d76c2788eb73ad80af0c6e3d7",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "已通过 Internet Identity 登录。应用显示工作台总览页,角色为管理员,并有“退出登录”按钮。",
+    "startPath": "/",
+    "endPath": "/",
+    "endAnchors": [
+      {
+        "text": "总览"
+      },
+      {
+        "text": "上传与数据字典"
+      },
+      {
+        "text": "案例库"
+      },
+      {
+        "text": "规则与模板"
+      },
+      {
+        "text": "冲突与升级"
+      },
+      {
+        "text": "影子回复"
+      },
+      {
+        "text": "评分与版本"
+      },
+      {
+        "text": "导出与交接"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "CSV 只读解析,不改动原始表格"
+      },
+      {
+        "text": "检索层仅保存脱敏内容"
+      },
+      {
+        "text": "回复草稿只记录与复制,不外发"
+      },
+      {
+        "role": "heading",
+        "name": "登录 GoShipPro 客户回复知识库"
+      },
+      {
+        "text": "使用 Internet Identity 登录。首次登录的用户需经管理员批准后才能进入工作台。"
+      },
+      {
+        "role": "button",
+        "name": "使用 Internet Identity 登录"
+      },
+      {
+        "text": "两种角色:管理员(审批用户、查看受限证据层)与审核员(审核案例、规则与模板)。"
+      },
+      {
+        "role": "listitem",
+        "name": "CSV 只读解析,不改动原始表格"
+      }
+    ],
+    "endWaitMs": 20851,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

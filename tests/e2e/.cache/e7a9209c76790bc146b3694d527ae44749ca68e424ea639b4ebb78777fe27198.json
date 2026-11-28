@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-28T17:53:26.137Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"插件知识包\"",
+        "target": {
+          "role": "link",
+          "name": "插件知识包"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "plugin-export.e2e.ts::plugin-export",
+      "targetId": "web",
+      "instructionDigest": "07d7b4f8837ca5c343e3ce0a2a12d9abf37176f4cf20e50f13425754de10a357",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I opened 插件知识包 from the sidebar. The /plugin page now shows the 插件知识包 heading and the 导出插件知识包 button. An alert says there are no approved reply options yet (已批准选项 0); this is a data value, not an error.",
+    "startPath": "/",
+    "endPath": "/plugin",
+    "endAnchors": [
+      {
+        "role": "alert",
+        "name": "目前还没有已批准的回复选项,导出的知识包只含群名对应表和必须转人工清单,插件不会给出任何建议。 可先到「处理方案中心」审核批准方案后再导出;现在也可以先导出现有部分。"
+      },
+      {
+        "text": "GoShipPro / 插件知识包"
+      },
+      {
+        "role": "heading",
+        "name": "插件知识包"
+      },
+      {
+        "role": "heading",
+        "name": "自动同步"
+      },
+      {
+        "text": "打开 WhatsApp 时及每 30 分钟"
+      },
+      {
+        "text": "知识包地址(粘贴到插件设置页)"
+      },
+      {
+        "role": "button",
+        "name": "复制"
+      },
+      {
+        "text": "新建个人访问密钥"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "text": "每日更新 = 上传增量 CSV,在应用内审核,再重新导出知识包。"
+      },
+      {
+        "text": "如何打开并开始使用"
+      },
+      {
+        "text": "点击收起"
+      },
+      {
+        "text": "无需自建网站:直接在浏览器中打开本应用的访问链接,用 Internet Identity 登录即可使用;尚未获批的成员请等待管理员批准。"
+      },
+      {
+        "text": "登录应用"
+      }
+    ],
+    "endWaitMs": 10198,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

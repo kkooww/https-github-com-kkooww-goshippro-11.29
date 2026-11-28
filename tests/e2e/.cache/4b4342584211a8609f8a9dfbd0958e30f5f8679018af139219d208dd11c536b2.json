@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-28T17:57:43.732Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"回复审批\"",
+        "target": {
+          "role": "link",
+          "name": "回复审批"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "approvals-page-shell.e2e.ts::approvals-page-shell",
+      "targetId": "web",
+      "instructionDigest": "e614c1b68705d96e18b4c1091c28b98e7c76a1f61618c82b4c82ab71a4fdc503",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I tapped 回复审批 in the sidebar and the app opened /approvals with the 回复审批 heading. The page shows the 状态 filter set to 待审批 and the 群 filter set to 全部群, the 批量批准(0) button is disabled, and the list reads 共 0 条 and 没有符合条件的回复选项.",
+    "startPath": "/",
+    "endPath": "/approvals",
+    "endAnchors": [
+      {
+        "text": "GoShipPro / 回复审批"
+      },
+      {
+        "role": "heading",
+        "name": "回复审批"
+      },
+      {
+        "text": "自动生成的回复选项在这里审批;只有已批准且未过期的选项会进入处理方案中心和插件。草稿只复制,不会外发。"
+      },
+      {
+        "text": "状态"
+      },
+      {
+        "text": "待审批"
+      },
+      {
+        "text": "群"
+      },
+      {
+        "text": "全部群"
+      },
+      {
+        "role": "checkbox",
+        "name": "全选本页可批准项(0)"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "text": "每日更新 = 上传增量 CSV,在应用内审核,再重新导出知识包。"
+      },
+      {
+        "text": "如何打开并开始使用"
+      },
+      {
+        "text": "点击收起"
+      },
+      {
+        "text": "无需自建网站:直接在浏览器中打开本应用的访问链接,用 Internet Identity 登录即可使用;尚未获批的成员请等待管理员批准。"
+      },
+      {
+        "text": "登录应用"
+      }
+    ],
+    "endWaitMs": 13667,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

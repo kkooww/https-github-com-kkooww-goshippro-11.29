@@ -1,0 +1,104 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T04:01:40.562Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"导出与交接\"",
+        "target": {
+          "role": "link",
+          "name": "导出与交接"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "export-handoff.e2e.ts::export-handoff",
+      "targetId": "web",
+      "instructionDigest": "5dc5dc7eb8126c4f37ba508fc98ce5336d214003c198afdc1c166231a0b5448f",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "点击侧边栏\"导出与交接\"后,页面跳转到 /export。页面标题为\"导出与交接\",并显示\"下载完整交接包\"按钮和各数据表的导出列表。",
+    "startPath": "/",
+    "endPath": "/export",
+    "endAnchors": [
+      {
+        "text": "GoShipPro / 导出与交接"
+      },
+      {
+        "role": "heading",
+        "name": "导出与交接"
+      },
+      {
+        "role": "heading",
+        "name": "完整交接包"
+      },
+      {
+        "role": "button",
+        "name": "下载完整交接包"
+      },
+      {
+        "text": "一键打包当前已有的全部成果(ZIP):每张表的 CSV 与 JSONL、执行手册 v2、 进度与缺失项清单、交接说明 README。半成品也可以导出,未完成部分会被明确标记。"
+      },
+      {
+        "text": "案例库、脱敏消息、影子回复记录与评测用例均通过脱敏导出生成,不含手机号、群标识与金额;原始证据不在交接包内。"
+      },
+      {
+        "text": "流程共 7 步,未完成 7 步;缺失项 6 条。"
+      },
+      {
+        "role": "heading",
+        "name": "按表导出(已脱敏)"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "role": "heading",
+        "name": "流水线步骤"
+      },
+      {
+        "text": "未开始 7 · 进行中 0 · 部分完成 0 · 已完成 0"
+      },
+      {
+        "text": "上传并解析 CSV"
+      },
+      {
+        "text": "已解析 0/13 份数据表,消息 0 条"
+      },
+      {
+        "text": "未开始"
+      }
+    ],
+    "endWaitMs": 12137,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

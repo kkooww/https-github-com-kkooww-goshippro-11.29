@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "open-upload-page",
+    "kind": "interactive",
+    "goal": "Open the upload page from the header and see it load",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press 手动更新"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "手动更新"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/upload"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-27T05:59:48.522Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap link \"项目规划\"",
+        "target": {
+          "role": "link",
+          "name": "项目规划"
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "project-plan-opens.e2e.ts::project-plan-opens",
+      "targetId": "web",
+      "instructionDigest": "430a041d8ffce18fde881c8e0deb7c7cbbc46d5cfde52f53617479955adedbfc",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-sonnet-5-5"
+    },
+    "summary": "按下导航中的“项目规划”后，应用跳转到 /project-plan。页面显示“项目规划”标题和规划内容（摘要、目录、各章节）。",
+    "startPath": "/",
+    "endPath": "/project-plan",
+    "endAnchors": [
+      {
+        "text": "GoShipPro / 项目规划"
+      },
+      {
+        "role": "heading",
+        "name": "项目规划"
+      },
+      {
+        "role": "button",
+        "name": "下载 Markdown"
+      },
+      {
+        "text": "摘要"
+      },
+      {
+        "text": "本规划说明知识库如何每天保持更新：系统不直接连接谷歌文档，每日更新依靠人工上传增量 CSV。上传后系统按 48 小时重叠窗口读取、按「群 + 消息 ID」去重、处理编辑版本链，新案例与新规则经人工审核后刷新处理方案中心。WhatsApp 网页版聊天窗口提示回复仅为后续构想，本期不构建，待你确认。"
+      },
+      {
+        "role": "button",
+        "name": "一、目标与范围"
+      },
+      {
+        "role": "button",
+        "name": "二、每日知识库更新流程"
+      },
+      {
+        "role": "button",
+        "name": "三、角色与节奏"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "text": "GoShipPro / 总览"
+      },
+      {
+        "role": "heading",
+        "name": "总览"
+      },
+      {
+        "text": "整体进度、待办与每周审核概况"
+      },
+      {
+        "role": "heading",
+        "name": "流水线步骤"
+      },
+      {
+        "text": "未开始 7 · 进行中 0 · 部分完成 0 · 已完成 0"
+      },
+      {
+        "text": "上传并解析 CSV"
+      },
+      {
+        "text": "已解析 0/13 份数据表,消息 0 条"
+      },
+      {
+        "text": "未开始"
+      }
+    ],
+    "endWaitMs": 11906,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

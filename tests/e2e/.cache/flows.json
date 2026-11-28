@@ -1,0 +1,471 @@
+{
+  "version": 1,
+  "flows": {
+    "approvals-page-shell": {
+      "flowId": "approvals-page-shell",
+      "specDigest": "08faaf0a778ab938ae7188ad1ea5cd509e8631bcd9b11d5a9538575fe46782e8",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T17:57:43.825Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "5a03fcf11946f40d6b68c6594846e6bbf0c801954ae6b598ffb77a62b3292324.json",
+        "4b4342584211a8609f8a9dfbd0958e30f5f8679018af139219d208dd11c536b2.json"
+      ],
+      "ranAfter": [],
+      "ranWith": []
+    },
+    "export-handoff": {
+      "flowId": "export-handoff",
+      "specDigest": "d3d25db009acbcdaa7eeffbc1dd61bd543aa7b7c9bf3bb3838ed110d2e32b4c8",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T17:57:43.811Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "380753a3c747a9b0a76940dacddeb29787731b34e87fac03f713ba4c6f5eb994.json",
+        "d8de9069f8f7a2f1e3dcb2beebd85ef4a19282bf6cc27fd63c50577ff01d8954.json"
+      ],
+      "ranAfter": [
+        "sign-in-overview"
+      ],
+      "ranWith": [
+        "sign-in-overview"
+      ]
+    },
+    "feedback-review": {
+      "flowId": "feedback-review",
+      "specDigest": "ee0decb9dab4b6ad497041103fa1819cb126383de8485b542fbcffe56d02b1b5",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T07:04:52.995Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "fd6a7d697ae93de1cf4e1d27b5337d811c016a9ed7b3df875f05694daa1a7bde.json",
+        "4e236301aa6339092a2ddbd834d4df100a069c84e66457b78bf75e4e5949bd7d.json",
+        "9d38c45204c0af54f7125f7ae97b59522ea6cae2bc4f8ea19c3f0edbc1a87838.json",
+        "9d895733d86c9f5a6d54a70d35ac2016cf9ba76696091152b0d9628679ebc0d9.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/feedback"
+      ]
+    },
+    "group-mapping": {
+      "flowId": "group-mapping",
+      "specDigest": "63c24c1e00ac6f90b61622eb6899cc806a2bda6691a9b29bb51aff3689cd966c",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T06:56:23.369Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "83d272c3da6015ee211e25dd4a588afb6ef6789c53bf401ee4e9715ef035d835.json",
+        "87fda66bb0c98592cf7a322973d08493c9507e510df4c4087d2e04ed64dc5c8b.json",
+        "d649940f1bc2b1bfb5fdcec635d46c962092f40ab0d56bd64269141a25343ed5.json",
+        "0c133f7f33d0a2812fb5ff3292e53320bd9e9e4b3c4ceb8e62549e72728d2511.json"
+      ],
+      "noChangeSteps": [
+        5
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "manual-v2",
+        "plan-center-opens",
+        "project-plan-opens",
+        "sign-in-overview"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "manual-v2",
+        "plan-center-opens",
+        "project-plan-opens",
+        "sign-in-overview"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/groups"
+      ]
+    },
+    "home-guide-and-update": {
+      "flowId": "home-guide-and-update",
+      "specDigest": "73f1ecf2cd0ddbd179d2523178ab26493f7435faa7b388a4f9497259359d7a68",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T08:40:50.130Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "e2a8eec8cd99e693791308e76a31ddd8ed36ad4e7bae06b207dd0fb4f837e589.json",
+        "96076c3d6fd8232b17f715f72faceba8d56600dc51441d02c5e63bdf14691977.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/upload"
+      ]
+    },
+    "manual-v2": {
+      "flowId": "manual-v2",
+      "specDigest": "1521b320ed5f5e0586f649c43365d5353d7e9d446fbf273c1f78013dad4afab6",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T03:58:09.392Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "29068f65bd7afaaba259decec77018278a85a6bd5cedd48107eb324136ee2766.json",
+        "59163e30d646eef29c3a60fd5816a70d95c7c2100cb5d2d456adb68de188ff93.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "sign-in-overview"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "sign-in-overview"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/manual"
+      ]
+    },
+    "open-upload-page": {
+      "flowId": "open-upload-page",
+      "specDigest": "9d223c7a33384f3aacc27016ab9de6e255b77fa46ecd9616d047e6509807a0aa",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T00:53:07.673Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "5e4e74b741a3bd209ec12df14ca05497a763cf37c472b8b71ff95f7fd4b72442.json",
+        "829a4b656223a41123dda22dc46ada6e889fc8fe243cbeeda560ef3e53d4c12a.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group",
+        "upload-page-loads"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-daily-update",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group",
+        "upload-page-loads"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/upload"
+      ]
+    },
+    "plan-center-opens": {
+      "flowId": "plan-center-opens",
+      "specDigest": "031362a2bb5d3f9ffa42148fa0e65a8a73e4d20a91412c0d9d3d5d6d228d5e64",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T05:59:48.627Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "bc83a7450a2c9413fb75c33a0598de1bc800083f154a05e827a2039ec50f02e5.json",
+        "459499bdc7bd95b45bf37d2f74ff792bade944591068003e56c02df882c390b3.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "manual-v2",
+        "sign-in-overview"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "manual-v2",
+        "sign-in-overview"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/plans"
+      ]
+    },
+    "plan-center-view": {
+      "flowId": "plan-center-view",
+      "specDigest": "a96aef15c76be59ef9be0c16cc3bc87df9a525af50770f2d977ac30e5ef0c6c6",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T06:56:23.381Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "ab75a49479e0be1d2379685be575005ddcc7635e64fc18bb87645475259bcc52.json",
+        "6f209e0c9c8d36cb7461d1b6ae34e99ae31d5c92a1c1b0b56ebdeb371cb03595.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/plans"
+      ]
+    },
+    "plugin-daily-update": {
+      "flowId": "plugin-daily-update",
+      "specDigest": "9fe30673c648d161abb3b24e6f3ffe5687f6e64cb5da71bfc6e1e25610d3a35c",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T09:43:18.477Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "bfd7111736db256b38b7728c7f3002b6ef496a26b9159583f1778e1a48b71124.json",
+        "fc7a6ff86cfa8b5e99b74f4b4b183076330840ba3daf4a374fc41821f0839b45.json"
+      ],
+      "ranAfter": [
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ]
+    },
+    "plugin-export": {
+      "flowId": "plugin-export",
+      "specDigest": "c03ef6ec172649984e1b3559d7246e1a4a596572bd459c4f663523d7fa0a1d86",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T17:57:43.814Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "a9aed6813c1f5f88f731a15a4fa28047733daba00d57442dc44ee996483bcf0a.json",
+        "e7a9209c76790bc146b3694d527ae44749ca68e424ea639b4ebb78777fe27198.json",
+        "6de09cec91cc00932b8c81b0ad8f66edec0138166a1b2b4f37a33f13e55073d3.json",
+        "28807e4e17ee7b27c7d3ec345c86606f8dcbb54ec02f7b4dc4f839574ec3aebe.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "project-plan-opens",
+        "sign-in-overview"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "project-plan-opens",
+        "sign-in-overview"
+      ]
+    },
+    "project-plan-opens": {
+      "flowId": "project-plan-opens",
+      "specDigest": "72f98d35818b8b7219c54ea48e02870b61a6044a9fa90a425594c99fe1ff329a",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T05:59:48.628Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "5db1ce1375eca6e8413482f633b33ae0068452240aa4fc5fbc7428647f222cf0.json",
+        "8cea9a9527a4e3a67c46a615c5d68121cd49ba3f6b3e2b49d279f57e182b411b.json",
+        "263284a81b51a38c0e2f48b008f415e2a8664cc742cfe406de561a0cec928909.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "manual-v2",
+        "plan-center-opens",
+        "sign-in-overview"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "manual-v2",
+        "plan-center-opens",
+        "sign-in-overview"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/project-plan"
+      ]
+    },
+    "sign-in-overview": {
+      "flowId": "sign-in-overview",
+      "specDigest": "65cd72bdb33f373bbfde91f4530e5627519a54a6873fc0892cd1982e11cdb5bd",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T03:58:09.391Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "5832a7561adc0c1fe9ccd951375d547f355bfa82c5bc59bf9f3703a68f713fa0.json"
+      ],
+      "noChangeSteps": [
+        1
+      ],
+      "ranAfter": [],
+      "ranWith": [],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/"
+      ]
+    },
+    "suggest-by-group": {
+      "flowId": "suggest-by-group",
+      "specDigest": "19c23812dbea5d41806f48ff6cacd602365f9aef2b3d6d6a97941a1070948095",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T06:56:23.370Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "08f12bf326ef01532cfa556ad7fe2a64e7f36f7b946aad86713dde579f1d90ca.json",
+        "90e521ced9daa49dd16d6d6345200ade801287396cc9fe2b11d1488f0fb9c38d.json",
+        "371bba194f4725dee4bbed1f76990e02ef526928f5c3b9332775124045dcea0f.json",
+        "348a70eaca1f8e871ae29fe984851d0db0570c10f0fe29c91941c8ba39996689.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "group-mapping",
+        "manual-v2",
+        "plan-center-opens",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/",
+        "/suggest"
+      ]
+    },
+    "upload-page-loads": {
+      "flowId": "upload-page-loads",
+      "specDigest": "ad1e6e9b2127484627c5ff692a9a8c4339015e3dc63488af0f4720c6d10ab216",
+      "status": "recorded",
+      "recordedAt": "2026-11-27T09:43:18.477Z",
+      "recordedBy": "claude-sonnet-5-5",
+      "entries": [
+        "5e7dd58557f3f8580d3fd23641923609c0650bb642a5b7daaeeccf742eac3398.json"
+      ],
+      "ranAfter": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-daily-update",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group"
+      ],
+      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "visitedPaths": [
+        "/upload"
+      ]
+    }
+  }
+}

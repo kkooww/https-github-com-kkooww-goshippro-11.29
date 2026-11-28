@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "project-plan-opens",
+    "kind": "interactive",
+    "goal": "Signed-in user reads the project plan page and returns to the overview",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Press 项目规划 in the navigation",
+      "Press 总览 in the navigation"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "项目规划"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/project-plan"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "每周审核"
+      },
+      {
+        "afterStep": 2,
+        "expectPath": "/"
+      }
+    ]
+  }
+}

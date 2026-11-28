@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "approvals-page-shell",
+    "kind": "interactive",
+    "goal": "Signed-in user sees the app shell with the manual update entry and opens the reply approvals page, which survives a reload",
+    "requirementIndexes": [
+      4,
+      5,
+      12
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      10
+    ],
+    "steps": [
+      "Sign in",
+      "Open 回复审批 in the sidebar",
+      "Reload the page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "回复审批"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "手动更新"
+      },
+      {
+        "afterStep": 1,
+        "expectPath": "/approvals"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "回复审批"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "回复审批"
+      },
+      {
+        "afterStep": 2,
+        "expectText": "手动更新"
+      }
+    ]
+  }
+}

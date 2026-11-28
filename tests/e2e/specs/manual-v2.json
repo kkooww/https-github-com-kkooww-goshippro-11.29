@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "manual-v2",
+    "kind": "interactive",
+    "goal": "Open the Execution Manual v2 page and see the handoff notes",
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
+    "steps": [
+      "Sign in",
+      "Open the 智能体执行手册 page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "GoShipPro"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "交接说明"
+      }
+    ]
+  }
+}
