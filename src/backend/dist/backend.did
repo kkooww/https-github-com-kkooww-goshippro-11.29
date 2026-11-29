@@ -114,6 +114,36 @@ type TabStat =
    timeEnd: opt Timestamp;
    timeStart: opt Timestamp;
  };
+type TabStandard = 
+ record {
+   dedupRule: text;
+   fields: vec StandardField;
+   headerRowRule: text;
+   primaryKey: text;
+   purpose: text;
+   recognitionByHeader: vec text;
+   recognitionByName: vec text;
+   tab: text;
+   timeFormat: text;
+   timeZone: text;
+ };
+type TabReport = 
+ record {
+   columns: vec ColumnReport;
+   conformance: ConformanceLevel;
+   fileName: opt text;
+   headerRowIndex: opt nat;
+   issues: vec ReportIssue;
+   missingOptional: vec text;
+   missingRequired: vec text;
+   recognizedTab: opt text;
+   rowCount: nat;
+   tab: text;
+   timeEnd: opt Timestamp;
+   timeStart: opt Timestamp;
+   unrecognizedColumns: vec text;
+   uploaded: bool;
+ };
 type SummaryStatus = 
  record {
    backfillDone: bool;
@@ -157,6 +187,15 @@ type StepState =
    inProgress;
    notStarted;
    partial;
+ };
+type StandardField = 
+ record {
+   excludedHeaderWords: vec text;
+   headerSynonyms: vec text;
+   meaningZh: text;
+   name: text;
+   requirement: FieldRequirement;
+   valueFormat: text;
  };
 type StageView = 
  record {
@@ -330,27 +369,27 @@ type Result__1 =
 type Result_9 = 
  variant {
    err: ApiError;
-   ok: FeedbackRecord;
+   ok: ReplyOption;
  };
 type Result_8 = 
  variant {
    err: ApiError;
-   ok: ReplyOption;
+   ok: SummaryResult;
  };
 type Result_7 = 
  variant {
    err: ApiError;
-   ok: SummaryResult;
+   ok: EvalRun;
  };
 type Result_6 = 
  variant {
    err: ApiError;
-   ok: EvalRun;
+   ok: PipelineStepResult;
  };
 type Result_5 = 
  variant {
    err: ApiError;
-   ok: PipelineStepResult;
+   ok: ReadReportStepResult;
  };
 type Result_4 = 
  variant {
@@ -362,15 +401,20 @@ type Result_3 =
    err: ApiError;
    ok: DraftSuggestions;
  };
-type Result_21 = 
+type Result_22 = 
  variant {
    err: Error;
    ok;
  };
-type Result_20 = 
+type Result_21 = 
  variant {
    err: ApiError;
    ok: ChunkResult;
+ };
+type Result_20 = 
+ variant {
+   err: ApiError;
+   ok: BatchApproveResult;
  };
 type Result_2 = 
  variant {
@@ -380,55 +424,55 @@ type Result_2 =
 type Result_19 = 
  variant {
    err: ApiError;
-   ok: BatchApproveResult;
- };
-type Result_18 = 
- variant {
-   err: ApiError;
    ok: record {
          done: bool;
          removed: nat;
        };
  };
-type Result_17 = 
+type Result_18 = 
  variant {
    err: ApiError;
    ok: PluginAccessKeyCreated;
  };
-type Result_16 = 
+type Result_17 = 
  variant {
    err: ApiError;
    ok: nat;
  };
-type Result_15 = 
+type Result_16 = 
  variant {
    err: ApiError;
    ok: UploadSession;
  };
-type Result_14 = 
+type Result_15 = 
  variant {
    err: ApiError;
    ok: PluginPack;
  };
-type Result_13 = 
+type Result_14 = 
  variant {
    err: ApiError;
    ok: FeedbackImportResult;
  };
-type Result_12 = 
+type Result_13 = 
  variant {
    err: ApiError;
    ok: GroupMappingImportResult;
  };
-type Result_11 = 
+type Result_12 = 
  variant {
    err: ApiError;
    ok: PackExportMeta;
  };
-type Result_10 = 
+type Result_11 = 
  variant {
    err: ApiError;
    ok: PipelineStatus;
+ };
+type Result_10 = 
+ variant {
+   err: ApiError;
+   ok: FeedbackRecord;
  };
 type Result_1 = 
  variant {
@@ -455,6 +499,39 @@ type Request =
    headers: vec HeaderField;
    method: text;
    url: text;
+ };
+type ReportSummary = 
+ record {
+   conformantCount: nat;
+   issues: vec ReportIssue;
+   nonConformantCount: nat;
+   partialCount: nat;
+   standardVersion: text;
+   tabsExpected: nat;
+   tabsUploaded: nat;
+ };
+type ReportStatus = 
+ variant {
+   done;
+   notStarted;
+   running;
+ };
+type ReportProgress = 
+ record {
+   finishedAt: opt Timestamp;
+   rowsScanned: nat;
+   rowsTotal: nat;
+   runId: nat;
+   stale: bool;
+   startedAt: opt Timestamp;
+   status: ReportStatus;
+   updatedAt: opt Timestamp;
+ };
+type ReportIssue = 
+ record {
+   descriptionZh: text;
+   severity: IssueSeverity;
+   tab: text;
  };
 type ReplyOptionStatus = 
  variant {
@@ -506,6 +583,26 @@ type RedeemResult =
    joined;
    revoked;
    usedUp;
+ };
+type ReadStandard = 
+ record {
+   conformanceLevels: vec ConformanceDefinition;
+   effectiveDate: text;
+   generalChatRules: vec text;
+   tabs: vec TabStandard;
+   version: text;
+ };
+type ReadReportStepResult = 
+ record {
+   done: bool;
+   progress: ReportProgress;
+   rowsProcessed: nat;
+ };
+type ReadReport = 
+ record {
+   progress: ReportProgress;
+   summary: opt ReportSummary;
+   tabs: vec TabReport;
  };
 type RawRow = 
  record {
@@ -749,6 +846,12 @@ type KnowledgeStatus =
    paused;
    pendingReview;
  };
+type IssueSeverity = 
+ variant {
+   high;
+   low;
+   medium;
+ };
 type InviteStatus = 
  variant {
    expired;
@@ -812,6 +915,11 @@ type GroupCoverage =
    groupRef: text;
    lastAt: opt Timestamp;
    messageCount: nat;
+ };
+type FieldRequirement = 
+ variant {
+   optional;
+   required;
  };
 type FeedbackReviewState = 
  variant {
@@ -1033,6 +1141,29 @@ type CoverageReport =
    missingItems: vec text;
    staleHiddenSnapshot: bool;
  };
+type ConformanceLevel = 
+ variant {
+   conformant;
+   nonConformant;
+   partial;
+ };
+type ConformanceDefinition = 
+ record {
+   definitionZh: text;
+   labelZh: text;
+   level: ConformanceLevel;
+ };
+type ColumnReport = 
+ record {
+   columnIndex: nat;
+   fillRateBp: nat;
+   mappedField: opt text;
+   mappedLabelZh: text;
+   nonEmpty: nat;
+   originalHeader: text;
+   rowsWithColumn: nat;
+   sampleValue: opt text;
+ };
 type ChunkResult = 
  record {
    added: nat;
@@ -1172,21 +1303,21 @@ type ApiError =
  };
 service : {
   _initialize_access_control: () -> ();
-  _internet_identity_sign_in_finish: () -> (Result_21);
+  _internet_identity_sign_in_finish: () -> (Result_22);
   _internet_identity_sign_in_start: () -> (blob);
-  addEvalCase: (input: EvalCaseInput) -> (Result_16);
-  addException: (input: ExceptionInput) -> (Result_16);
-  appendChunk: (sessionId: nat, chunk: ChunkInput) -> (Result_20);
+  addEvalCase: (input: EvalCaseInput) -> (Result_17);
+  addException: (input: ExceptionInput) -> (Result_17);
+  appendChunk: (sessionId: nat, chunk: ChunkInput) -> (Result_21);
   assignCallerUserRole: (user: principal, role: UserRole) -> ();
-  batchApproveReplyOptions: (ids: vec nat) -> (Result_19);
-  beginUpload: (tab: text, fileName: text, mode: UploadMode) -> (Result_16);
+  batchApproveReplyOptions: (ids: vec nat) -> (Result_20);
+  beginUpload: (tab: text, fileName: text, mode: UploadMode) -> (Result_17);
   checkInvite: (code: text) -> (InviteStatus) query;
-  compactLegacyStorage: () -> (Result_18);
+  compactLegacyStorage: () -> (Result_19);
   createInvite: (name: text, maxUses: opt nat, expiresAt: opt Time) -> (text);
-  createPluginKey: (name: text) -> (Result_17);
-  createRule: (input: RuleInput) -> (Result_16);
-  createSnapshot: (note: text) -> (Result_16);
-  createTemplate: (input: TemplateInput) -> (Result_16);
+  createPluginKey: (name: text) -> (Result_18);
+  createRule: (input: RuleInput) -> (Result_17);
+  createSnapshot: (note: text) -> (Result_17);
+  createTemplate: (input: TemplateInput) -> (Result_17);
   deleteGroupMapping: (id: nat) -> (Result_1);
   execute: (qJson: text) -> (Result__1) query;
   exportCases: (offset: nat, limit: nat) -> (Page_12) query;
@@ -1198,7 +1329,7 @@ service : {
   exportRawRows: (tab: opt text, offset: nat, limit: nat) -> (Page_13) query;
   exportRules: (offset: nat, limit: nat) -> (Page_3) query;
   exportTemplates: (offset: nat, limit: nat) -> (Page) query;
-  finishUpload: (sessionId: nat) -> (Result_15);
+  finishUpload: (sessionId: nat) -> (Result_16);
   getApiDoc: () -> (text) query;
   getCallerUserRole: () -> (UserRole) query;
   getCase: (id: nat) -> (opt Case) query;
@@ -1207,14 +1338,17 @@ service : {
   getLastPackExport: () -> (opt PackExportMeta) query;
   getOverview: () -> (Overview) query;
   getPipelineStatus: () -> (PipelineStatus) query;
-  getPluginPack: () -> (Result_14) query;
+  getPluginPack: () -> (Result_15) query;
+  getReadReport: () -> (ReadReport) query;
+  getReadReportProgress: () -> (ReportProgress) query;
+  getReadStandard: () -> (ReadStandard) query;
   getRule: (id: nat) -> (opt Rule) query;
   getSummaryStatus: () -> (SummaryStatus) query;
   getUploadProgress: (sessionId: nat) -> (opt UploadProgress) query;
   http_request: (req: Request) -> (Response) query;
   http_request_update: (req: Request) -> (Response);
-  importFeedbackRecords: (records: vec FeedbackInput) -> (Result_13);
-  importGroupMappings: (rows: vec GroupMappingRow) -> (Result_12);
+  importFeedbackRecords: (records: vec FeedbackInput) -> (Result_14);
+  importGroupMappings: (rows: vec GroupMappingRow) -> (Result_13);
   isCallerAdmin: () -> (bool) query;
   isCallerApproved: () -> (bool) query;
   isShadowPaused: () -> (bool) query;
@@ -1244,25 +1378,26 @@ service : {
   listUploadSessions: () -> (vec UploadSession) query;
   listUploadedTabs: () -> (vec TabStat) query;
   recordPackExport: (version: text, generatedAt: Timestamp,
-   approvedOptionIds: vec text) -> (Result_11);
+   approvedOptionIds: vec text) -> (Result_12);
   redeemInvite: (code: text) -> (RedeemResult);
   removeApproval: (user: principal) -> ();
   requestApproval: () -> ();
   resolveException: (id: nat, resolution: text, handled: bool) -> (Result_1);
-  restartPipeline: () -> (Result_10);
-  retryPipeline: () -> (Result_10);
+  restartPipeline: () -> (Result_11);
+  retryPipeline: () -> (Result_11);
   reviewFeedbackRecord: (id: text, newState: FeedbackReviewState, note:
-   opt text) -> (Result_9);
+   opt text) -> (Result_10);
   reviewItem: (target: ReviewTarget, id: nat, action: ReviewAction, note:
    text) -> (Result_1);
   reviewReplyOption: (id: nat, decision: ReplyDecision, note: opt text) ->
-   (Result_8);
+   (Result_9);
   revokeInvite: (code: text) -> ();
   revokePluginKey: (id: nat) -> (Result_1);
   rollbackToSnapshot: (id: nat) -> (Result_1);
-  runCrossFileSummary: () -> (Result_7);
-  runEvaluation: () -> (Result_6);
-  runPipelineStep: () -> (Result_5);
+  runCrossFileSummary: () -> (Result_8);
+  runEvaluation: () -> (Result_7);
+  runPipelineStep: () -> (Result_6);
+  runReadReportStep: (restart: bool) -> (Result_5);
   schema: () -> (text) query;
   searchKnowledge: (customerScope: text, topic: opt text, keyword: text) ->
    (SearchResult) query;

@@ -11,8 +11,41 @@
         "5a03fcf11946f40d6b68c6594846e6bbf0c801954ae6b598ffb77a62b3292324.json",
         "4b4342584211a8609f8a9dfbd0958e30f5f8679018af139219d208dd11c536b2.json"
       ],
-      "ranAfter": [],
-      "ranWith": []
+      "ranAfter": [
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "open-upload-page",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group",
+        "upload-page-loads"
+      ],
+      "ranWith": [
+        "export-handoff",
+        "feedback-review",
+        "group-mapping",
+        "home-guide-and-update",
+        "manual-v2",
+        "open-upload-page",
+        "plan-center-opens",
+        "plan-center-view",
+        "plugin-daily-update",
+        "plugin-export",
+        "project-plan-opens",
+        "sign-in-overview",
+        "suggest-by-group",
+        "upload-page-loads"
+      ],
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
+      "visitedPaths": [
+        "/",
+        "/approvals"
+      ]
     },
     "export-handoff": {
       "flowId": "export-handoff",
@@ -44,7 +77,6 @@
         "9d895733d86c9f5a6d54a70d35ac2016cf9ba76696091152b0d9628679ebc0d9.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "group-mapping",
         "manual-v2",
         "plan-center-opens",
@@ -63,7 +95,7 @@
         "sign-in-overview",
         "suggest-by-group"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/feedback"
@@ -85,7 +117,6 @@
         5
       ],
       "ranAfter": [
-        "export-handoff",
         "manual-v2",
         "plan-center-opens",
         "project-plan-opens",
@@ -98,7 +129,7 @@
         "project-plan-opens",
         "sign-in-overview"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/groups"
@@ -115,7 +146,6 @@
         "96076c3d6fd8232b17f715f72faceba8d56600dc51441d02c5e63bdf14691977.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "feedback-review",
         "group-mapping",
         "manual-v2",
@@ -138,10 +168,28 @@
         "sign-in-overview",
         "suggest-by-group"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/upload"
+      ]
+    },
+    "manual-references-standard": {
+      "flowId": "manual-references-standard",
+      "specDigest": "0ce0004ac3e636eae79ad3d89de05b26be0f74bbc369f627eb0046312defc814",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T19:05:29.396Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "203b12131ec9b5436d368868bd091396b9fbf5a30b12ac545e8d50a02ba25337.json"
+      ],
+      "ranAfter": [
+        "read-standard-page",
+        "upload-standard-report"
+      ],
+      "ranWith": [
+        "read-standard-page",
+        "upload-standard-report"
       ]
     },
     "manual-v2": {
@@ -155,17 +203,36 @@
         "59163e30d646eef29c3a60fd5816a70d95c7c2100cb5d2d456adb68de188ff93.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "sign-in-overview"
       ],
       "ranWith": [
         "export-handoff",
         "sign-in-overview"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/manual"
+      ]
+    },
+    "non-admin-no-standard": {
+      "flowId": "non-admin-no-standard",
+      "specDigest": "710cc6133237025b76b7ca089806d4b77b7d259ffb5533563c7142d905ac400f",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T19:05:29.396Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "7901cce15aeaae2b092b9f53b884eaeab391e0a418537e665eb5c70974dcf33b.json"
+      ],
+      "ranAfter": [
+        "manual-references-standard",
+        "read-standard-page",
+        "upload-standard-report"
+      ],
+      "ranWith": [
+        "manual-references-standard",
+        "read-standard-page",
+        "upload-standard-report"
       ]
     },
     "open-upload-page": {
@@ -179,7 +246,6 @@
         "829a4b656223a41123dda22dc46ada6e889fc8fe243cbeeda560ef3e53d4c12a.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "feedback-review",
         "group-mapping",
         "home-guide-and-update",
@@ -207,7 +273,7 @@
         "suggest-by-group",
         "upload-page-loads"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/upload"
@@ -224,7 +290,6 @@
         "459499bdc7bd95b45bf37d2f74ff792bade944591068003e56c02df882c390b3.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "manual-v2",
         "sign-in-overview"
       ],
@@ -233,7 +298,7 @@
         "manual-v2",
         "sign-in-overview"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/plans"
@@ -250,7 +315,6 @@
         "6f209e0c9c8d36cb7461d1b6ae34e99ae31d5c92a1c1b0b56ebdeb371cb03595.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "feedback-review",
         "group-mapping",
         "manual-v2",
@@ -271,7 +335,7 @@
         "sign-in-overview",
         "suggest-by-group"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/plans"
@@ -313,35 +377,6 @@
         "suggest-by-group"
       ]
     },
-    "plugin-export": {
-      "flowId": "plugin-export",
-      "specDigest": "c03ef6ec172649984e1b3559d7246e1a4a596572bd459c4f663523d7fa0a1d86",
-      "status": "recorded",
-      "recordedAt": "2026-11-28T17:57:43.814Z",
-      "recordedBy": "claude-opus-5-5",
-      "entries": [
-        "a9aed6813c1f5f88f731a15a4fa28047733daba00d57442dc44ee996483bcf0a.json",
-        "e7a9209c76790bc146b3694d527ae44749ca68e424ea639b4ebb78777fe27198.json",
-        "6de09cec91cc00932b8c81b0ad8f66edec0138166a1b2b4f37a33f13e55073d3.json",
-        "28807e4e17ee7b27c7d3ec345c86606f8dcbb54ec02f7b4dc4f839574ec3aebe.json"
-      ],
-      "ranAfter": [
-        "export-handoff",
-        "group-mapping",
-        "manual-v2",
-        "plan-center-opens",
-        "project-plan-opens",
-        "sign-in-overview"
-      ],
-      "ranWith": [
-        "export-handoff",
-        "group-mapping",
-        "manual-v2",
-        "plan-center-opens",
-        "project-plan-opens",
-        "sign-in-overview"
-      ]
-    },
     "project-plan-opens": {
       "flowId": "project-plan-opens",
       "specDigest": "72f98d35818b8b7219c54ea48e02870b61a6044a9fa90a425594c99fe1ff329a",
@@ -354,7 +389,6 @@
         "263284a81b51a38c0e2f48b008f415e2a8664cc742cfe406de561a0cec928909.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "manual-v2",
         "plan-center-opens",
         "sign-in-overview"
@@ -365,11 +399,24 @@
         "plan-center-opens",
         "sign-in-overview"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/project-plan"
       ]
+    },
+    "read-standard-page": {
+      "flowId": "read-standard-page",
+      "specDigest": "c83f04643a14846c88b271bb4303fdaecc0e288126aa405296fe9c98a1944b50",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T19:05:29.395Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "c595b06398e49e132405acfd4c56b7d5827cb9d12aba6e52d0a441b3a5122587.json",
+        "12cfc127f6da026a500d4812d3786c9be9ec24c5a288f193739e1cc0f07c6f16.json"
+      ],
+      "ranAfter": [],
+      "ranWith": []
     },
     "sign-in-overview": {
       "flowId": "sign-in-overview",
@@ -385,7 +432,7 @@
       ],
       "ranAfter": [],
       "ranWith": [],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/"
       ]
@@ -403,7 +450,6 @@
         "348a70eaca1f8e871ae29fe984851d0db0570c10f0fe29c91941c8ba39996689.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "group-mapping",
         "manual-v2",
         "plan-center-opens",
@@ -420,7 +466,7 @@
         "project-plan-opens",
         "sign-in-overview"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/",
         "/suggest"
@@ -436,7 +482,6 @@
         "5e7dd58557f3f8580d3fd23641923609c0650bb642a5b7daaeeccf742eac3398.json"
       ],
       "ranAfter": [
-        "export-handoff",
         "feedback-review",
         "group-mapping",
         "home-guide-and-update",
@@ -462,9 +507,25 @@
         "sign-in-overview",
         "suggest-by-group"
       ],
-      "passedTree": "4401e908fb481f8339500bde2f872086186ca10f",
+      "passedTree": "e028bef5b261923bd80629b695dcd36f232e25bb",
       "visitedPaths": [
         "/upload"
+      ]
+    },
+    "upload-standard-report": {
+      "flowId": "upload-standard-report",
+      "specDigest": "6129d1c5d445906be278a5bad568a8e024db01bea95839f5a730cb4e120570c8",
+      "status": "recorded",
+      "recordedAt": "2026-11-28T19:05:29.395Z",
+      "recordedBy": "claude-opus-5-5",
+      "entries": [
+        "0c11c3d3e0f02e8907d8288da1f6688b3797604531217696a4cc2f7d17235d83.json"
+      ],
+      "ranAfter": [
+        "read-standard-page"
+      ],
+      "ranWith": [
+        "read-standard-page"
       ]
     }
   }

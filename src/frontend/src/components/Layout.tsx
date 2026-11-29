@@ -14,7 +14,13 @@ import {
   usePipelineDriverState,
   usePipelineKick,
 } from "@/hooks/usePipeline";
+import { useRunReadReport } from "@/hooks/useReadStandard";
 import { useSignOut } from "@/hooks/useSignOut";
+import {
+  BACKEND_UNAVAILABLE_MESSAGE,
+  backendErrorMessage,
+  isBackendUnavailableError,
+} from "@/lib/backendError";
 import {
   APP_ROLE_HINT,
   APP_ROLE_LABEL,
@@ -25,6 +31,7 @@ import {
 } from "@/lib/labels";
 import type { NavItem } from "@/lib/types";
 import { cn } from "@/lib/utils";
+import { useQueryClient } from "@tanstack/react-query";
 import { Link, Outlet, useRouterState } from "@tanstack/react-router";
 import {
   AlertTriangle,
@@ -32,6 +39,7 @@ import {
   CheckCheck,
   ClipboardCheck,
   Download,
+  FileCheck2,
   GitCompareArrows,
   LayoutDashboard,
   Library,
@@ -48,7 +56,7 @@ import {
   Upload,
   UserCheck,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { toast } from "sonner";
 
 const APPROVALS_NAV: NavItem = {
@@ -57,10 +65,61 @@ const APPROVALS_NAV: NavItem = {
   description: "一键或批量审批自动生成的回复选项",
 };
 
-/** Sidebar items: the shared list with 回复审批 placed right after 处理方案中心. */
-const SHELL_NAV_ITEMS: NavItem[] = NAV_ITEMS.flatMap((item) =>
-  item.path === "/plans" ? [item, APPROVALS_NAV] : [item],
-);
+const READ_STANDARD_NAV: NavItem = {
+  path: "/read-standard",
+  label: "读取格式标准",
+  description: "上传文件的读取格式标准与按标准检查的报告(只读)",
+};
+
+/** Sidebar items: 读取格式标准 after 上传, 回复审批 right after 处理方案中心. */
+const SHELL_NAV_ITEMS: NavItem[] = NAV_ITEMS.flatMap((item) => {
+  if (item.path === "/plans") return [item, APPROVALS_NAV];
+  if (item.path === "/upload") return [item, READ_STANDARD_NAV];
+  return [item];
+});
+
+/** True while any cached query failed because the backend is frozen, out of cycles or unreachable. */
+function useBackendUnavailable(): boolean {
+  const queryClient = useQueryClient();
+  const cache = queryClient.getQueryCache();
+  return useSyncExternalStore(
+    (listener) => cache.subscribe(listener),
+    () =>
+      cache
+        .getAll()
+        .some(
+          (query) =>
+            query.state.status === "error" &&
+            isBackendUnavailableError(query.state.error),
+        ),
+    () => false,
+  );
+}
+
+function OfflineNotice({ onRetry }: { onRetry: () => void }) {
+  return (
+    <div
+      role="alert"
+      data-ocid="layout.offline.error_state"
+      className="notice-offline flex flex-wrap items-center gap-2 rounded-md px-3 py-2 text-sm"
+    >
+      <AlertTriangle className="size-4 shrink-0" aria-hidden="true" />
+      <span className="min-w-0 flex-1 font-medium">
+        {BACKEND_UNAVAILABLE_MESSAGE}
+      </span>
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        data-ocid="layout.offline.retry_button"
+        onClick={onRetry}
+      >
+        <RefreshCw aria-hidden="true" />
+        刷新页面
+      </Button>
+    </div>
+  );
+}
 
 function navItemFor(pathname: string): NavItem {
   const match = SHELL_NAV_ITEMS.find((item) =>
@@ -72,6 +131,7 @@ function navItemFor(pathname: string): NavItem {
 const NAV_ICONS: Record<string, LucideIcon> = {
   "/": LayoutDashboard,
   "/upload": Upload,
+  "/read-standard": FileCheck2,
   "/cases": Library,
   "/rules": ScrollText,
   "/plans": Lightbulb,
@@ -176,7 +236,9 @@ function PipelineIndicator() {
         type="button"
         variant="outline"
         size="sm"
-        title={driver.error ?? "自动处理已暂停"}
+        title={
+          driver.error ? backendErrorMessage(driver.error) : "自动处理已暂停"
+        }
         data-ocid="layout.pipeline.retry_button"
         className="shrink-0 border-destructive/40 text-destructive hover:bg-destructive/10"
         onClick={() => {
@@ -195,10 +257,17 @@ function PipelineIndicator() {
 export default function Layout() {
   const pathname = useRouterState({ select: (s) => s.location.pathname });
   const current = navItemFor(pathname);
-  const { role, isAdmin } = useCurrentRole();
+  const { role, isAdmin, isBackendUnavailable } = useCurrentRole();
   const signOut = useSignOut();
   const kickPipeline = usePipelineKick();
   useAutoPipeline();
+  useRunReadReport(true);
+  const pipelineDriver = usePipelineDriverState();
+  const queriesUnavailable = useBackendUnavailable();
+  const offline =
+    isBackendUnavailable ||
+    queriesUnavailable ||
+    isBackendUnavailableError(pipelineDriver.error);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const year = new Date().getFullYear();
   const host = encodeURIComponent(window.location.hostname);
@@ -314,6 +383,9 @@ export default function Layout() {
           data-ocid="layout.content"
           className="min-w-0 flex-1 animate-fade-up space-y-4 bg-background p-4 md:p-6"
         >
+          {offline && (
+            <OfflineNotice onRetry={() => window.location.reload()} />
+          )}
           <Outlet />
         </main>
 

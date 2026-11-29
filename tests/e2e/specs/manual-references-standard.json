@@ -1,0 +1,30 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "manual-references-standard",
+    "kind": "interactive",
+    "goal": "Execution manual section 2.1 references the reading standard v1",
+    "requirementIndexes": [
+      14,
+      15
+    ],
+    "acceptanceCriteriaIndexes": [
+      7
+    ],
+    "startPath": "/manual",
+    "steps": [
+      "Sign in",
+      "Reload the page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "表格读取格式标准"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "表格读取格式标准"
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@
         "5d10690527b63f54",
         "6a0134f65cd70356"
       ],
-      "last": "passed"
+      "last": "failed"
     },
     "feedback-review": {
       "plan": [
@@ -59,10 +59,25 @@
       ],
       "last": "passed"
     },
+    "manual-references-standard": {
+      "plan": [
+        "21a69eb44052b7b7",
+        "6525a27f668c2d9a",
+        "c7009b1a3a9e12bf"
+      ],
+      "last": "passed"
+    },
     "manual-v2": {
       "plan": [
         "6217db2de17e17a7",
         "97a09fd8195386cf"
+      ],
+      "last": "passed"
+    },
+    "non-admin-no-standard": {
+      "plan": [
+        "b3a2fe2810d3fdb4",
+        "dc2101dafbfabafa"
       ],
       "last": "passed"
     },
@@ -125,6 +140,19 @@
       ],
       "last": "passed"
     },
+    "read-standard-page": {
+      "plan": [
+        "1c44d610690d46dc",
+        "36adbe3702bf0c6b",
+        "411d28fa9d9be8c0",
+        "45d33bcc314e9448",
+        "7667a28712e20826",
+        "c75cc4644fbe39bd",
+        "dc2101dafbfabafa",
+        "fb405f02be837a85"
+      ],
+      "last": "passed"
+    },
     "sign-in-overview": {
       "plan": [
         "1e93f207dc9f3bb5",
@@ -156,6 +184,21 @@
         "f90f527531f6b9a0"
       ],
       "last": "passed"
+    },
+    "upload-standard-report": {
+      "plan": [
+        "01c36341065d5287",
+        "3a6ee749516a8d07",
+        "8102fc6e3b581aa7",
+        "8c84de106c8da4a9",
+        "90f08b0e48d17b59",
+        "a8d8542bd0c2714f",
+        "afd45ba9b9bfa014",
+        "aff27e5dea2879ac",
+        "b6896c06566f7053",
+        "e0e5820c84738df7"
+      ],
+      "last": "passed"
     }
   },
   "order": [
@@ -173,6 +216,10 @@
     "plugin-daily-update",
     "upload-page-loads",
     "open-upload-page",
-    "approvals-page-shell"
+    "approvals-page-shell",
+    "read-standard-page",
+    "upload-standard-report",
+    "manual-references-standard",
+    "non-admin-no-standard"
   ]
 }

@@ -1,4 +1,11 @@
 import {
+  ConformanceLevel,
+  FieldRequirement,
+  type ReadStandard,
+  type StandardField,
+  type TabStandard,
+} from "@/backend";
+import {
   type DataRow,
   collectDataRows,
   headerColumns,
@@ -24,6 +31,105 @@ export interface BlockedFile {
 }
 
 export type FileAnalysis = RecognizedFile | BlockedFile;
+
+/** Expected conformance of a recognized file, computed with the same rules as the backend report. */
+export interface ExpectedConformance {
+  /** Standard tab the file maps to, or null when the standard has no matching tab. */
+  standardTab: string | null;
+  level: ConformanceLevel;
+  missingRequired: string[];
+  missingOptional: string[];
+  unrecognizedColumns: string[];
+}
+
+/** The one standard tab whose short headers must match whole-cell. */
+const EXACT_TAB = "工作方法";
+
+/** Same normalisation as the backend: lower-case, drop spaces, underscores, hyphens and newlines. */
+function normStd(text: string): string {
+  return text.toLowerCase().replace(/[ _\-\n]/g, "");
+}
+
+function hasAny(header: string, words: readonly string[]): boolean {
+  return words.some((word) => header.includes(normStd(word)));
+}
+
+function findStandardTab(
+  standard: ReadStandard,
+  tabName: string,
+  headersNorm: string[],
+): TabStandard | null {
+  const byName = standard.tabs.find((s) =>
+    hasAny(normStd(tabName), s.recognitionByName),
+  );
+  if (byName) return byName;
+  const byHeader = standard.tabs.find((s) => {
+    const exact = s.tab === EXACT_TAB;
+    return s.recognitionByHeader.every((word) => {
+      const n = normStd(word);
+      return headersNorm.some((h) => (exact ? h === n : h.includes(n)));
+    });
+  });
+  return byHeader ?? null;
+}
+
+function fieldHits(field: StandardField, header: string, exact: boolean) {
+  if (exact) return field.headerSynonyms.some((s) => normStd(s) === header);
+  return (
+    hasAny(header, field.headerSynonyms) &&
+    !hasAny(header, field.excludedHeaderWords)
+  );
+}
+
+/** Maps file columns to standard fields (first column per field, first field per column), like the backend. */
+export function expectedConformance(
+  standard: ReadStandard,
+  file: RecognizedFile,
+): ExpectedConformance {
+  const headers = file.columns.map((c) => c.trim());
+  const headersNorm = headers.map(normStd);
+  const std = findStandardTab(standard, file.signature.tab, headersNorm);
+  if (!std) {
+    return {
+      standardTab: null,
+      level: ConformanceLevel.nonConformant,
+      missingRequired: [],
+      missingOptional: [],
+      unrecognizedColumns: headers,
+    };
+  }
+  const exact = std.tab === EXACT_TAB;
+  const fieldCols = std.fields.map((field) => {
+    const index = headersNorm.findIndex(
+      (h) => h !== "" && fieldHits(field, h, exact),
+    );
+    return index === -1 ? null : index;
+  });
+  const missingRequired: string[] = [];
+  const missingOptional: string[] = [];
+  std.fields.forEach((field, j) => {
+    if (fieldCols[j] !== null) return;
+    if (field.requirement === FieldRequirement.required) {
+      missingRequired.push(field.name);
+    } else {
+      missingOptional.push(field.name);
+    }
+  });
+  const unrecognizedColumns = headers.filter((_, i) => !fieldCols.includes(i));
+  const level =
+    missingRequired.length > 0
+      ? ConformanceLevel.nonConformant
+      : missingOptional.length > 0 || unrecognizedColumns.length > 0
+        ? ConformanceLevel.partial
+        : ConformanceLevel.conformant;
+  return {
+    standardTab: std.tab,
+    level,
+    missingRequired,
+    missingOptional,
+    unrecognizedColumns,
+  };
+}
 
 /** Reads the file as text (never writes to it), parses it and detects its tab from header text. */
 export async function analyzeFile(file: File): Promise<FileAnalysis> {

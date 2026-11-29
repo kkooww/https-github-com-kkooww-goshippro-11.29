@@ -9,6 +9,8 @@ import Result "mo:core/Result";
 import Runtime "mo:core/Runtime";
 import Types "../types/common";
 import T "ingest-text";
+import Array "mo:core/Array";
+import ReadStandard "read-standard";
 
 // Ingest domain logic: chunked, idempotent upload of parsed CSV rows into the administrator-only evidence layer.
 module {
@@ -503,7 +505,10 @@ module {
       } else { "北京时间(UTC+8);无时区后缀按北京时间,带偏移的按偏移换算" };
       out.add({
         tab = t.tab;
-        fields = t.columns.map(func c = { name = c; meaning = T.fieldMeaning(c) });
+        fields = if (chat) { t.columns.map(func c = { name = c; meaning = T.fieldMeaning(c) }) } else {
+          let meanings = ReadStandard.fieldMeanings(t.tab, t.columns);
+          Array.tabulate(t.columns.size(), func i = { name = t.columns[i]; meaning = meanings[i] });
+        };
         headerRowIndex = t.headerRowIndex;
         primaryKey = if (chat) { "(群 JID, 原生消息 ID)" } else { "整行内容指纹(页签 + 全部单元格哈希),无原生主键" };
         rowCount = t.rowCount;

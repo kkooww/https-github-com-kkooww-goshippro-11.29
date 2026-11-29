@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "non-admin-no-standard",
+    "kind": "interactive",
+    "goal": "A second, non-admin user cannot see the reading standard contents (App.tsx:65 route guard)",
+    "requirementIndexes": [
+      0
+    ],
+    "acceptanceCriteriaIndexes": [
+      8
+    ],
+    "startPath": "/read-standard",
+    "persona": "reviewer",
+    "steps": [
+      "Press the Sign in button"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectNoText": "我方公司人员"
+      }
+    ]
+  }
+}

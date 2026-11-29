@@ -230,6 +230,174 @@ module {
     hasLedgerTab : Bool;
   };
 
+  // ------------------------------------------------- reading standard (表格读取格式标准)
+
+  public type FieldRequirement = { #required; #optional };
+
+  // 符合 / 部分符合 / 不符合
+  public type ConformanceLevel = { #conformant; #partial; #nonConformant };
+
+  public type StandardField = {
+    // standard field name (stable identifier used in reports)
+    name : Text;
+    meaningZh : Text;
+    requirement : FieldRequirement;
+    // header texts (or keywords) accepted for this field
+    headerSynonyms : [Text];
+    // header words that disqualify a column even if a synonym matches
+    excludedHeaderWords : [Text];
+    valueFormat : Text;
+  };
+
+  public type TabStandard = {
+    tab : Text;
+    purpose : Text;
+    // recognition: tab name patterns, then header features
+    recognitionByName : [Text];
+    recognitionByHeader : [Text];
+    headerRowRule : Text;
+    primaryKey : Text;
+    timeFormat : Text;
+    timeZone : Text;
+    dedupRule : Text;
+    fields : [StandardField];
+  };
+
+  public type ConformanceDefinition = {
+    level : ConformanceLevel;
+    labelZh : Text;
+    definitionZh : Text;
+  };
+
+  public type ReadStandard = {
+    version : Text;
+    effectiveDate : Text;
+    generalChatRules : [Text];
+    conformanceLevels : [ConformanceDefinition];
+    tabs : [TabStandard];
+  };
+
+  // ------------------------------------------------- standard-based import report
+
+  public type IssueSeverity = { #high; #medium; #low };
+
+  public type ReportIssue = {
+    severity : IssueSeverity;
+    tab : Text;
+    descriptionZh : Text;
+  };
+
+  public type ColumnReport = {
+    columnIndex : Nat;
+    originalHeader : Text;
+    // standard field name, null = 未识别
+    mappedField : ?Text;
+    // standard field name or "未识别"
+    mappedLabelZh : Text;
+    rowsWithColumn : Nat;
+    nonEmpty : Nat;
+    // non-empty ratio in basis points (10000 = 100%)
+    fillRateBp : Nat;
+    // de-identified sample value
+    sampleValue : ?Text;
+  };
+
+  public type TabReport = {
+    // expected standard tab name
+    tab : Text;
+    // stored tab name recognized as this standard tab (null = not uploaded / not recognized)
+    recognizedTab : ?Text;
+    fileName : ?Text;
+    uploaded : Bool;
+    headerRowIndex : ?Nat;
+    rowCount : Nat;
+    timeStart : ?Timestamp;
+    timeEnd : ?Timestamp;
+    columns : [ColumnReport];
+    missingRequired : [Text];
+    missingOptional : [Text];
+    unrecognizedColumns : [Text];
+    conformance : ConformanceLevel;
+    issues : [ReportIssue];
+  };
+
+  public type ReportSummary = {
+    standardVersion : Text;
+    tabsExpected : Nat;
+    tabsUploaded : Nat;
+    conformantCount : Nat;
+    partialCount : Nat;
+    nonConformantCount : Nat;
+    // all issues across tabs, sorted high -> medium -> low
+    issues : [ReportIssue];
+  };
+
+  public type ReportStatus = { #notStarted; #running; #done };
+
+  public type ReportProgress = {
+    status : ReportStatus;
+    runId : Nat;
+    rowsScanned : Nat;
+    rowsTotal : Nat;
+    startedAt : ?Timestamp;
+    updatedAt : ?Timestamp;
+    finishedAt : ?Timestamp;
+    // true when uploads finished after the cached report was computed: regenerate with runReadReportStep
+    stale : Bool;
+  };
+
+  public type ReadReport = {
+    progress : ReportProgress;
+    summary : ?ReportSummary;
+    tabs : [TabReport];
+  };
+
+  public type ReadReportStepResult = {
+    done : Bool;
+    rowsProcessed : Nat;
+    progress : ReportProgress;
+  };
+
+  // Internal accumulators for the bounded, resumable report computation.
+  public type ColumnAccum = {
+    header : Text;
+    // first position the header was seen at
+    order : Nat;
+    var rowsWithColumn : Nat;
+    var nonEmpty : Nat;
+    var sample : ?Text;
+  };
+
+  public type TabAccum = {
+    tab : Text;
+    // header text -> accumulator
+    columns : Map.Map<Text, ColumnAccum>;
+    var rows : Nat;
+    var timeStart : ?Timestamp;
+    var timeEnd : ?Timestamp;
+  };
+
+  public type ReadReportState = {
+    var status : ReportStatus;
+    var runId : Nat;
+    // next raw row id to scan; rawRowEnd = ingest.counters.nextRawRowId when the run started
+    var rawRowCursor : Nat;
+    var rawRowEnd : Nat;
+    var rowsScanned : Nat;
+    var startedAt : ?Timestamp;
+    var updatedAt : ?Timestamp;
+    var finishedAt : ?Timestamp;
+    // upload fingerprint the cached report is based on (nextRawRowId and nextSessionId at run start)
+    var basedOnRawRowEnd : Nat;
+    var basedOnSessionEnd : Nat;
+    // explicit regeneration mark (set when an upload finishes)
+    var stale : Bool;
+    // stored tab name -> accumulator for the running run
+    accum : Map.Map<Text, TabAccum>;
+    var cachedTabs : [TabReport];
+    var cachedSummary : ?ReportSummary;
+  };
+
   public type IngestState = {
     // ---- unchanged stored shapes (existing data is reused as is)
     sessions : Map.Map<Nat, UploadSession>;
@@ -662,6 +830,23 @@ module {
     timeEnd : ?Timestamp;
     lastSessionId : Nat;
     lastUploadedAt : Timestamp;
+  };
+
+  // One row per standard tab of the cached reading-standard report (no sample values).
+  public type OqlReadReportTab = {
+    tab : Text;
+    recognizedTab : ?Text;
+    uploaded : Bool;
+    headerRowIndex : ?Nat;
+    rowCount : Nat;
+    timeStart : ?Timestamp;
+    timeEnd : ?Timestamp;
+    conformance : Text;
+    columnCount : Nat;
+    missingRequiredCount : Nat;
+    missingOptionalCount : Nat;
+    unrecognizedColumnCount : Nat;
+    issueCount : Nat;
   };
 
   public type OqlSession = {

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "trace-1",
+  "createdAt": "2026-11-28T19:04:25.144Z",
+  "payload": {
+    "actions": [
+      {
+        "name": "tap",
+        "summary": "tap button \"8. 原生消息 8\" in \"8.\"",
+        "target": {
+          "role": "button",
+          "name": "8. 原生消息 8",
+          "within": "8."
+        }
+      }
+    ],
+    "executor": {
+      "name": "e2e-default-agent",
+      "version": "2"
+    },
+    "recordedFor": {
+      "testId": "read-standard-page.e2e.ts::read-standard-page",
+      "targetId": "web",
+      "instructionDigest": "b834dead915a20bfa2a2ee376f4bf0aa11675ce8eac52bfddffb8c3e272d344c",
+      "paramsDigest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "callIndex": 0,
+      "agent": "default"
+    },
+    "recordedBy": {
+      "provider": "anthropic.messages",
+      "model": "claude-opus-5-5"
+    },
+    "summary": "I selected the 8. 原生消息 tab, and the page switched to show it. The heading now reads \"8.原生消息\" with \"8 个标准字段 · 必填 6\", and the field table lists 群JID, 原生消息ID, 消息时间, 发言人, 正文, 消息版本键, 消息类型 and 撤回标记.",
+    "startPath": "/read-standard",
+    "endPath": "/read-standard",
+    "endAnchors": [
+      {
+        "role": "heading",
+        "name": "8.原生消息"
+      },
+      {
+        "text": "8 个标准字段 · 必填 6"
+      },
+      {
+        "text": "WhatsApp 群原生聊天消息,是案例、规则和回复方案的原始证据(原始内容仅管理员可见)。"
+      },
+      {
+        "text": "消息版本键"
+      },
+      {
+        "text": "消息时间"
+      },
+      {
+        "text": "发言人"
+      },
+      {
+        "text": "正文"
+      },
+      {
+        "text": "原生消息ID"
+      }
+    ],
+    "goneAnchors": [
+      {
+        "role": "heading",
+        "name": "1.导出索引"
+      },
+      {
+        "text": "5 个标准字段 · 必填 3"
+      },
+      {
+        "text": "记录本次导出包含哪些 CSV 文件、对应的原工作表及其状态(可见/隐藏),用于核对 13 份文件是否齐全。"
+      },
+      {
+        "text": "CSV 文件"
+      },
+      {
+        "text": "原工作表"
+      },
+      {
+        "text": "原状态"
+      },
+      {
+        "text": "CSV 文件(文件名)"
+      },
+      {
+        "text": "无原生主键时按整行内容指纹(页签 + 全部单元格的 64 位哈希)去重:重复行只计数,不重复写入"
+      }
+    ],
+    "endWaitMs": 13794,
+    "keyedBy": {
+      "cacheSchema": "trace-1",
+      "policyVersion": "conservative/6",
+      "project": "403fcccf39e2650a7e389bda5a9246bfe8c725769a98b3a749be67a096c16423",
+      "platform": "web",
+      "engineName": "web",
+      "engineSpiVersion": 1,
+      "appIdentity": "aec5acc8a8d7ba14d388c35095196d67ae7ad7199ff1168a3230addcf190cf8d",
+      "agentContextDigest": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

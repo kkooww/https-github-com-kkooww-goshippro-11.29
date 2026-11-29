@@ -2,6 +2,7 @@ import { PageHeader } from "@/components/PageHeader";
 import { EmptyState } from "@/components/StateViews";
 import { CoveragePanel } from "@/components/upload/CoveragePanel";
 import { DataDictionaryPanel } from "@/components/upload/DataDictionaryPanel";
+import { StandardReportPanel } from "@/components/upload/StandardReportPanel";
 import {
   UploadSessionsPanel,
   UploadedTabsPanel,
@@ -33,6 +34,7 @@ export default function UploadPage() {
         <UploadedTabsPanel />
         <UploadSessionsPanel />
       </div>
+      <StandardReportPanel />
       <DataDictionaryPanel />
       <CoveragePanel />
     </div>

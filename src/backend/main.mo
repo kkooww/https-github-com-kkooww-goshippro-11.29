@@ -50,9 +50,10 @@ actor {
   let pipeline : Types.PipelineState;
   let replies : Types.ReplyState;
   let pluginSync : Types.PluginSyncState;
+  let readReport : Types.ReadReportState;
 
   // ---- domain APIs (shadow replies use the Caffeine Inference backend path inside the shadow-eval mixin)
-  include IngestMixin(accessControlState, approvalState, ingest, knowledge);
+  include IngestMixin(accessControlState, approvalState, ingest, knowledge, readReport);
   include KnowledgeMixin(accessControlState, approvalState, knowledge, ops, replies);
   include ShadowEvalMixin(accessControlState, approvalState, ingest, knowledge, ops);
 
@@ -502,8 +503,49 @@ actor {
     };
   };
 
+  func oqlReadReportTab(t : Types.TabReport) : Types.OqlReadReportTab {
+    {
+      tab = t.tab;
+      recognizedTab = t.recognizedTab;
+      uploaded = t.uploaded;
+      headerRowIndex = t.headerRowIndex;
+      rowCount = t.rowCount;
+      timeStart = t.timeStart;
+      timeEnd = t.timeEnd;
+      conformance = switch (t.conformance) {
+        case (#conformant) { "符合" };
+        case (#partial) { "部分符合" };
+        case (#nonConformant) { "不符合" };
+      };
+      columnCount = t.columns.size();
+      missingRequiredCount = t.missingRequired.size();
+      missingOptionalCount = t.missingOptional.size();
+      unrecognizedColumnCount = t.unrecognizedColumns.size();
+      issueCount = t.issues.size();
+    };
+  };
+
   include Expose({
     entities = [
+      Entity.new<Types.OqlReadReportTab>("readReportTab", func() = readReport.cachedTabs.values().map(oqlReadReportTab), "ReadReportTab", "tab")
+        .sample({
+          tab = "";
+          recognizedTab = ?"";
+          uploaded = false;
+          headerRowIndex = ?0;
+          rowCount = 0;
+          timeStart = ?0;
+          timeEnd = ?0;
+          conformance = "";
+          columnCount = 0;
+          missingRequiredCount = 0;
+          missingOptionalCount = 0;
+          unrecognizedColumnCount = 0;
+          issueCount = 0;
+        })
+        .ownedByWith("tab", oqlCanSee)
+        .controllerOrScoped()
+        .build(),
       Entity.new<Types.OqlGroupMapping>("groupMapping", func() = plugin.groupMappings.values().map(oqlGroupMapping), "GroupMapping", "id")
         .sample({ id = 0; groupName = ""; customerName = ""; customerKey = ?""; updatedAt = 0; source = ""; groupRef = ?"" })
         .ownedByWith("id", oqlCanSee)

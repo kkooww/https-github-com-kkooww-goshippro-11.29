@@ -4,15 +4,8 @@
     "id": "approvals-page-shell",
     "kind": "interactive",
     "goal": "Signed-in user sees the app shell with the manual update entry and opens the reply approvals page, which survives a reload",
-    "requirementIndexes": [
-      4,
-      5,
-      12
-    ],
-    "acceptanceCriteriaIndexes": [
-      0,
-      10
-    ],
+    "requirementIndexes": [],
+    "acceptanceCriteriaIndexes": [],
     "steps": [
       "Sign in",
       "Open 回复审批 in the sidebar",

@@ -8,6 +8,14 @@ const TH =
   "sticky top-0 z-10 whitespace-nowrap border-b bg-muted px-3 py-2 text-left text-xs font-medium text-muted-foreground";
 const TD = "border-b px-3 py-2 align-top text-sm";
 
+/** Backend marker for columns the reading-format standard does not cover. */
+const UNCONFIRMED = "含义待人工确认";
+
+function standardFieldCount(entry: DataDictionaryEntry): number {
+  return entry.fields.filter((f) => f.meaning && f.meaning !== UNCONFIRMED)
+    .length;
+}
+
 function timeRange(entry: DataDictionaryEntry): string {
   if (entry.timeStart === undefined && entry.timeEnd === undefined) {
     return "未识别";
@@ -68,14 +76,21 @@ function DictionaryTable({ entries }: { entries: DataDictionaryEntry[] }) {
               <td className={`${TD} min-w-56`}>
                 <details>
                   <summary className="cursor-pointer text-xs text-muted-foreground">
-                    共 {entry.fields.length} 个字段
+                    共 {entry.fields.length} 个字段 · 标准含义{" "}
+                    {standardFieldCount(entry)} 个
                   </summary>
                   <dl className="mt-1 space-y-0.5 text-xs">
                     {withKeys(entry.fields).map(([key, field]) => (
                       <div key={key} className="flex gap-2">
                         <dt className="shrink-0 font-medium">{field.name}</dt>
-                        <dd className="text-muted-foreground">
-                          {field.meaning}
+                        <dd
+                          className={
+                            field.meaning === UNCONFIRMED
+                              ? "rounded px-1 badge-conform-partial"
+                              : "text-muted-foreground"
+                          }
+                        >
+                          {field.meaning || UNCONFIRMED}
                         </dd>
                       </div>
                     ))}

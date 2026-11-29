@@ -1,8 +1,16 @@
-import type { Overview } from "@/backend";
+import type { Overview, ReadReport, ReadStandard } from "@/backend";
 import { StepState } from "@/backend";
 import { type ZipEntry, serializeRows } from "@/lib/exporters";
 import { APP_NAME, STEP_STATE_LABEL } from "@/lib/labels";
+import {
+  READ_STANDARD_TITLE,
+  buildReadReportMarkdown,
+  buildReadStandardMarkdown,
+} from "@/lib/readStandardDoc";
 import type { ExportDataset } from "./datasets";
+
+const STANDARD_PATH = "standards/read_standard_v1.md";
+const REPORT_PATH = "standards/read_report_latest.md";
 
 export interface DatasetResult {
   dataset: ExportDataset;
@@ -79,6 +87,7 @@ export function buildReadme(
   results: DatasetResult[],
   overview: Overview | null,
   generatedAt: string,
+  docs: StandardDocs,
 ): string {
   const incompleteSteps =
     overview?.steps.filter((s) => s.state !== StepState.done) ?? [];
@@ -104,8 +113,12 @@ export function buildReadme(
   }
   for (const item of overview?.missingItems ?? [])
     lines.push(`- ⚠ 缺失项:${item}`);
+  if (!docs.standard) lines.push(`- ⚠ 读取格式标准未取得:${STANDARD_PATH}`);
+  if (!docs.report) lines.push(`- ⚠ 按标准导入报告未取得:${REPORT_PATH}`);
   if (
     overview &&
+    docs.standard &&
+    docs.report &&
     incompleteSteps.length === 0 &&
     overview.missingItems.length === 0
   ) {
@@ -142,23 +155,43 @@ export function buildReadme(
     "## 五、其他 agent 如何继续",
     "",
     "1. 先读 manual/execution_manual_v2.md(执行手册 v2:工作标准、流程、验收标准)。",
-    "2. 再读 PROGRESS.md,从标记为「⚠ 未完成」的步骤和缺失项接手。",
-    "3. 数据在 data/jsonl 下(保留完整嵌套结构);data/csv 为同内容的表格版本,多行文本已按 CSV 规范加引号,嵌套字段为 JSON 文本。",
-    "4. 时间字段为 ISO 8601(UTC);标识字段为数字或文本。",
-    "5. 规则与模板进入检索前必须人工审批,过期立即不再检索;指定场景一律转人工。",
-    "6. 影子回复只记录与复制,不得向客户外发。",
-    "7. 增量读取使用 48 小时重叠窗口,按 (群 JID, 消息 ID) 去重;请勿修改源表格。",
+    `2. 读取上传文件时以 ${STANDARD_PATH}(《表格读取格式标准 v1》)为准,最新检查结果见 ${REPORT_PATH}。`,
+    "3. 再读 PROGRESS.md,从标记为「⚠ 未完成」的步骤和缺失项接手。",
+    "4. 数据在 data/jsonl 下(保留完整嵌套结构);data/csv 为同内容的表格版本,多行文本已按 CSV 规范加引号,嵌套字段为 JSON 文本。",
+    "5. 时间字段为 ISO 8601(UTC);标识字段为数字或文本。",
+    "6. 规则与模板进入检索前必须人工审批,过期立即不再检索;指定场景一律转人工。",
+    "7. 影子回复只记录与复制,不得向客户外发。",
+    "8. 增量读取使用 48 小时重叠窗口,按 (群 JID, 消息 ID) 去重;请勿修改源表格。",
     "",
     "## 六、目录结构",
     "",
     "- README.md:本文件",
     "- PROGRESS.md:进度与缺失项",
     "- manual/execution_manual_v2.md:执行手册 v2",
+    `- ${STANDARD_PATH}:《表格读取格式标准 v1》(只读)`,
+    `- ${REPORT_PATH}:按标准导入报告(最新)`,
     "- data/csv/*.csv:各表 CSV(UTF-8,带 BOM)",
     "- data/jsonl/*.jsonl:各表 JSONL(每行一条记录)",
     "",
   );
   return lines.join("\n");
+}
+
+/** Reading standard and latest standard-based report; null when not available yet. */
+export interface StandardDocs {
+  standard: ReadStandard | null;
+  standardError: string | null;
+  report: ReadReport | null;
+  reportError: string | null;
+}
+
+function unavailableDoc(title: string, reason: string | null): string {
+  return [
+    `# ${title}`,
+    "",
+    `> ⚠ 导出时尚未取得(${reason ?? "暂无数据"}),请到应用「表格读取格式标准」页(/read-standard)查看后重新导出。`,
+    "",
+  ].join("\n");
 }
 
 export function buildPackageEntries(
@@ -167,14 +200,30 @@ export function buildPackageEntries(
   overviewError: string | null,
   manualText: string,
   generatedAt: string,
+  docs: StandardDocs,
 ): ZipEntry[] {
   const entries: ZipEntry[] = [
-    { path: "README.md", content: buildReadme(results, overview, generatedAt) },
+    {
+      path: "README.md",
+      content: buildReadme(results, overview, generatedAt, docs),
+    },
     {
       path: "PROGRESS.md",
       content: buildProgressMarkdown(overview, overviewError, generatedAt),
     },
     { path: "manual/execution_manual_v2.md", content: manualText },
+    {
+      path: STANDARD_PATH,
+      content: docs.standard
+        ? buildReadStandardMarkdown(docs.standard, generatedAt)
+        : unavailableDoc(`《${READ_STANDARD_TITLE} v1》`, docs.standardError),
+    },
+    {
+      path: REPORT_PATH,
+      content: docs.report
+        ? buildReadReportMarkdown(docs.report, generatedAt)
+        : unavailableDoc("按标准导入报告(最新)", docs.reportError),
+    },
   ];
   for (const { dataset, rows } of results) {
     if (rows === null) continue;

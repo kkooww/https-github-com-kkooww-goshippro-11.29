@@ -2,6 +2,7 @@ import { StepState } from "@/backend";
 import { Panel } from "@/components/PageHeader";
 import { Button } from "@/components/ui/button";
 import { useBackendReady } from "@/hooks/useBackend";
+import { useReadReport, useReadStandard } from "@/hooks/useReadStandard";
 import { useOverview } from "@/hooks/useWorkflow";
 import { createZip, downloadBlob, fileStamp } from "@/lib/exporters";
 import { errorText, formatDateTime, nowTimestamp } from "@/lib/format";
@@ -10,11 +11,17 @@ import { AlertTriangle, Loader2, PackageOpen } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import type { ExportDataset } from "./datasets";
-import { type DatasetResult, buildPackageEntries } from "./packageDocs";
+import {
+  type DatasetResult,
+  type StandardDocs,
+  buildPackageEntries,
+} from "./packageDocs";
 
 export function PackagePanel({ datasets }: { datasets: ExportDataset[] }) {
   const { ready } = useBackendReady();
   const overview = useOverview();
+  const readStandard = useReadStandard();
+  const readReport = useReadReport();
   const [status, setStatus] = useState<string | null>(null);
   const [failures, setFailures] = useState<string[]>([]);
 
@@ -41,6 +48,23 @@ export function PackagePanel({ datasets }: { datasets: ExportDataset[] }) {
       const overviewError = data
         ? null
         : errorText(latest.error ?? overview.error);
+      setStatus("正在读取读取格式标准与导入报告…");
+      const [stdLatest, reportLatest] = await Promise.all([
+        readStandard.refetch(),
+        readReport.refetch(),
+      ]);
+      const standardData = stdLatest.data ?? readStandard.data ?? null;
+      const reportData = reportLatest.data ?? readReport.data ?? null;
+      const docs: StandardDocs = {
+        standard: standardData,
+        standardError: standardData
+          ? null
+          : errorText(stdLatest.error ?? readStandard.error),
+        report: reportData,
+        reportError: reportData
+          ? null
+          : errorText(reportLatest.error ?? readReport.error),
+      };
       setStatus("正在打包…");
       const generatedAt = formatDateTime(nowTimestamp());
       const zip = createZip(
@@ -50,14 +74,18 @@ export function PackagePanel({ datasets }: { datasets: ExportDataset[] }) {
           overviewError,
           MANUAL_MARKDOWN,
           generatedAt,
+          docs,
         ),
       );
       downloadBlob(zip, `goshippro_handoff_${fileStamp()}.zip`);
       const failed = results.filter((r) => r.rows === null);
-      setFailures(
-        failed.map((r) => `${r.dataset.label}:${r.error ?? "读取失败"}`),
-      );
-      if (failed.length === 0 && data) toast.success("交接包已下载");
+      setFailures([
+        ...failed.map((r) => `${r.dataset.label}:${r.error ?? "读取失败"}`),
+        ...(standardData ? [] : ["读取格式标准:暂未取得"]),
+        ...(reportData ? [] : ["按标准导入报告:暂未取得"]),
+      ]);
+      if (failed.length === 0 && data && standardData && reportData)
+        toast.success("交接包已下载");
       else toast.warning("交接包已下载,但部分内容缺失,详见 README");
     } catch (error) {
       toast.error(`生成交接包失败:${errorText(error)}`);
@@ -92,7 +120,8 @@ export function PackagePanel({ datasets }: { datasets: ExportDataset[] }) {
     >
       <p>
         一键打包当前已有的全部成果(ZIP):每张表的 CSV 与 JSONL、执行手册 v2、
-        进度与缺失项清单、交接说明
+        《表格读取格式标准
+        v1》与最新的按标准导入报告、进度与缺失项清单、交接说明
         README。半成品也可以导出,未完成部分会被明确标记。
       </p>
       <p className="text-muted-foreground">
@@ -129,7 +158,7 @@ export function PackagePanel({ datasets }: { datasets: ExportDataset[] }) {
             aria-hidden="true"
           />
           <div>
-            <p className="font-medium">以下数据表读取失败,未写入交接包:</p>
+            <p className="font-medium">以下内容未取得,未写入或已在包内标记:</p>
             <ul className="list-inside list-disc">
               {failures.map((f) => (
                 <li key={f}>{f}</li>

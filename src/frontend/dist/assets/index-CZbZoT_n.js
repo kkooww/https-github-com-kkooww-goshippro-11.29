@@ -17159,7 +17159,7 @@ function isPlainObject$1(o) {
 function hasObjectPrototype$1(o) {
 	return Object.prototype.toString.call(o) === "[object Object]";
 }
-function sleep$2(timeout) {
+function sleep$3(timeout) {
 	return new Promise((resolve) => {
 		timeoutManager.setTimeout(resolve, timeout);
 	});
@@ -17455,7 +17455,7 @@ function createRetryer(config) {
 			}
 			failureCount++;
 			config.onFail?.(failureCount, error);
-			sleep$2(delay).then(() => {
+			sleep$3(delay).then(() => {
 				return canContinue() ? void 0 : pause();
 			}).then(() => {
 				if (isRetryCancelled) reject(error);
@@ -35833,7 +35833,7 @@ function Button({ className, variant, size, asChild = false, ...props }) {
 		...props
 	});
 }
-var Result_21 = Variant({
+var Result_22 = Variant({
 	"ok": Null,
 	"err": Variant({
 		"FrontendOriginsNotConfigured": Null,
@@ -35873,7 +35873,7 @@ var ApiError = Variant({
 	"notFound": Null,
 	"unauthorized": Null
 });
-var Result_16 = Variant({
+var Result_17 = Variant({
 	"ok": Nat,
 	"err": ApiError
 });
@@ -35902,7 +35902,7 @@ var ChunkInput = Record({
 	"headerRowIndex": Nat,
 	"columns": Vec(Text)
 });
-var Result_20 = Variant({
+var Result_21 = Variant({
 	"ok": Record({
 		"added": Nat,
 		"messagesRevoked": Nat,
@@ -35920,7 +35920,7 @@ var UserRole$1 = Variant({
 	"user": Null,
 	"guest": Null
 });
-var Result_19 = Variant({
+var Result_20 = Variant({
 	"ok": Record({
 		"skipped": Vec(Record({
 			"id": Nat,
@@ -35941,7 +35941,7 @@ var InviteStatus$1 = Variant({
 	"invalid": Null,
 	"usedUp": Null
 });
-var Result_18 = Variant({
+var Result_19 = Variant({
 	"ok": Record({
 		"done": Bool,
 		"removed": Nat
@@ -35957,7 +35957,7 @@ var PluginAccessKeyView = Record({
 	"name": Text,
 	"createdAt": Timestamp
 });
-var Result_17 = Variant({
+var Result_18 = Variant({
 	"ok": Record({
 		"key": PluginAccessKeyView,
 		"secret": Text
@@ -36204,7 +36204,7 @@ var KnowledgeStatus$1 = Variant({
 	"draft": Null,
 	"paused": Null
 });
-var Rule = Record({
+var Rule$1 = Record({
 	"id": Nat,
 	"status": KnowledgeStatus$1,
 	"topic": Text,
@@ -36226,7 +36226,7 @@ var Rule = Record({
 var Page_3 = Record({
 	"total": Nat,
 	"nextOffset": Opt(Nat),
-	"items": Vec(Rule)
+	"items": Vec(Rule$1)
 });
 var Template = Record({
 	"id": Nat,
@@ -36266,7 +36266,7 @@ var UploadSession = Record({
 	"headerRowIndex": Opt(Nat),
 	"columns": Vec(Text)
 });
-var Result_15 = Variant({
+var Result_16 = Variant({
 	"ok": UploadSession,
 	"err": ApiError
 });
@@ -36423,7 +36423,7 @@ var PackOption = Record({
 	"scenario": Text,
 	"basisSummary": Text
 });
-var Result_14 = Variant({
+var Result_15 = Variant({
 	"ok": Record({
 		"groups": Vec(PackGroup),
 		"generatedAt": Timestamp,
@@ -36432,6 +36432,109 @@ var Result_14 = Variant({
 		"options": Vec(PackOption)
 	}),
 	"err": ApiError
+});
+var ConformanceLevel$1 = Variant({
+	"nonConformant": Null,
+	"conformant": Null,
+	"partial": Null
+});
+var ReportIssue = Record({
+	"tab": Text,
+	"descriptionZh": Text,
+	"severity": Variant({
+		"low": Null,
+		"high": Null,
+		"medium": Null
+	})
+});
+var ColumnReport = Record({
+	"mappedField": Opt(Text),
+	"rowsWithColumn": Nat,
+	"originalHeader": Text,
+	"sampleValue": Opt(Text),
+	"columnIndex": Nat,
+	"mappedLabelZh": Text,
+	"nonEmpty": Nat,
+	"fillRateBp": Nat
+});
+var TabReport = Record({
+	"tab": Text,
+	"missingRequired": Vec(Text),
+	"timeStart": Opt(Timestamp),
+	"conformance": ConformanceLevel$1,
+	"unrecognizedColumns": Vec(Text),
+	"fileName": Opt(Text),
+	"missingOptional": Vec(Text),
+	"issues": Vec(ReportIssue),
+	"uploaded": Bool,
+	"timeEnd": Opt(Timestamp),
+	"headerRowIndex": Opt(Nat),
+	"recognizedTab": Opt(Text),
+	"rowCount": Nat,
+	"columns": Vec(ColumnReport)
+});
+var ReportSummary = Record({
+	"partialCount": Nat,
+	"tabsExpected": Nat,
+	"conformantCount": Nat,
+	"issues": Vec(ReportIssue),
+	"tabsUploaded": Nat,
+	"standardVersion": Text,
+	"nonConformantCount": Nat
+});
+var ReportProgress = Record({
+	"status": Variant({
+		"notStarted": Null,
+		"done": Null,
+		"running": Null
+	}),
+	"startedAt": Opt(Timestamp),
+	"updatedAt": Opt(Timestamp),
+	"stale": Bool,
+	"rowsTotal": Nat,
+	"rowsScanned": Nat,
+	"finishedAt": Opt(Timestamp),
+	"runId": Nat
+});
+var ReadReport = Record({
+	"tabs": Vec(TabReport),
+	"summary": Opt(ReportSummary),
+	"progress": ReportProgress
+});
+var FieldRequirement$1 = Variant({
+	"optional": Null,
+	"required": Null
+});
+var TabStandard = Record({
+	"tab": Text,
+	"headerRowRule": Text,
+	"fields": Vec(Record({
+		"headerSynonyms": Vec(Text),
+		"name": Text,
+		"excludedHeaderWords": Vec(Text),
+		"requirement": FieldRequirement$1,
+		"meaningZh": Text,
+		"valueFormat": Text
+	})),
+	"timeFormat": Text,
+	"recognitionByName": Vec(Text),
+	"dedupRule": Text,
+	"purpose": Text,
+	"timeZone": Text,
+	"primaryKey": Text,
+	"recognitionByHeader": Vec(Text)
+});
+var ConformanceDefinition = Record({
+	"labelZh": Text,
+	"definitionZh": Text,
+	"level": ConformanceLevel$1
+});
+var ReadStandard = Record({
+	"tabs": Vec(TabStandard),
+	"generalChatRules": Vec(Text),
+	"version": Text,
+	"conformanceLevels": Vec(ConformanceDefinition),
+	"effectiveDate": Text
 });
 var SummaryStatus = Record({
 	"legacyMessagesRemaining": Nat,
@@ -36494,7 +36597,7 @@ var FeedbackInput = Record({
 	"finalText": Text,
 	"groupName": Text
 });
-var Result_13 = Variant({
+var Result_14 = Variant({
 	"ok": Record({
 		"added": Nat,
 		"skipped": Nat
@@ -36505,7 +36608,7 @@ var GroupMappingRow = Record({
 	"customerName": Text,
 	"groupName": Text
 });
-var Result_12 = Variant({
+var Result_13 = Variant({
 	"ok": Record({
 		"added": Nat,
 		"skipped": Nat,
@@ -36679,7 +36782,7 @@ var Snapshot = Record({
 	"note": Text,
 	"createdAt": Timestamp,
 	"createdBy": Principal,
-	"rules": Vec(Rule)
+	"rules": Vec(Rule$1)
 });
 var Page_1 = Record({
 	"total": Nat,
@@ -36705,7 +36808,7 @@ var TabStat = Record({
 	"rowCount": Nat,
 	"columns": Vec(Text)
 });
-var Result_11 = Variant({
+var Result_12 = Variant({
 	"ok": PackExportMeta,
 	"err": ApiError
 });
@@ -36718,11 +36821,11 @@ var RedeemResult$1 = Variant({
 	"joined": Null,
 	"alreadyMember": Null
 });
-var Result_10 = Variant({
+var Result_11 = Variant({
 	"ok": PipelineStatus,
 	"err": ApiError
 });
-var Result_9 = Variant({
+var Result_10 = Variant({
 	"ok": FeedbackRecord,
 	"err": ApiError
 });
@@ -36740,11 +36843,11 @@ var ReplyDecision$1 = Variant({
 	"reject": Null,
 	"approve": Null
 });
-var Result_8 = Variant({
+var Result_9 = Variant({
 	"ok": ReplyOption,
 	"err": ApiError
 });
-var Result_7 = Variant({
+var Result_8 = Variant({
 	"ok": Record({
 		"exceptionsAdded": Nat,
 		"groupsTracked": Nat,
@@ -36755,11 +36858,11 @@ var Result_7 = Variant({
 	}),
 	"err": ApiError
 });
-var Result_6 = Variant({
+var Result_7 = Variant({
 	"ok": EvalRun,
 	"err": ApiError
 });
-var Result_5 = Variant({
+var Result_6 = Variant({
 	"ok": Record({
 		"status": PipelineStatus,
 		"batchProcessed": Nat,
@@ -36767,10 +36870,18 @@ var Result_5 = Variant({
 	}),
 	"err": ApiError
 });
+var Result_5 = Variant({
+	"ok": Record({
+		"done": Bool,
+		"rowsProcessed": Nat,
+		"progress": ReportProgress
+	}),
+	"err": ApiError
+});
 var SearchResult = Record({
 	"templates": Vec(Template),
 	"cases": Vec(Case),
-	"rules": Vec(Rule)
+	"rules": Vec(Rule$1)
 });
 var Result_4 = Variant({
 	"ok": ShadowResult,
@@ -36836,29 +36947,29 @@ var Result = Variant({
 });
 Service({
 	"_initialize_access_control": Func([], [], []),
-	"_internet_identity_sign_in_finish": Func([], [Result_21], []),
+	"_internet_identity_sign_in_finish": Func([], [Result_22], []),
 	"_internet_identity_sign_in_start": Func([], [Vec(Nat8)], []),
-	"addEvalCase": Func([EvalCaseInput], [Result_16], []),
-	"addException": Func([ExceptionInput], [Result_16], []),
-	"appendChunk": Func([Nat, ChunkInput], [Result_20], []),
+	"addEvalCase": Func([EvalCaseInput], [Result_17], []),
+	"addException": Func([ExceptionInput], [Result_17], []),
+	"appendChunk": Func([Nat, ChunkInput], [Result_21], []),
 	"assignCallerUserRole": Func([Principal, UserRole$1], [], []),
-	"batchApproveReplyOptions": Func([Vec(Nat)], [Result_19], []),
+	"batchApproveReplyOptions": Func([Vec(Nat)], [Result_20], []),
 	"beginUpload": Func([
 		Text,
 		Text,
 		UploadMode
-	], [Result_16], []),
+	], [Result_17], []),
 	"checkInvite": Func([Text], [InviteStatus$1], ["query"]),
-	"compactLegacyStorage": Func([], [Result_18], []),
+	"compactLegacyStorage": Func([], [Result_19], []),
 	"createInvite": Func([
 		Text,
 		Opt(Nat),
 		Opt(Time)
 	], [Text], []),
-	"createPluginKey": Func([Text], [Result_17], []),
-	"createRule": Func([RuleInput], [Result_16], []),
-	"createSnapshot": Func([Text], [Result_16], []),
-	"createTemplate": Func([TemplateInput], [Result_16], []),
+	"createPluginKey": Func([Text], [Result_18], []),
+	"createRule": Func([RuleInput], [Result_17], []),
+	"createSnapshot": Func([Text], [Result_17], []),
+	"createTemplate": Func([TemplateInput], [Result_17], []),
 	"deleteGroupMapping": Func([Nat], [Result_1], []),
 	"execute": Func([Text], [Result__1], ["query"]),
 	"exportCases": Func([Nat, Nat], [Page_12], ["query"]),
@@ -36874,7 +36985,7 @@ Service({
 	], [Page_13], ["query"]),
 	"exportRules": Func([Nat, Nat], [Page_3], ["query"]),
 	"exportTemplates": Func([Nat, Nat], [Page], ["query"]),
-	"finishUpload": Func([Nat], [Result_15], []),
+	"finishUpload": Func([Nat], [Result_16], []),
 	"getApiDoc": Func([], [Text], ["query"]),
 	"getCallerUserRole": Func([], [UserRole$1], ["query"]),
 	"getCase": Func([Nat], [Opt(Case)], ["query"]),
@@ -36883,14 +36994,17 @@ Service({
 	"getLastPackExport": Func([], [Opt(PackExportMeta)], ["query"]),
 	"getOverview": Func([], [Overview], ["query"]),
 	"getPipelineStatus": Func([], [PipelineStatus], ["query"]),
-	"getPluginPack": Func([], [Result_14], ["query"]),
-	"getRule": Func([Nat], [Opt(Rule)], ["query"]),
+	"getPluginPack": Func([], [Result_15], ["query"]),
+	"getReadReport": Func([], [ReadReport], ["query"]),
+	"getReadReportProgress": Func([], [ReportProgress], ["query"]),
+	"getReadStandard": Func([], [ReadStandard], ["query"]),
+	"getRule": Func([Nat], [Opt(Rule$1)], ["query"]),
 	"getSummaryStatus": Func([], [SummaryStatus], ["query"]),
 	"getUploadProgress": Func([Nat], [Opt(UploadProgress)], ["query"]),
 	"http_request": Func([Request], [Response$1], ["query"]),
 	"http_request_update": Func([Request], [Response$1], []),
-	"importFeedbackRecords": Func([Vec(FeedbackInput)], [Result_13], []),
-	"importGroupMappings": Func([Vec(GroupMappingRow)], [Result_12], []),
+	"importFeedbackRecords": Func([Vec(FeedbackInput)], [Result_14], []),
+	"importGroupMappings": Func([Vec(GroupMappingRow)], [Result_13], []),
 	"isCallerAdmin": Func([], [Bool], ["query"]),
 	"isCallerApproved": Func([], [Bool], ["query"]),
 	"isShadowPaused": Func([], [Bool], ["query"]),
@@ -36933,7 +37047,7 @@ Service({
 		Text,
 		Timestamp,
 		Vec(Text)
-	], [Result_11], []),
+	], [Result_12], []),
 	"redeemInvite": Func([Text], [RedeemResult$1], []),
 	"removeApproval": Func([Principal], [], []),
 	"requestApproval": Func([], [], []),
@@ -36942,13 +37056,13 @@ Service({
 		Text,
 		Bool
 	], [Result_1], []),
-	"restartPipeline": Func([], [Result_10], []),
-	"retryPipeline": Func([], [Result_10], []),
+	"restartPipeline": Func([], [Result_11], []),
+	"retryPipeline": Func([], [Result_11], []),
 	"reviewFeedbackRecord": Func([
 		Text,
 		FeedbackReviewState$1,
 		Opt(Text)
-	], [Result_9], []),
+	], [Result_10], []),
 	"reviewItem": Func([
 		ReviewTarget$1,
 		Nat,
@@ -36959,13 +37073,14 @@ Service({
 		Nat,
 		ReplyDecision$1,
 		Opt(Text)
-	], [Result_8], []),
+	], [Result_9], []),
 	"revokeInvite": Func([Text], [], []),
 	"revokePluginKey": Func([Nat], [Result_1], []),
 	"rollbackToSnapshot": Func([Nat], [Result_1], []),
-	"runCrossFileSummary": Func([], [Result_7], []),
-	"runEvaluation": Func([], [Result_6], []),
-	"runPipelineStep": Func([], [Result_5], []),
+	"runCrossFileSummary": Func([], [Result_8], []),
+	"runEvaluation": Func([], [Result_7], []),
+	"runPipelineStep": Func([], [Result_6], []),
+	"runReadReportStep": Func([Bool], [Result_5], []),
 	"schema": Func([], [Text], ["query"]),
 	"searchKnowledge": Func([
 		Text,
@@ -37010,7 +37125,7 @@ var idlFactory = ({ IDL }) => {
 			"expected": IDL.Vec(IDL.Text)
 		})
 	});
-	const Result_21 = IDL.Variant({
+	const Result_22 = IDL.Variant({
 		"ok": IDL.Null,
 		"err": Error
 	});
@@ -37030,7 +37145,7 @@ var idlFactory = ({ IDL }) => {
 		"notFound": IDL.Null,
 		"unauthorized": IDL.Null
 	});
-	const Result_16 = IDL.Variant({
+	const Result_17 = IDL.Variant({
 		"ok": IDL.Nat,
 		"err": ApiError
 	});
@@ -37069,7 +37184,7 @@ var idlFactory = ({ IDL }) => {
 		"messagesAdded": IDL.Nat,
 		"missingKeyEvidence": IDL.Nat
 	});
-	const Result_20 = IDL.Variant({
+	const Result_21 = IDL.Variant({
 		"ok": ChunkResult,
 		"err": ApiError
 	});
@@ -37086,7 +37201,7 @@ var idlFactory = ({ IDL }) => {
 		"skipped": IDL.Vec(SkippedOption),
 		"approved": IDL.Vec(IDL.Nat)
 	});
-	const Result_19 = IDL.Variant({
+	const Result_20 = IDL.Variant({
 		"ok": BatchApproveResult,
 		"err": ApiError
 	});
@@ -37101,7 +37216,7 @@ var idlFactory = ({ IDL }) => {
 		"invalid": IDL.Null,
 		"usedUp": IDL.Null
 	});
-	const Result_18 = IDL.Variant({
+	const Result_19 = IDL.Variant({
 		"ok": IDL.Record({
 			"done": IDL.Bool,
 			"removed": IDL.Nat
@@ -37121,7 +37236,7 @@ var idlFactory = ({ IDL }) => {
 		"key": PluginAccessKeyView,
 		"secret": IDL.Text
 	});
-	const Result_17 = IDL.Variant({
+	const Result_18 = IDL.Variant({
 		"ok": PluginAccessKeyCreated,
 		"err": ApiError
 	});
@@ -37429,7 +37544,7 @@ var idlFactory = ({ IDL }) => {
 		"headerRowIndex": IDL.Opt(IDL.Nat),
 		"columns": IDL.Vec(IDL.Text)
 	});
-	const Result_15 = IDL.Variant({
+	const Result_16 = IDL.Variant({
 		"ok": UploadSession,
 		"err": ApiError
 	});
@@ -37595,9 +37710,115 @@ var idlFactory = ({ IDL }) => {
 		"mustEscalate": IDL.Vec(PackEscalation),
 		"options": IDL.Vec(PackOption)
 	});
-	const Result_14 = IDL.Variant({
+	const Result_15 = IDL.Variant({
 		"ok": PluginPack,
 		"err": ApiError
+	});
+	const ConformanceLevel = IDL.Variant({
+		"nonConformant": IDL.Null,
+		"conformant": IDL.Null,
+		"partial": IDL.Null
+	});
+	const IssueSeverity = IDL.Variant({
+		"low": IDL.Null,
+		"high": IDL.Null,
+		"medium": IDL.Null
+	});
+	const ReportIssue = IDL.Record({
+		"tab": IDL.Text,
+		"descriptionZh": IDL.Text,
+		"severity": IssueSeverity
+	});
+	const ColumnReport = IDL.Record({
+		"mappedField": IDL.Opt(IDL.Text),
+		"rowsWithColumn": IDL.Nat,
+		"originalHeader": IDL.Text,
+		"sampleValue": IDL.Opt(IDL.Text),
+		"columnIndex": IDL.Nat,
+		"mappedLabelZh": IDL.Text,
+		"nonEmpty": IDL.Nat,
+		"fillRateBp": IDL.Nat
+	});
+	const TabReport = IDL.Record({
+		"tab": IDL.Text,
+		"missingRequired": IDL.Vec(IDL.Text),
+		"timeStart": IDL.Opt(Timestamp),
+		"conformance": ConformanceLevel,
+		"unrecognizedColumns": IDL.Vec(IDL.Text),
+		"fileName": IDL.Opt(IDL.Text),
+		"missingOptional": IDL.Vec(IDL.Text),
+		"issues": IDL.Vec(ReportIssue),
+		"uploaded": IDL.Bool,
+		"timeEnd": IDL.Opt(Timestamp),
+		"headerRowIndex": IDL.Opt(IDL.Nat),
+		"recognizedTab": IDL.Opt(IDL.Text),
+		"rowCount": IDL.Nat,
+		"columns": IDL.Vec(ColumnReport)
+	});
+	const ReportSummary = IDL.Record({
+		"partialCount": IDL.Nat,
+		"tabsExpected": IDL.Nat,
+		"conformantCount": IDL.Nat,
+		"issues": IDL.Vec(ReportIssue),
+		"tabsUploaded": IDL.Nat,
+		"standardVersion": IDL.Text,
+		"nonConformantCount": IDL.Nat
+	});
+	const ReportStatus = IDL.Variant({
+		"notStarted": IDL.Null,
+		"done": IDL.Null,
+		"running": IDL.Null
+	});
+	const ReportProgress = IDL.Record({
+		"status": ReportStatus,
+		"startedAt": IDL.Opt(Timestamp),
+		"updatedAt": IDL.Opt(Timestamp),
+		"stale": IDL.Bool,
+		"rowsTotal": IDL.Nat,
+		"rowsScanned": IDL.Nat,
+		"finishedAt": IDL.Opt(Timestamp),
+		"runId": IDL.Nat
+	});
+	const ReadReport = IDL.Record({
+		"tabs": IDL.Vec(TabReport),
+		"summary": IDL.Opt(ReportSummary),
+		"progress": ReportProgress
+	});
+	const FieldRequirement = IDL.Variant({
+		"optional": IDL.Null,
+		"required": IDL.Null
+	});
+	const StandardField = IDL.Record({
+		"headerSynonyms": IDL.Vec(IDL.Text),
+		"name": IDL.Text,
+		"excludedHeaderWords": IDL.Vec(IDL.Text),
+		"requirement": FieldRequirement,
+		"meaningZh": IDL.Text,
+		"valueFormat": IDL.Text
+	});
+	const TabStandard = IDL.Record({
+		"tab": IDL.Text,
+		"headerRowRule": IDL.Text,
+		"fields": IDL.Vec(StandardField),
+		"timeFormat": IDL.Text,
+		"recognitionByName": IDL.Vec(IDL.Text),
+		"dedupRule": IDL.Text,
+		"purpose": IDL.Text,
+		"timeZone": IDL.Text,
+		"primaryKey": IDL.Text,
+		"recognitionByHeader": IDL.Vec(IDL.Text)
+	});
+	const ConformanceDefinition = IDL.Record({
+		"labelZh": IDL.Text,
+		"definitionZh": IDL.Text,
+		"level": ConformanceLevel
+	});
+	const ReadStandard = IDL.Record({
+		"tabs": IDL.Vec(TabStandard),
+		"generalChatRules": IDL.Vec(IDL.Text),
+		"version": IDL.Text,
+		"conformanceLevels": IDL.Vec(ConformanceDefinition),
+		"effectiveDate": IDL.Text
 	});
 	const SummaryStatus = IDL.Record({
 		"legacyMessagesRemaining": IDL.Nat,
@@ -37665,7 +37886,7 @@ var idlFactory = ({ IDL }) => {
 		"added": IDL.Nat,
 		"skipped": IDL.Nat
 	});
-	const Result_13 = IDL.Variant({
+	const Result_14 = IDL.Variant({
 		"ok": FeedbackImportResult,
 		"err": ApiError
 	});
@@ -37678,7 +37899,7 @@ var idlFactory = ({ IDL }) => {
 		"skipped": IDL.Nat,
 		"updated": IDL.Nat
 	});
-	const Result_12 = IDL.Variant({
+	const Result_13 = IDL.Variant({
 		"ok": GroupMappingImportResult,
 		"err": ApiError
 	});
@@ -37877,7 +38098,7 @@ var idlFactory = ({ IDL }) => {
 		"rowCount": IDL.Nat,
 		"columns": IDL.Vec(IDL.Text)
 	});
-	const Result_11 = IDL.Variant({
+	const Result_12 = IDL.Variant({
 		"ok": PackExportMeta,
 		"err": ApiError
 	});
@@ -37890,11 +38111,11 @@ var idlFactory = ({ IDL }) => {
 		"joined": IDL.Null,
 		"alreadyMember": IDL.Null
 	});
-	const Result_10 = IDL.Variant({
+	const Result_11 = IDL.Variant({
 		"ok": PipelineStatus,
 		"err": ApiError
 	});
-	const Result_9 = IDL.Variant({
+	const Result_10 = IDL.Variant({
 		"ok": FeedbackRecord,
 		"err": ApiError
 	});
@@ -37912,7 +38133,7 @@ var idlFactory = ({ IDL }) => {
 		"reject": IDL.Null,
 		"approve": IDL.Null
 	});
-	const Result_8 = IDL.Variant({
+	const Result_9 = IDL.Variant({
 		"ok": ReplyOption,
 		"err": ApiError
 	});
@@ -37924,11 +38145,11 @@ var idlFactory = ({ IDL }) => {
 		"unmatchedGroups": IDL.Nat,
 		"hasLedgerTab": IDL.Bool
 	});
-	const Result_7 = IDL.Variant({
+	const Result_8 = IDL.Variant({
 		"ok": SummaryResult,
 		"err": ApiError
 	});
-	const Result_6 = IDL.Variant({
+	const Result_7 = IDL.Variant({
 		"ok": EvalRun,
 		"err": ApiError
 	});
@@ -37937,8 +38158,17 @@ var idlFactory = ({ IDL }) => {
 		"batchProcessed": IDL.Nat,
 		"done": IDL.Bool
 	});
-	const Result_5 = IDL.Variant({
+	const Result_6 = IDL.Variant({
 		"ok": PipelineStepResult,
+		"err": ApiError
+	});
+	const ReadReportStepResult = IDL.Record({
+		"done": IDL.Bool,
+		"rowsProcessed": IDL.Nat,
+		"progress": ReportProgress
+	});
+	const Result_5 = IDL.Variant({
+		"ok": ReadReportStepResult,
 		"err": ApiError
 	});
 	const SearchResult = IDL.Record({
@@ -38012,29 +38242,29 @@ var idlFactory = ({ IDL }) => {
 	});
 	return IDL.Service({
 		"_initialize_access_control": IDL.Func([], [], []),
-		"_internet_identity_sign_in_finish": IDL.Func([], [Result_21], []),
+		"_internet_identity_sign_in_finish": IDL.Func([], [Result_22], []),
 		"_internet_identity_sign_in_start": IDL.Func([], [IDL.Vec(IDL.Nat8)], []),
-		"addEvalCase": IDL.Func([EvalCaseInput], [Result_16], []),
-		"addException": IDL.Func([ExceptionInput], [Result_16], []),
-		"appendChunk": IDL.Func([IDL.Nat, ChunkInput], [Result_20], []),
+		"addEvalCase": IDL.Func([EvalCaseInput], [Result_17], []),
+		"addException": IDL.Func([ExceptionInput], [Result_17], []),
+		"appendChunk": IDL.Func([IDL.Nat, ChunkInput], [Result_21], []),
 		"assignCallerUserRole": IDL.Func([IDL.Principal, UserRole], [], []),
-		"batchApproveReplyOptions": IDL.Func([IDL.Vec(IDL.Nat)], [Result_19], []),
+		"batchApproveReplyOptions": IDL.Func([IDL.Vec(IDL.Nat)], [Result_20], []),
 		"beginUpload": IDL.Func([
 			IDL.Text,
 			IDL.Text,
 			UploadMode
-		], [Result_16], []),
+		], [Result_17], []),
 		"checkInvite": IDL.Func([IDL.Text], [InviteStatus], ["query"]),
-		"compactLegacyStorage": IDL.Func([], [Result_18], []),
+		"compactLegacyStorage": IDL.Func([], [Result_19], []),
 		"createInvite": IDL.Func([
 			IDL.Text,
 			IDL.Opt(IDL.Nat),
 			IDL.Opt(Time)
 		], [IDL.Text], []),
-		"createPluginKey": IDL.Func([IDL.Text], [Result_17], []),
-		"createRule": IDL.Func([RuleInput], [Result_16], []),
-		"createSnapshot": IDL.Func([IDL.Text], [Result_16], []),
-		"createTemplate": IDL.Func([TemplateInput], [Result_16], []),
+		"createPluginKey": IDL.Func([IDL.Text], [Result_18], []),
+		"createRule": IDL.Func([RuleInput], [Result_17], []),
+		"createSnapshot": IDL.Func([IDL.Text], [Result_17], []),
+		"createTemplate": IDL.Func([TemplateInput], [Result_17], []),
 		"deleteGroupMapping": IDL.Func([IDL.Nat], [Result_1], []),
 		"execute": IDL.Func([IDL.Text], [Result__1], ["query"]),
 		"exportCases": IDL.Func([IDL.Nat, IDL.Nat], [Page_12], ["query"]),
@@ -38050,7 +38280,7 @@ var idlFactory = ({ IDL }) => {
 		], [Page_13], ["query"]),
 		"exportRules": IDL.Func([IDL.Nat, IDL.Nat], [Page_3], ["query"]),
 		"exportTemplates": IDL.Func([IDL.Nat, IDL.Nat], [Page], ["query"]),
-		"finishUpload": IDL.Func([IDL.Nat], [Result_15], []),
+		"finishUpload": IDL.Func([IDL.Nat], [Result_16], []),
 		"getApiDoc": IDL.Func([], [IDL.Text], ["query"]),
 		"getCallerUserRole": IDL.Func([], [UserRole], ["query"]),
 		"getCase": IDL.Func([IDL.Nat], [IDL.Opt(Case)], ["query"]),
@@ -38059,14 +38289,17 @@ var idlFactory = ({ IDL }) => {
 		"getLastPackExport": IDL.Func([], [IDL.Opt(PackExportMeta)], ["query"]),
 		"getOverview": IDL.Func([], [Overview], ["query"]),
 		"getPipelineStatus": IDL.Func([], [PipelineStatus], ["query"]),
-		"getPluginPack": IDL.Func([], [Result_14], ["query"]),
+		"getPluginPack": IDL.Func([], [Result_15], ["query"]),
+		"getReadReport": IDL.Func([], [ReadReport], ["query"]),
+		"getReadReportProgress": IDL.Func([], [ReportProgress], ["query"]),
+		"getReadStandard": IDL.Func([], [ReadStandard], ["query"]),
 		"getRule": IDL.Func([IDL.Nat], [IDL.Opt(Rule)], ["query"]),
 		"getSummaryStatus": IDL.Func([], [SummaryStatus], ["query"]),
 		"getUploadProgress": IDL.Func([IDL.Nat], [IDL.Opt(UploadProgress)], ["query"]),
 		"http_request": IDL.Func([Request], [Response], ["query"]),
 		"http_request_update": IDL.Func([Request], [Response], []),
-		"importFeedbackRecords": IDL.Func([IDL.Vec(FeedbackInput)], [Result_13], []),
-		"importGroupMappings": IDL.Func([IDL.Vec(GroupMappingRow)], [Result_12], []),
+		"importFeedbackRecords": IDL.Func([IDL.Vec(FeedbackInput)], [Result_14], []),
+		"importGroupMappings": IDL.Func([IDL.Vec(GroupMappingRow)], [Result_13], []),
 		"isCallerAdmin": IDL.Func([], [IDL.Bool], ["query"]),
 		"isCallerApproved": IDL.Func([], [IDL.Bool], ["query"]),
 		"isShadowPaused": IDL.Func([], [IDL.Bool], ["query"]),
@@ -38109,7 +38342,7 @@ var idlFactory = ({ IDL }) => {
 			IDL.Text,
 			Timestamp,
 			IDL.Vec(IDL.Text)
-		], [Result_11], []),
+		], [Result_12], []),
 		"redeemInvite": IDL.Func([IDL.Text], [RedeemResult], []),
 		"removeApproval": IDL.Func([IDL.Principal], [], []),
 		"requestApproval": IDL.Func([], [], []),
@@ -38118,13 +38351,13 @@ var idlFactory = ({ IDL }) => {
 			IDL.Text,
 			IDL.Bool
 		], [Result_1], []),
-		"restartPipeline": IDL.Func([], [Result_10], []),
-		"retryPipeline": IDL.Func([], [Result_10], []),
+		"restartPipeline": IDL.Func([], [Result_11], []),
+		"retryPipeline": IDL.Func([], [Result_11], []),
 		"reviewFeedbackRecord": IDL.Func([
 			IDL.Text,
 			FeedbackReviewState,
 			IDL.Opt(IDL.Text)
-		], [Result_9], []),
+		], [Result_10], []),
 		"reviewItem": IDL.Func([
 			ReviewTarget,
 			IDL.Nat,
@@ -38135,13 +38368,14 @@ var idlFactory = ({ IDL }) => {
 			IDL.Nat,
 			ReplyDecision,
 			IDL.Opt(IDL.Text)
-		], [Result_8], []),
+		], [Result_9], []),
 		"revokeInvite": IDL.Func([IDL.Text], [], []),
 		"revokePluginKey": IDL.Func([IDL.Nat], [Result_1], []),
 		"rollbackToSnapshot": IDL.Func([IDL.Nat], [Result_1], []),
-		"runCrossFileSummary": IDL.Func([], [Result_7], []),
-		"runEvaluation": IDL.Func([], [Result_6], []),
-		"runPipelineStep": IDL.Func([], [Result_5], []),
+		"runCrossFileSummary": IDL.Func([], [Result_8], []),
+		"runEvaluation": IDL.Func([], [Result_7], []),
+		"runPipelineStep": IDL.Func([], [Result_6], []),
+		"runReadReportStep": IDL.Func([IDL.Bool], [Result_5], []),
 		"schema": IDL.Func([], [IDL.Text], ["query"]),
 		"searchKnowledge": IDL.Func([
 			IDL.Text,
@@ -38193,6 +38427,12 @@ var CaseStatus = /* @__PURE__ */ function(CaseStatus) {
 	CaseStatus["unanswered"] = "unanswered";
 	return CaseStatus;
 }({});
+var ConformanceLevel = /* @__PURE__ */ function(ConformanceLevel) {
+	ConformanceLevel["nonConformant"] = "nonConformant";
+	ConformanceLevel["conformant"] = "conformant";
+	ConformanceLevel["partial"] = "partial";
+	return ConformanceLevel;
+}({});
 var EscalateTopic = /* @__PURE__ */ function(EscalateTopic) {
 	EscalateTopic["compensation"] = "compensation";
 	EscalateTopic["privacyRisk"] = "privacyRisk";
@@ -38217,6 +38457,11 @@ var FeedbackReviewState = /* @__PURE__ */ function(FeedbackReviewState) {
 	FeedbackReviewState["adopted"] = "adopted";
 	return FeedbackReviewState;
 }({});
+var FieldRequirement = /* @__PURE__ */ function(FieldRequirement) {
+	FieldRequirement["optional"] = "optional";
+	FieldRequirement["required"] = "required";
+	return FieldRequirement;
+}({});
 var InviteStatus = /* @__PURE__ */ function(InviteStatus) {
 	InviteStatus["revoked"] = "revoked";
 	InviteStatus["expired"] = "expired";
@@ -38224,6 +38469,12 @@ var InviteStatus = /* @__PURE__ */ function(InviteStatus) {
 	InviteStatus["invalid"] = "invalid";
 	InviteStatus["usedUp"] = "usedUp";
 	return InviteStatus;
+}({});
+var IssueSeverity = /* @__PURE__ */ function(IssueSeverity) {
+	IssueSeverity["low"] = "low";
+	IssueSeverity["high"] = "high";
+	IssueSeverity["medium"] = "medium";
+	return IssueSeverity;
 }({});
 var KnowledgeStatus = /* @__PURE__ */ function(KnowledgeStatus) {
 	KnowledgeStatus["pendingReview"] = "pendingReview";
@@ -38264,6 +38515,12 @@ var ReplyOptionStatus = /* @__PURE__ */ function(ReplyOptionStatus) {
 	ReplyOptionStatus["approved"] = "approved";
 	ReplyOptionStatus["rejected"] = "rejected";
 	return ReplyOptionStatus;
+}({});
+var ReportStatus = /* @__PURE__ */ function(ReportStatus) {
+	ReportStatus["notStarted"] = "notStarted";
+	ReportStatus["done"] = "done";
+	ReportStatus["running"] = "running";
+	return ReportStatus;
 }({});
 var ReviewAction = /* @__PURE__ */ function(ReviewAction) {
 	ReviewAction["reject"] = "reject";
@@ -38360,14 +38617,14 @@ var Backend = class {
 	async _internet_identity_sign_in_finish() {
 		if (this.processError) try {
 			const result = await this.actor._internet_identity_sign_in_finish();
-			return from_candid_Result_21_n1(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_22_n1(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor._internet_identity_sign_in_finish();
-			return from_candid_Result_21_n1(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_22_n1(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async _internet_identity_sign_in_start() {
@@ -38382,40 +38639,40 @@ var Backend = class {
 	async addEvalCase(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.addEvalCase(to_candid_EvalCaseInput_n5(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.addEvalCase(to_candid_EvalCaseInput_n5(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async addException(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.addException(to_candid_ExceptionInput_n13(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.addException(to_candid_ExceptionInput_n13(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async appendChunk(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.appendChunk(arg0, arg1);
-			return from_candid_Result_20_n16(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_21_n16(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.appendChunk(arg0, arg1);
-			return from_candid_Result_20_n16(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_21_n16(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async assignCallerUserRole(arg0, arg1) {
@@ -38430,27 +38687,27 @@ var Backend = class {
 	async batchApproveReplyOptions(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.batchApproveReplyOptions(arg0);
-			return from_candid_Result_19_n19(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_20_n19(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.batchApproveReplyOptions(arg0);
-			return from_candid_Result_19_n19(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_20_n19(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async beginUpload(arg0, arg1, arg2) {
 		if (this.processError) try {
 			const result = await this.actor.beginUpload(arg0, arg1, to_candid_UploadMode_n21(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.beginUpload(arg0, arg1, to_candid_UploadMode_n21(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async checkInvite(arg0) {
@@ -38469,14 +38726,14 @@ var Backend = class {
 	async compactLegacyStorage() {
 		if (this.processError) try {
 			const result = await this.actor.compactLegacyStorage();
-			return from_candid_Result_18_n24(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_19_n24(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.compactLegacyStorage();
-			return from_candid_Result_18_n24(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_19_n24(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async createInvite(arg0, arg1, arg2) {
@@ -38491,53 +38748,53 @@ var Backend = class {
 	async createPluginKey(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.createPluginKey(arg0);
-			return from_candid_Result_17_n28(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_18_n28(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.createPluginKey(arg0);
-			return from_candid_Result_17_n28(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_18_n28(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async createRule(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.createRule(to_candid_RuleInput_n30(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.createRule(to_candid_RuleInput_n30(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async createSnapshot(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.createSnapshot(arg0);
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.createSnapshot(arg0);
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async createTemplate(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.createTemplate(to_candid_TemplateInput_n32(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.createTemplate(to_candid_TemplateInput_n32(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_16_n9(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_17_n9(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async deleteGroupMapping(arg0) {
@@ -38686,14 +38943,14 @@ var Backend = class {
 	async finishUpload(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.finishUpload(arg0);
-			return from_candid_Result_15_n107(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_16_n107(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.finishUpload(arg0);
-			return from_candid_Result_15_n107(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_16_n107(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async getApiDoc() {
@@ -38799,105 +39056,144 @@ var Backend = class {
 	async getPluginPack() {
 		if (this.processError) try {
 			const result = await this.actor.getPluginPack();
-			return from_candid_Result_14_n140(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_15_n140(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.getPluginPack();
-			return from_candid_Result_14_n140(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_15_n140(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async getReadReport() {
+		if (this.processError) try {
+			const result = await this.actor.getReadReport();
+			return from_candid_ReadReport_n154(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.getReadReport();
+			return from_candid_ReadReport_n154(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async getReadReportProgress() {
+		if (this.processError) try {
+			const result = await this.actor.getReadReportProgress();
+			return from_candid_ReportProgress_n170(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.getReadReportProgress();
+			return from_candid_ReportProgress_n170(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async getReadStandard() {
+		if (this.processError) try {
+			const result = await this.actor.getReadStandard();
+			return from_candid_ReadStandard_n173(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.getReadStandard();
+			return from_candid_ReadStandard_n173(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async getRule(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.getRule(arg0);
-			return from_candid_opt_n154(this._uploadFile, this._downloadFile, result);
+			return from_candid_opt_n185(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.getRule(arg0);
-			return from_candid_opt_n154(this._uploadFile, this._downloadFile, result);
+			return from_candid_opt_n185(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async getSummaryStatus() {
 		if (this.processError) try {
 			const result = await this.actor.getSummaryStatus();
-			return from_candid_SummaryStatus_n155(this._uploadFile, this._downloadFile, result);
+			return from_candid_SummaryStatus_n186(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.getSummaryStatus();
-			return from_candid_SummaryStatus_n155(this._uploadFile, this._downloadFile, result);
+			return from_candid_SummaryStatus_n186(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async getUploadProgress(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.getUploadProgress(arg0);
-			return from_candid_opt_n157(this._uploadFile, this._downloadFile, result);
+			return from_candid_opt_n188(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.getUploadProgress(arg0);
-			return from_candid_opt_n157(this._uploadFile, this._downloadFile, result);
+			return from_candid_opt_n188(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async http_request(arg0) {
 		if (this.processError) try {
-			const result = await this.actor.http_request(to_candid_Request_n160(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Response_n162(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.http_request(to_candid_Request_n191(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Response_n193(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.http_request(to_candid_Request_n160(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Response_n162(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.http_request(to_candid_Request_n191(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Response_n193(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async http_request_update(arg0) {
 		if (this.processError) try {
-			const result = await this.actor.http_request_update(to_candid_Request_n160(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Response_n162(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.http_request_update(to_candid_Request_n191(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Response_n193(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.http_request_update(to_candid_Request_n160(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Response_n162(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.http_request_update(to_candid_Request_n191(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Response_n193(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async importFeedbackRecords(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.importFeedbackRecords(arg0);
-			return from_candid_Result_13_n172(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_14_n203(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.importFeedbackRecords(arg0);
-			return from_candid_Result_13_n172(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_14_n203(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async importGroupMappings(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.importGroupMappings(arg0);
-			return from_candid_Result_12_n174(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_13_n205(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.importGroupMappings(arg0);
-			return from_candid_Result_12_n174(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_13_n205(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async isCallerAdmin() {
@@ -38929,28 +39225,28 @@ var Backend = class {
 	}
 	async labelShadowRecord(arg0, arg1, arg2) {
 		if (this.processError) try {
-			const result = await this.actor.labelShadowRecord(arg0, to_candid_ShadowLabel_n176(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
+			const result = await this.actor.labelShadowRecord(arg0, to_candid_ShadowLabel_n207(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.labelShadowRecord(arg0, to_candid_ShadowLabel_n176(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
+			const result = await this.actor.labelShadowRecord(arg0, to_candid_ShadowLabel_n207(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listApprovals() {
 		if (this.processError) try {
 			const result = await this.actor.listApprovals();
-			return from_candid_vec_n177(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n208(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listApprovals();
-			return from_candid_vec_n177(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n208(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listCases(arg0, arg1) {
@@ -38982,14 +39278,14 @@ var Backend = class {
 	async listEvalRuns(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.listEvalRuns(arg0, arg1);
-			return from_candid_Page_10_n181(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_10_n212(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listEvalRuns(arg0, arg1);
-			return from_candid_Page_10_n181(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_10_n212(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listExceptions(arg0, arg1) {
@@ -39007,80 +39303,80 @@ var Backend = class {
 	}
 	async listFeedbackRecords(arg0, arg1, arg2) {
 		if (this.processError) try {
-			const result = await this.actor.listFeedbackRecords(arg0, arg1, to_candid_opt_n183(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Page_8_n185(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.listFeedbackRecords(arg0, arg1, to_candid_opt_n214(this._uploadFile, this._downloadFile, arg2));
+			return from_candid_Page_8_n216(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.listFeedbackRecords(arg0, arg1, to_candid_opt_n183(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Page_8_n185(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.listFeedbackRecords(arg0, arg1, to_candid_opt_n214(this._uploadFile, this._downloadFile, arg2));
+			return from_candid_Page_8_n216(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listGroupMappingViews(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.listGroupMappingViews(arg0, arg1);
-			return from_candid_Page_7_n191(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_7_n222(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listGroupMappingViews(arg0, arg1);
-			return from_candid_Page_7_n191(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_7_n222(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listGroupMappings(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.listGroupMappings(arg0, arg1);
-			return from_candid_Page_6_n199(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_6_n230(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listGroupMappings(arg0, arg1);
-			return from_candid_Page_6_n199(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_6_n230(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listInvites() {
 		if (this.processError) try {
 			const result = await this.actor.listInvites();
-			return from_candid_vec_n202(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n233(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listInvites();
-			return from_candid_vec_n202(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n233(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listMustEscalateTopics() {
 		if (this.processError) try {
 			const result = await this.actor.listMustEscalateTopics();
-			return from_candid_vec_n206(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n237(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listMustEscalateTopics();
-			return from_candid_vec_n206(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n237(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listOpenUploads() {
 		if (this.processError) try {
 			const result = await this.actor.listOpenUploads();
-			return from_candid_vec_n207(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n238(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listOpenUploads();
-			return from_candid_vec_n207(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n238(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listPluginKeys() {
@@ -39094,28 +39390,28 @@ var Backend = class {
 	}
 	async listReplyOptions(arg0, arg1, arg2, arg3) {
 		if (this.processError) try {
-			const result = await this.actor.listReplyOptions(arg0, arg1, to_candid_opt_n208(this._uploadFile, this._downloadFile, arg2), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg3));
-			return from_candid_Page_5_n210(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.listReplyOptions(arg0, arg1, to_candid_opt_n239(this._uploadFile, this._downloadFile, arg2), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg3));
+			return from_candid_Page_5_n241(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.listReplyOptions(arg0, arg1, to_candid_opt_n208(this._uploadFile, this._downloadFile, arg2), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg3));
-			return from_candid_Page_5_n210(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.listReplyOptions(arg0, arg1, to_candid_opt_n239(this._uploadFile, this._downloadFile, arg2), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg3));
+			return from_candid_Page_5_n241(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listRevisions(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.listRevisions(arg0, arg1);
-			return from_candid_Page_4_n216(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_4_n247(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listRevisions(arg0, arg1);
-			return from_candid_Page_4_n216(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_4_n247(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listRules(arg0, arg1) {
@@ -39147,14 +39443,14 @@ var Backend = class {
 	async listSnapshots(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.listSnapshots(arg0, arg1);
-			return from_candid_Page_1_n223(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_1_n254(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listSnapshots(arg0, arg1);
-			return from_candid_Page_1_n223(this._uploadFile, this._downloadFile, result);
+			return from_candid_Page_1_n254(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listTemplates(arg0, arg1) {
@@ -39173,66 +39469,66 @@ var Backend = class {
 	async listUnmatchedGroups() {
 		if (this.processError) try {
 			const result = await this.actor.listUnmatchedGroups();
-			return from_candid_vec_n228(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n259(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listUnmatchedGroups();
-			return from_candid_vec_n228(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n259(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listUploadSessions() {
 		if (this.processError) try {
 			const result = await this.actor.listUploadSessions();
-			return from_candid_vec_n231(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n262(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listUploadSessions();
-			return from_candid_vec_n231(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n262(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async listUploadedTabs() {
 		if (this.processError) try {
 			const result = await this.actor.listUploadedTabs();
-			return from_candid_vec_n232(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n263(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.listUploadedTabs();
-			return from_candid_vec_n232(this._uploadFile, this._downloadFile, result);
+			return from_candid_vec_n263(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async recordPackExport(arg0, arg1, arg2) {
 		if (this.processError) try {
 			const result = await this.actor.recordPackExport(arg0, arg1, arg2);
-			return from_candid_Result_11_n235(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_12_n266(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.recordPackExport(arg0, arg1, arg2);
-			return from_candid_Result_11_n235(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_12_n266(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async redeemInvite(arg0) {
 		if (this.processError) try {
 			const result = await this.actor.redeemInvite(arg0);
-			return from_candid_RedeemResult_n237(this._uploadFile, this._downloadFile, result);
+			return from_candid_RedeemResult_n268(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.redeemInvite(arg0);
-			return from_candid_RedeemResult_n237(this._uploadFile, this._downloadFile, result);
+			return from_candid_RedeemResult_n268(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async removeApproval(arg0) {
@@ -39269,66 +39565,66 @@ var Backend = class {
 	async restartPipeline() {
 		if (this.processError) try {
 			const result = await this.actor.restartPipeline();
-			return from_candid_Result_10_n238(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_11_n269(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.restartPipeline();
-			return from_candid_Result_10_n238(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_11_n269(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async retryPipeline() {
 		if (this.processError) try {
 			const result = await this.actor.retryPipeline();
-			return from_candid_Result_10_n238(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_11_n269(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.retryPipeline();
-			return from_candid_Result_10_n238(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_11_n269(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async reviewFeedbackRecord(arg0, arg1, arg2) {
 		if (this.processError) try {
-			const result = await this.actor.reviewFeedbackRecord(arg0, to_candid_FeedbackReviewState_n184(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Result_9_n240(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.reviewFeedbackRecord(arg0, to_candid_FeedbackReviewState_n215(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
+			return from_candid_Result_10_n271(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.reviewFeedbackRecord(arg0, to_candid_FeedbackReviewState_n184(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Result_9_n240(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.reviewFeedbackRecord(arg0, to_candid_FeedbackReviewState_n215(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
+			return from_candid_Result_10_n271(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async reviewItem(arg0, arg1, arg2, arg3) {
 		if (this.processError) try {
-			const result = await this.actor.reviewItem(to_candid_ReviewTarget_n242(this._uploadFile, this._downloadFile, arg0), arg1, to_candid_ReviewAction_n243(this._uploadFile, this._downloadFile, arg2), arg3);
+			const result = await this.actor.reviewItem(to_candid_ReviewTarget_n273(this._uploadFile, this._downloadFile, arg0), arg1, to_candid_ReviewAction_n274(this._uploadFile, this._downloadFile, arg2), arg3);
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.reviewItem(to_candid_ReviewTarget_n242(this._uploadFile, this._downloadFile, arg0), arg1, to_candid_ReviewAction_n243(this._uploadFile, this._downloadFile, arg2), arg3);
+			const result = await this.actor.reviewItem(to_candid_ReviewTarget_n273(this._uploadFile, this._downloadFile, arg0), arg1, to_candid_ReviewAction_n274(this._uploadFile, this._downloadFile, arg2), arg3);
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async reviewReplyOption(arg0, arg1, arg2) {
 		if (this.processError) try {
-			const result = await this.actor.reviewReplyOption(arg0, to_candid_ReplyDecision_n244(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Result_8_n245(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.reviewReplyOption(arg0, to_candid_ReplyDecision_n275(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
+			return from_candid_Result_9_n276(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.reviewReplyOption(arg0, to_candid_ReplyDecision_n244(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
-			return from_candid_Result_8_n245(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.reviewReplyOption(arg0, to_candid_ReplyDecision_n275(this._uploadFile, this._downloadFile, arg1), to_candid_opt_n92(this._uploadFile, this._downloadFile, arg2));
+			return from_candid_Result_9_n276(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async revokeInvite(arg0) {
@@ -39369,40 +39665,53 @@ var Backend = class {
 	async runCrossFileSummary() {
 		if (this.processError) try {
 			const result = await this.actor.runCrossFileSummary();
-			return from_candid_Result_7_n247(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_8_n278(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.runCrossFileSummary();
-			return from_candid_Result_7_n247(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_8_n278(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async runEvaluation() {
 		if (this.processError) try {
 			const result = await this.actor.runEvaluation();
-			return from_candid_Result_6_n249(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_7_n280(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.runEvaluation();
-			return from_candid_Result_6_n249(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_7_n280(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async runPipelineStep() {
 		if (this.processError) try {
 			const result = await this.actor.runPipelineStep();
-			return from_candid_Result_5_n251(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_6_n282(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.runPipelineStep();
-			return from_candid_Result_5_n251(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_6_n282(this._uploadFile, this._downloadFile, result);
+		}
+	}
+	async runReadReportStep(arg0) {
+		if (this.processError) try {
+			const result = await this.actor.runReadReportStep(arg0);
+			return from_candid_Result_5_n286(this._uploadFile, this._downloadFile, result);
+		} catch (e) {
+			this.processError(e);
+			throw new Error("unreachable");
+		}
+		else {
+			const result = await this.actor.runReadReportStep(arg0);
+			return from_candid_Result_5_n286(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async schema() {
@@ -39417,35 +39726,35 @@ var Backend = class {
 	async searchKnowledge(arg0, arg1, arg2) {
 		if (this.processError) try {
 			const result = await this.actor.searchKnowledge(arg0, to_candid_opt_n92(this._uploadFile, this._downloadFile, arg1), arg2);
-			return from_candid_SearchResult_n255(this._uploadFile, this._downloadFile, result);
+			return from_candid_SearchResult_n290(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.searchKnowledge(arg0, to_candid_opt_n92(this._uploadFile, this._downloadFile, arg1), arg2);
-			return from_candid_SearchResult_n255(this._uploadFile, this._downloadFile, result);
+			return from_candid_SearchResult_n290(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async setApproval(arg0, arg1) {
 		if (this.processError) try {
-			return await this.actor.setApproval(arg0, to_candid_ApprovalStatus_n257(this._uploadFile, this._downloadFile, arg1));
+			return await this.actor.setApproval(arg0, to_candid_ApprovalStatus_n292(this._uploadFile, this._downloadFile, arg1));
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
-		else return await this.actor.setApproval(arg0, to_candid_ApprovalStatus_n257(this._uploadFile, this._downloadFile, arg1));
+		else return await this.actor.setApproval(arg0, to_candid_ApprovalStatus_n292(this._uploadFile, this._downloadFile, arg1));
 	}
 	async setRuleStatus(arg0, arg1) {
 		if (this.processError) try {
-			const result = await this.actor.setRuleStatus(arg0, to_candid_KnowledgeStatus_n258(this._uploadFile, this._downloadFile, arg1));
+			const result = await this.actor.setRuleStatus(arg0, to_candid_KnowledgeStatus_n293(this._uploadFile, this._downloadFile, arg1));
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.setRuleStatus(arg0, to_candid_KnowledgeStatus_n258(this._uploadFile, this._downloadFile, arg1));
+			const result = await this.actor.setRuleStatus(arg0, to_candid_KnowledgeStatus_n293(this._uploadFile, this._downloadFile, arg1));
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		}
 	}
@@ -39464,67 +39773,67 @@ var Backend = class {
 	}
 	async setTemplateStatus(arg0, arg1) {
 		if (this.processError) try {
-			const result = await this.actor.setTemplateStatus(arg0, to_candid_KnowledgeStatus_n258(this._uploadFile, this._downloadFile, arg1));
+			const result = await this.actor.setTemplateStatus(arg0, to_candid_KnowledgeStatus_n293(this._uploadFile, this._downloadFile, arg1));
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.setTemplateStatus(arg0, to_candid_KnowledgeStatus_n258(this._uploadFile, this._downloadFile, arg1));
+			const result = await this.actor.setTemplateStatus(arg0, to_candid_KnowledgeStatus_n293(this._uploadFile, this._downloadFile, arg1));
 			return from_candid_Result_1_n35(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async shadowReply(arg0, arg1) {
 		if (this.processError) try {
 			const result = await this.actor.shadowReply(arg0, arg1);
-			return from_candid_Result_4_n259(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_4_n294(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
 			const result = await this.actor.shadowReply(arg0, arg1);
-			return from_candid_Result_4_n259(this._uploadFile, this._downloadFile, result);
+			return from_candid_Result_4_n294(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async submitCase(arg0) {
 		if (this.processError) try {
-			const result = await this.actor.submitCase(to_candid_CaseInput_n261(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_2_n266(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.submitCase(to_candid_CaseInput_n296(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Result_2_n301(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.submitCase(to_candid_CaseInput_n261(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_2_n266(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.submitCase(to_candid_CaseInput_n296(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Result_2_n301(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async suggestCaseDrafts(arg0, arg1, arg2) {
 		if (this.processError) try {
-			const result = await this.actor.suggestCaseDrafts(arg0, to_candid_opt_n268(this._uploadFile, this._downloadFile, arg1), arg2);
-			return from_candid_Result_3_n269(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.suggestCaseDrafts(arg0, to_candid_opt_n303(this._uploadFile, this._downloadFile, arg1), arg2);
+			return from_candid_Result_3_n304(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.suggestCaseDrafts(arg0, to_candid_opt_n268(this._uploadFile, this._downloadFile, arg1), arg2);
-			return from_candid_Result_3_n269(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.suggestCaseDrafts(arg0, to_candid_opt_n303(this._uploadFile, this._downloadFile, arg1), arg2);
+			return from_candid_Result_3_n304(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async updateCase(arg0, arg1) {
 		if (this.processError) try {
-			const result = await this.actor.updateCase(arg0, to_candid_CaseInput_n261(this._uploadFile, this._downloadFile, arg1));
-			return from_candid_Result_2_n266(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.updateCase(arg0, to_candid_CaseInput_n296(this._uploadFile, this._downloadFile, arg1));
+			return from_candid_Result_2_n301(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.updateCase(arg0, to_candid_CaseInput_n261(this._uploadFile, this._downloadFile, arg1));
-			return from_candid_Result_2_n266(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.updateCase(arg0, to_candid_CaseInput_n296(this._uploadFile, this._downloadFile, arg1));
+			return from_candid_Result_2_n301(this._uploadFile, this._downloadFile, result);
 		}
 	}
 	async updateRule(arg0, arg1) {
@@ -39555,29 +39864,29 @@ var Backend = class {
 	}
 	async upsertGroupMapping(arg0) {
 		if (this.processError) try {
-			const result = await this.actor.upsertGroupMapping(to_candid_GroupMappingInput_n278(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_n280(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.upsertGroupMapping(to_candid_GroupMappingInput_n313(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Result_n315(this._uploadFile, this._downloadFile, result);
 		} catch (e) {
 			this.processError(e);
 			throw new Error("unreachable");
 		}
 		else {
-			const result = await this.actor.upsertGroupMapping(to_candid_GroupMappingInput_n278(this._uploadFile, this._downloadFile, arg0));
-			return from_candid_Result_n280(this._uploadFile, this._downloadFile, result);
+			const result = await this.actor.upsertGroupMapping(to_candid_GroupMappingInput_n313(this._uploadFile, this._downloadFile, arg0));
+			return from_candid_Result_n315(this._uploadFile, this._downloadFile, result);
 		}
 	}
 };
 function from_candid_ApiError_n11(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n12(_uploadFile, _downloadFile, value);
 }
-function from_candid_ApprovalStatus_n180(_uploadFile, _downloadFile, value) {
+function from_candid_ApprovalStatus_n211(_uploadFile, _downloadFile, value) {
 	return "pending" in value ? "pending" : "approved" in value ? "approved" : "rejected" in value ? "rejected" : value;
 }
-function from_candid_CaseDraft_n274(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n275(_uploadFile, _downloadFile, value);
+function from_candid_CaseDraft_n309(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n310(_uploadFile, _downloadFile, value);
 }
-function from_candid_CaseInput_n276(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n277(_uploadFile, _downloadFile, value);
+function from_candid_CaseInput_n311(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n312(_uploadFile, _downloadFile, value);
 }
 function from_candid_CaseStatus_n52(_uploadFile, _downloadFile, value) {
 	return "closed" in value ? "closed" : "handledAwaitingNotice" in value ? "handledAwaitingNotice" : "acknowledged" in value ? "acknowledged" : "unverified" in value ? "unverified" : "substantiveReply" in value ? "substantiveReply" : "waitingInternal" in value ? "waitingInternal" : "waitingCustomer" in value ? "waitingCustomer" : "unanswered" in value ? "unanswered" : value;
@@ -39591,6 +39900,15 @@ function from_candid_Cell_n41(_uploadFile, _downloadFile, value) {
 function from_candid_ChatMessage_n90(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n91(_uploadFile, _downloadFile, value);
 }
+function from_candid_ColumnReport_n165(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n166(_uploadFile, _downloadFile, value);
+}
+function from_candid_ConformanceDefinition_n183(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n184(_uploadFile, _downloadFile, value);
+}
+function from_candid_ConformanceLevel_n159(_uploadFile, _downloadFile, value) {
+	return "nonConformant" in value ? "nonConformant" : "conformant" in value ? "conformant" : "partial" in value ? "partial" : value;
+}
 function from_candid_CoverageReport_n116(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n117(_uploadFile, _downloadFile, value);
 }
@@ -39600,8 +39918,8 @@ function from_candid_DataDictionaryEntry_n122(_uploadFile, _downloadFile, value)
 function from_candid_DeidMessage_n68(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n69(_uploadFile, _downloadFile, value);
 }
-function from_candid_DraftSuggestions_n271(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n272(_uploadFile, _downloadFile, value);
+function from_candid_DraftSuggestions_n306(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n307(_uploadFile, _downloadFile, value);
 }
 function from_candid_Error_n3(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n4(_uploadFile, _downloadFile, value);
@@ -39624,31 +39942,37 @@ function from_candid_ExpectedAction_n63(_uploadFile, _downloadFile, value) {
 function from_candid_FailedBatch_n138(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n139(_uploadFile, _downloadFile, value);
 }
-function from_candid_FeedbackRecord_n188(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n189(_uploadFile, _downloadFile, value);
+function from_candid_FeedbackRecord_n219(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n220(_uploadFile, _downloadFile, value);
 }
-function from_candid_FeedbackReviewState_n190(_uploadFile, _downloadFile, value) {
+function from_candid_FeedbackReviewState_n221(_uploadFile, _downloadFile, value) {
 	return "pending" in value ? "pending" : "ignored" in value ? "ignored" : "adopted" in value ? "adopted" : value;
+}
+function from_candid_FieldRequirement_n181(_uploadFile, _downloadFile, value) {
+	return "optional" in value ? "optional" : "required" in value ? "required" : value;
 }
 function from_candid_GroupCoverage_n119(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n120(_uploadFile, _downloadFile, value);
 }
-function from_candid_GroupMappingView_n194(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n195(_uploadFile, _downloadFile, value);
+function from_candid_GroupMappingView_n225(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n226(_uploadFile, _downloadFile, value);
 }
-function from_candid_GroupMapping_n197(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n198(_uploadFile, _downloadFile, value);
+function from_candid_GroupMapping_n228(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n229(_uploadFile, _downloadFile, value);
 }
-function from_candid_InviteInfo_n203(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n204(_uploadFile, _downloadFile, value);
+function from_candid_InviteInfo_n234(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n235(_uploadFile, _downloadFile, value);
 }
 function from_candid_InviteStatus_n23(_uploadFile, _downloadFile, value) {
 	return "revoked" in value ? "revoked" : "expired" in value ? "expired" : "valid" in value ? "valid" : "invalid" in value ? "invalid" : "usedUp" in value ? "usedUp" : value;
 }
+function from_candid_IssueSeverity_n163(_uploadFile, _downloadFile, value) {
+	return "low" in value ? "low" : "high" in value ? "high" : "medium" in value ? "medium" : value;
+}
 function from_candid_KnowledgeStatus_n100(_uploadFile, _downloadFile, value) {
 	return "pendingReview" in value ? "pendingReview" : "expired" in value ? "expired" : "approved" in value ? "approved" : "draft" in value ? "draft" : "paused" in value ? "paused" : value;
 }
-function from_candid_MappingSource_n196(_uploadFile, _downloadFile, value) {
+function from_candid_MappingSource_n227(_uploadFile, _downloadFile, value) {
 	return "auto" in value ? "auto" : "manual" in value ? "manual" : value;
 }
 function from_candid_Overview_n125(_uploadFile, _downloadFile, value) {
@@ -39663,8 +39987,8 @@ function from_candid_PackGroup_n145(_uploadFile, _downloadFile, value) {
 function from_candid_PackOption_n152(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n153(_uploadFile, _downloadFile, value);
 }
-function from_candid_Page_10_n181(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n182(_uploadFile, _downloadFile, value);
+function from_candid_Page_10_n212(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n213(_uploadFile, _downloadFile, value);
 }
 function from_candid_Page_11_n58(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n59(_uploadFile, _downloadFile, value);
@@ -39681,8 +40005,8 @@ function from_candid_Page_14_n87(_uploadFile, _downloadFile, value) {
 function from_candid_Page_15_n65(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n66(_uploadFile, _downloadFile, value);
 }
-function from_candid_Page_1_n223(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n224(_uploadFile, _downloadFile, value);
+function from_candid_Page_1_n254(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n255(_uploadFile, _downloadFile, value);
 }
 function from_candid_Page_2_n70(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n71(_uploadFile, _downloadFile, value);
@@ -39690,20 +40014,20 @@ function from_candid_Page_2_n70(_uploadFile, _downloadFile, value) {
 function from_candid_Page_3_n95(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n96(_uploadFile, _downloadFile, value);
 }
-function from_candid_Page_4_n216(_uploadFile, _downloadFile, value) {
+function from_candid_Page_4_n247(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n248(_uploadFile, _downloadFile, value);
+}
+function from_candid_Page_5_n241(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n242(_uploadFile, _downloadFile, value);
+}
+function from_candid_Page_6_n230(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n231(_uploadFile, _downloadFile, value);
+}
+function from_candid_Page_7_n222(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n223(_uploadFile, _downloadFile, value);
+}
+function from_candid_Page_8_n216(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n217(_uploadFile, _downloadFile, value);
-}
-function from_candid_Page_5_n210(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n211(_uploadFile, _downloadFile, value);
-}
-function from_candid_Page_6_n199(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n200(_uploadFile, _downloadFile, value);
-}
-function from_candid_Page_7_n191(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n192(_uploadFile, _downloadFile, value);
-}
-function from_candid_Page_8_n185(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n186(_uploadFile, _downloadFile, value);
 }
 function from_candid_Page_9_n81(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n82(_uploadFile, _downloadFile, value);
@@ -39717,8 +40041,8 @@ function from_candid_PipelineStage_n136(_uploadFile, _downloadFile, value) {
 function from_candid_PipelineStatus_n131(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n132(_uploadFile, _downloadFile, value);
 }
-function from_candid_PipelineStepResult_n253(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n254(_uploadFile, _downloadFile, value);
+function from_candid_PipelineStepResult_n284(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n285(_uploadFile, _downloadFile, value);
 }
 function from_candid_PipelineStep_n128(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n129(_uploadFile, _downloadFile, value);
@@ -39726,98 +40050,122 @@ function from_candid_PipelineStep_n128(_uploadFile, _downloadFile, value) {
 function from_candid_PluginPack_n142(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n143(_uploadFile, _downloadFile, value);
 }
-function from_candid_RedeemResult_n237(_uploadFile, _downloadFile, value) {
+function from_candid_ReadReportStepResult_n288(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n289(_uploadFile, _downloadFile, value);
+}
+function from_candid_ReadReport_n154(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n155(_uploadFile, _downloadFile, value);
+}
+function from_candid_ReadStandard_n173(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n174(_uploadFile, _downloadFile, value);
+}
+function from_candid_RedeemResult_n268(_uploadFile, _downloadFile, value) {
 	return "revoked" in value ? "revoked" : "expired" in value ? "expired" : "invalid" in value ? "invalid" : "usedUp" in value ? "usedUp" : "blocked" in value ? "blocked" : "joined" in value ? "joined" : "alreadyMember" in value ? "alreadyMember" : value;
 }
-function from_candid_ReplyOptionStatus_n215(_uploadFile, _downloadFile, value) {
+function from_candid_ReplyOptionStatus_n246(_uploadFile, _downloadFile, value) {
 	return "pendingReview" in value ? "pendingReview" : "expired" in value ? "expired" : "approved" in value ? "approved" : "rejected" in value ? "rejected" : value;
 }
-function from_candid_ReplyOption_n213(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n214(_uploadFile, _downloadFile, value);
+function from_candid_ReplyOption_n244(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n245(_uploadFile, _downloadFile, value);
 }
-function from_candid_Response_n162(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n163(_uploadFile, _downloadFile, value);
+function from_candid_ReportIssue_n161(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n162(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_10_n238(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n239(_uploadFile, _downloadFile, value);
+function from_candid_ReportProgress_n170(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n171(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_11_n235(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n236(_uploadFile, _downloadFile, value);
+function from_candid_ReportStatus_n172(_uploadFile, _downloadFile, value) {
+	return "notStarted" in value ? "notStarted" : "done" in value ? "done" : "running" in value ? "running" : value;
 }
-function from_candid_Result_12_n174(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n175(_uploadFile, _downloadFile, value);
+function from_candid_ReportSummary_n168(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n169(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_13_n172(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n173(_uploadFile, _downloadFile, value);
+function from_candid_Response_n193(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n194(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_14_n140(_uploadFile, _downloadFile, value) {
+function from_candid_Result_10_n271(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n272(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result_11_n269(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n270(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result_12_n266(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n267(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result_13_n205(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n206(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result_14_n203(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n204(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result_15_n140(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n141(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_15_n107(_uploadFile, _downloadFile, value) {
+function from_candid_Result_16_n107(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n108(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_16_n9(_uploadFile, _downloadFile, value) {
+function from_candid_Result_17_n9(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n10(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_17_n28(_uploadFile, _downloadFile, value) {
+function from_candid_Result_18_n28(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n29(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_18_n24(_uploadFile, _downloadFile, value) {
+function from_candid_Result_19_n24(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n25(_uploadFile, _downloadFile, value);
-}
-function from_candid_Result_19_n19(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n20(_uploadFile, _downloadFile, value);
 }
 function from_candid_Result_1_n35(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n36(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_20_n16(_uploadFile, _downloadFile, value) {
+function from_candid_Result_20_n19(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n20(_uploadFile, _downloadFile, value);
+}
+function from_candid_Result_21_n16(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n17(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_21_n1(_uploadFile, _downloadFile, value) {
+function from_candid_Result_22_n1(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n2(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_2_n266(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n267(_uploadFile, _downloadFile, value);
+function from_candid_Result_2_n301(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n302(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_3_n269(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n270(_uploadFile, _downloadFile, value);
+function from_candid_Result_3_n304(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n305(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_4_n259(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n260(_uploadFile, _downloadFile, value);
+function from_candid_Result_4_n294(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n295(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_5_n251(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n252(_uploadFile, _downloadFile, value);
+function from_candid_Result_5_n286(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n287(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_6_n249(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n250(_uploadFile, _downloadFile, value);
+function from_candid_Result_6_n282(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n283(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_7_n247(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n248(_uploadFile, _downloadFile, value);
+function from_candid_Result_7_n280(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n281(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_8_n245(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n246(_uploadFile, _downloadFile, value);
+function from_candid_Result_8_n278(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n279(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_9_n240(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n241(_uploadFile, _downloadFile, value);
+function from_candid_Result_9_n276(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n277(_uploadFile, _downloadFile, value);
 }
 function from_candid_Result__1_n37(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n38(_uploadFile, _downloadFile, value);
 }
-function from_candid_Result_n280(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n281(_uploadFile, _downloadFile, value);
+function from_candid_Result_n315(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n316(_uploadFile, _downloadFile, value);
 }
 function from_candid_ReviewState_n51(_uploadFile, _downloadFile, value) {
 	return "pendingReview" in value ? "pendingReview" : "sentBack" in value ? "sentBack" : "approved" in value ? "approved" : "rejected" in value ? "rejected" : "draft" in value ? "draft" : value;
 }
-function from_candid_RevisionAction_n221(_uploadFile, _downloadFile, value) {
+function from_candid_RevisionAction_n252(_uploadFile, _downloadFile, value) {
 	return "sentBack" in value ? "sentBack" : "created" in value ? "created" : "expired" in value ? "expired" : "approved" in value ? "approved" : "updated" in value ? "updated" : "rejected" in value ? "rejected" : "rolledBack" in value ? "rolledBack" : "paused" in value ? "paused" : value;
 }
-function from_candid_RevisionTarget_n222(_uploadFile, _downloadFile, value) {
+function from_candid_RevisionTarget_n253(_uploadFile, _downloadFile, value) {
 	return "snapshot" in value ? "snapshot" : "caseItem" in value ? "caseItem" : "rule" in value ? "rule" : "template" in value ? "template" : value;
 }
-function from_candid_Revision_n219(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n220(_uploadFile, _downloadFile, value);
+function from_candid_Revision_n250(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n251(_uploadFile, _downloadFile, value);
 }
 function from_candid_RiskLevel_n54(_uploadFile, _downloadFile, value) {
 	return "low" in value ? "low" : "high" in value ? "high" : "medium" in value ? "medium" : value;
@@ -39828,8 +40176,8 @@ function from_candid_RoleRecord_n56(_uploadFile, _downloadFile, value) {
 function from_candid_Rule_n98(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n99(_uploadFile, _downloadFile, value);
 }
-function from_candid_SearchResult_n255(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n256(_uploadFile, _downloadFile, value);
+function from_candid_SearchResult_n290(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n291(_uploadFile, _downloadFile, value);
 }
 function from_candid_ShadowLabel_n79(_uploadFile, _downloadFile, value) {
 	return "correct" in value ? "correct" : "wrong" in value ? "wrong" : value;
@@ -39843,38 +40191,47 @@ function from_candid_ShadowRecord_n73(_uploadFile, _downloadFile, value) {
 function from_candid_ShadowResult_n75(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n76(_uploadFile, _downloadFile, value);
 }
-function from_candid_Snapshot_n226(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n227(_uploadFile, _downloadFile, value);
+function from_candid_Snapshot_n257(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n258(_uploadFile, _downloadFile, value);
 }
 function from_candid_StageView_n134(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n135(_uploadFile, _downloadFile, value);
 }
+function from_candid_StandardField_n179(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n180(_uploadFile, _downloadFile, value);
+}
 function from_candid_StepState_n130(_uploadFile, _downloadFile, value) {
 	return "notStarted" in value ? "notStarted" : "done" in value ? "done" : "inProgress" in value ? "inProgress" : "partial" in value ? "partial" : value;
 }
-function from_candid_StreamingCallbackToken_n169(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n170(_uploadFile, _downloadFile, value);
+function from_candid_StreamingCallbackToken_n200(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n201(_uploadFile, _downloadFile, value);
 }
-function from_candid_StreamingStrategy_n166(_uploadFile, _downloadFile, value) {
-	return from_candid_variant_n167(_uploadFile, _downloadFile, value);
+function from_candid_StreamingStrategy_n197(_uploadFile, _downloadFile, value) {
+	return from_candid_variant_n198(_uploadFile, _downloadFile, value);
 }
-function from_candid_SummaryStatus_n155(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n156(_uploadFile, _downloadFile, value);
+function from_candid_SummaryStatus_n186(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n187(_uploadFile, _downloadFile, value);
 }
-function from_candid_TabStat_n233(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n234(_uploadFile, _downloadFile, value);
+function from_candid_TabReport_n157(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n158(_uploadFile, _downloadFile, value);
+}
+function from_candid_TabStandard_n176(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n177(_uploadFile, _downloadFile, value);
+}
+function from_candid_TabStat_n264(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n265(_uploadFile, _downloadFile, value);
 }
 function from_candid_Template_n104(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n105(_uploadFile, _downloadFile, value);
 }
-function from_candid_UnmatchedGroup_n229(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n230(_uploadFile, _downloadFile, value);
+function from_candid_UnmatchedGroup_n260(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n261(_uploadFile, _downloadFile, value);
 }
 function from_candid_UploadMode_n112(_uploadFile, _downloadFile, value) {
 	return from_candid_variant_n113(_uploadFile, _downloadFile, value);
 }
-function from_candid_UploadProgress_n158(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n159(_uploadFile, _downloadFile, value);
+function from_candid_UploadProgress_n189(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n190(_uploadFile, _downloadFile, value);
 }
 function from_candid_UploadSession_n109(_uploadFile, _downloadFile, value) {
 	return from_candid_record_n110(_uploadFile, _downloadFile, value);
@@ -39882,8 +40239,8 @@ function from_candid_UploadSession_n109(_uploadFile, _downloadFile, value) {
 function from_candid_UploadStatus_n111(_uploadFile, _downloadFile, value) {
 	return "open" in value ? "open" : "finished" in value ? "finished" : value;
 }
-function from_candid_UserApprovalInfo_n178(_uploadFile, _downloadFile, value) {
-	return from_candid_record_n179(_uploadFile, _downloadFile, value);
+function from_candid_UserApprovalInfo_n209(_uploadFile, _downloadFile, value) {
+	return from_candid_record_n210(_uploadFile, _downloadFile, value);
 }
 function from_candid_UserRole_n114(_uploadFile, _downloadFile, value) {
 	return "admin" in value ? "admin" : "user" in value ? "user" : "guest" in value ? "guest" : value;
@@ -39903,22 +40260,25 @@ function from_candid_opt_n124(_uploadFile, _downloadFile, value) {
 function from_candid_opt_n137(_uploadFile, _downloadFile, value) {
 	return value.length === 0 ? null : from_candid_FailedBatch_n138(_uploadFile, _downloadFile, value[0]);
 }
-function from_candid_opt_n154(_uploadFile, _downloadFile, value) {
+function from_candid_opt_n167(_uploadFile, _downloadFile, value) {
+	return value.length === 0 ? null : from_candid_ReportSummary_n168(_uploadFile, _downloadFile, value[0]);
+}
+function from_candid_opt_n185(_uploadFile, _downloadFile, value) {
 	return value.length === 0 ? null : from_candid_Rule_n98(_uploadFile, _downloadFile, value[0]);
 }
-function from_candid_opt_n157(_uploadFile, _downloadFile, value) {
-	return value.length === 0 ? null : from_candid_UploadProgress_n158(_uploadFile, _downloadFile, value[0]);
+function from_candid_opt_n188(_uploadFile, _downloadFile, value) {
+	return value.length === 0 ? null : from_candid_UploadProgress_n189(_uploadFile, _downloadFile, value[0]);
 }
-function from_candid_opt_n164(_uploadFile, _downloadFile, value) {
+function from_candid_opt_n195(_uploadFile, _downloadFile, value) {
 	return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n165(_uploadFile, _downloadFile, value) {
-	return value.length === 0 ? null : from_candid_StreamingStrategy_n166(_uploadFile, _downloadFile, value[0]);
+function from_candid_opt_n196(_uploadFile, _downloadFile, value) {
+	return value.length === 0 ? null : from_candid_StreamingStrategy_n197(_uploadFile, _downloadFile, value[0]);
 }
-function from_candid_opt_n171(_uploadFile, _downloadFile, value) {
+function from_candid_opt_n202(_uploadFile, _downloadFile, value) {
 	return value.length === 0 ? null : value[0];
 }
-function from_candid_opt_n205(_uploadFile, _downloadFile, value) {
+function from_candid_opt_n236(_uploadFile, _downloadFile, value) {
 	return value.length === 0 ? null : value[0];
 }
 function from_candid_opt_n47(_uploadFile, _downloadFile, value) {
@@ -40097,7 +40457,114 @@ function from_candid_record_n153(_uploadFile, _downloadFile, value) {
 		basisSummary: value.basisSummary
 	};
 }
-function from_candid_record_n156(_uploadFile, _downloadFile, value) {
+function from_candid_record_n155(_uploadFile, _downloadFile, value) {
+	return {
+		tabs: from_candid_vec_n156(_uploadFile, _downloadFile, value.tabs),
+		summary: record_opt_to_undefined(from_candid_opt_n167(_uploadFile, _downloadFile, value.summary)),
+		progress: from_candid_ReportProgress_n170(_uploadFile, _downloadFile, value.progress)
+	};
+}
+function from_candid_record_n158(_uploadFile, _downloadFile, value) {
+	return {
+		tab: value.tab,
+		missingRequired: value.missingRequired,
+		timeStart: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.timeStart)),
+		conformance: from_candid_ConformanceLevel_n159(_uploadFile, _downloadFile, value.conformance),
+		unrecognizedColumns: value.unrecognizedColumns,
+		fileName: record_opt_to_undefined(from_candid_opt_n55(_uploadFile, _downloadFile, value.fileName)),
+		missingOptional: value.missingOptional,
+		issues: from_candid_vec_n160(_uploadFile, _downloadFile, value.issues),
+		uploaded: value.uploaded,
+		timeEnd: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.timeEnd)),
+		headerRowIndex: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.headerRowIndex)),
+		recognizedTab: record_opt_to_undefined(from_candid_opt_n55(_uploadFile, _downloadFile, value.recognizedTab)),
+		rowCount: value.rowCount,
+		columns: from_candid_vec_n164(_uploadFile, _downloadFile, value.columns)
+	};
+}
+function from_candid_record_n162(_uploadFile, _downloadFile, value) {
+	return {
+		tab: value.tab,
+		descriptionZh: value.descriptionZh,
+		severity: from_candid_IssueSeverity_n163(_uploadFile, _downloadFile, value.severity)
+	};
+}
+function from_candid_record_n166(_uploadFile, _downloadFile, value) {
+	return {
+		mappedField: record_opt_to_undefined(from_candid_opt_n55(_uploadFile, _downloadFile, value.mappedField)),
+		rowsWithColumn: value.rowsWithColumn,
+		originalHeader: value.originalHeader,
+		sampleValue: record_opt_to_undefined(from_candid_opt_n55(_uploadFile, _downloadFile, value.sampleValue)),
+		columnIndex: value.columnIndex,
+		mappedLabelZh: value.mappedLabelZh,
+		nonEmpty: value.nonEmpty,
+		fillRateBp: value.fillRateBp
+	};
+}
+function from_candid_record_n169(_uploadFile, _downloadFile, value) {
+	return {
+		partialCount: value.partialCount,
+		tabsExpected: value.tabsExpected,
+		conformantCount: value.conformantCount,
+		issues: from_candid_vec_n160(_uploadFile, _downloadFile, value.issues),
+		tabsUploaded: value.tabsUploaded,
+		standardVersion: value.standardVersion,
+		nonConformantCount: value.nonConformantCount
+	};
+}
+function from_candid_record_n171(_uploadFile, _downloadFile, value) {
+	return {
+		status: from_candid_ReportStatus_n172(_uploadFile, _downloadFile, value.status),
+		startedAt: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.startedAt)),
+		updatedAt: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.updatedAt)),
+		stale: value.stale,
+		rowsTotal: value.rowsTotal,
+		rowsScanned: value.rowsScanned,
+		finishedAt: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.finishedAt)),
+		runId: value.runId
+	};
+}
+function from_candid_record_n174(_uploadFile, _downloadFile, value) {
+	return {
+		tabs: from_candid_vec_n175(_uploadFile, _downloadFile, value.tabs),
+		generalChatRules: value.generalChatRules,
+		version: value.version,
+		conformanceLevels: from_candid_vec_n182(_uploadFile, _downloadFile, value.conformanceLevels),
+		effectiveDate: value.effectiveDate
+	};
+}
+function from_candid_record_n177(_uploadFile, _downloadFile, value) {
+	return {
+		tab: value.tab,
+		headerRowRule: value.headerRowRule,
+		fields: from_candid_vec_n178(_uploadFile, _downloadFile, value.fields),
+		timeFormat: value.timeFormat,
+		recognitionByName: value.recognitionByName,
+		dedupRule: value.dedupRule,
+		purpose: value.purpose,
+		timeZone: value.timeZone,
+		primaryKey: value.primaryKey,
+		recognitionByHeader: value.recognitionByHeader
+	};
+}
+function from_candid_record_n180(_uploadFile, _downloadFile, value) {
+	return {
+		headerSynonyms: value.headerSynonyms,
+		name: value.name,
+		excludedHeaderWords: value.excludedHeaderWords,
+		requirement: from_candid_FieldRequirement_n181(_uploadFile, _downloadFile, value.requirement),
+		meaningZh: value.meaningZh,
+		valueFormat: value.valueFormat
+	};
+}
+function from_candid_record_n184(_uploadFile, _downloadFile, value) {
+	return {
+		labelZh: value.labelZh,
+		definitionZh: value.definitionZh,
+		level: from_candid_ConformanceLevel_n159(_uploadFile, _downloadFile, value.level)
+	};
+}
+function from_candid_record_n187(_uploadFile, _downloadFile, value) {
 	return {
 		legacyMessagesRemaining: value.legacyMessagesRemaining,
 		lastSummaryAt: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.lastSummaryAt)),
@@ -40106,7 +40573,7 @@ function from_candid_record_n156(_uploadFile, _downloadFile, value) {
 		backfillDone: value.backfillDone
 	};
 }
-function from_candid_record_n159(_uploadFile, _downloadFile, value) {
+function from_candid_record_n190(_uploadFile, _downloadFile, value) {
 	return {
 		tab: value.tab,
 		status: from_candid_UploadStatus_n111(_uploadFile, _downloadFile, value.status),
@@ -40120,53 +40587,53 @@ function from_candid_record_n159(_uploadFile, _downloadFile, value) {
 		finishedAt: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.finishedAt))
 	};
 }
-function from_candid_record_n163(_uploadFile, _downloadFile, value) {
+function from_candid_record_n194(_uploadFile, _downloadFile, value) {
 	return {
 		body: value.body,
 		headers: value.headers,
-		upgrade: record_opt_to_undefined(from_candid_opt_n164(_uploadFile, _downloadFile, value.upgrade)),
-		streaming_strategy: record_opt_to_undefined(from_candid_opt_n165(_uploadFile, _downloadFile, value.streaming_strategy)),
+		upgrade: record_opt_to_undefined(from_candid_opt_n195(_uploadFile, _downloadFile, value.upgrade)),
+		streaming_strategy: record_opt_to_undefined(from_candid_opt_n196(_uploadFile, _downloadFile, value.streaming_strategy)),
 		status_code: value.status_code
 	};
 }
-function from_candid_record_n168(_uploadFile, _downloadFile, value) {
+function from_candid_record_n199(_uploadFile, _downloadFile, value) {
 	return {
-		token: from_candid_StreamingCallbackToken_n169(_uploadFile, _downloadFile, value.token),
+		token: from_candid_StreamingCallbackToken_n200(_uploadFile, _downloadFile, value.token),
 		callback: value.callback
 	};
 }
-function from_candid_record_n170(_uploadFile, _downloadFile, value) {
+function from_candid_record_n201(_uploadFile, _downloadFile, value) {
 	return {
 		key: value.key,
-		sha256: record_opt_to_undefined(from_candid_opt_n171(_uploadFile, _downloadFile, value.sha256)),
+		sha256: record_opt_to_undefined(from_candid_opt_n202(_uploadFile, _downloadFile, value.sha256)),
 		index: value.index,
 		content_encoding: value.content_encoding
 	};
 }
-function from_candid_record_n179(_uploadFile, _downloadFile, value) {
+function from_candid_record_n210(_uploadFile, _downloadFile, value) {
 	return {
-		status: from_candid_ApprovalStatus_n180(_uploadFile, _downloadFile, value.status),
+		status: from_candid_ApprovalStatus_n211(_uploadFile, _downloadFile, value.status),
 		principal: value.principal
 	};
 }
-function from_candid_record_n182(_uploadFile, _downloadFile, value) {
+function from_candid_record_n213(_uploadFile, _downloadFile, value) {
 	return {
 		total: value.total,
 		nextOffset: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.nextOffset)),
 		items: value.items
 	};
 }
-function from_candid_record_n186(_uploadFile, _downloadFile, value) {
+function from_candid_record_n217(_uploadFile, _downloadFile, value) {
 	return {
 		total: value.total,
 		nextOffset: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.nextOffset)),
-		items: from_candid_vec_n187(_uploadFile, _downloadFile, value.items)
+		items: from_candid_vec_n218(_uploadFile, _downloadFile, value.items)
 	};
 }
-function from_candid_record_n189(_uploadFile, _downloadFile, value) {
+function from_candid_record_n220(_uploadFile, _downloadFile, value) {
 	return {
 		id: value.id,
-		reviewState: from_candid_FeedbackReviewState_n190(_uploadFile, _downloadFile, value.reviewState),
+		reviewState: from_candid_FeedbackReviewState_n221(_uploadFile, _downloadFile, value.reviewState),
 		suggestionId: value.suggestionId,
 		topic: value.topic,
 		scenarioId: value.scenarioId,
@@ -40178,21 +40645,21 @@ function from_candid_record_n189(_uploadFile, _downloadFile, value) {
 		groupName: value.groupName
 	};
 }
-function from_candid_record_n192(_uploadFile, _downloadFile, value) {
+function from_candid_record_n223(_uploadFile, _downloadFile, value) {
 	return {
 		total: value.total,
 		nextOffset: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.nextOffset)),
-		items: from_candid_vec_n193(_uploadFile, _downloadFile, value.items)
+		items: from_candid_vec_n224(_uploadFile, _downloadFile, value.items)
 	};
 }
-function from_candid_record_n195(_uploadFile, _downloadFile, value) {
+function from_candid_record_n226(_uploadFile, _downloadFile, value) {
 	return {
-		source: from_candid_MappingSource_n196(_uploadFile, _downloadFile, value.source),
-		mapping: from_candid_GroupMapping_n197(_uploadFile, _downloadFile, value.mapping),
+		source: from_candid_MappingSource_n227(_uploadFile, _downloadFile, value.source),
+		mapping: from_candid_GroupMapping_n228(_uploadFile, _downloadFile, value.mapping),
 		groupRef: record_opt_to_undefined(from_candid_opt_n55(_uploadFile, _downloadFile, value.groupRef))
 	};
 }
-function from_candid_record_n198(_uploadFile, _downloadFile, value) {
+function from_candid_record_n229(_uploadFile, _downloadFile, value) {
 	return {
 		id: value.id,
 		customerName: value.customerName,
@@ -40201,16 +40668,16 @@ function from_candid_record_n198(_uploadFile, _downloadFile, value) {
 		groupName: value.groupName
 	};
 }
-function from_candid_record_n200(_uploadFile, _downloadFile, value) {
+function from_candid_record_n231(_uploadFile, _downloadFile, value) {
 	return {
 		total: value.total,
 		nextOffset: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.nextOffset)),
-		items: from_candid_vec_n201(_uploadFile, _downloadFile, value.items)
+		items: from_candid_vec_n232(_uploadFile, _downloadFile, value.items)
 	};
 }
-function from_candid_record_n204(_uploadFile, _downloadFile, value) {
+function from_candid_record_n235(_uploadFile, _downloadFile, value) {
 	return {
-		expiresAt: record_opt_to_undefined(from_candid_opt_n205(_uploadFile, _downloadFile, value.expiresAt)),
+		expiresAt: record_opt_to_undefined(from_candid_opt_n236(_uploadFile, _downloadFile, value.expiresAt)),
 		revoked: value.revoked,
 		code: value.code,
 		name: value.name,
@@ -40220,17 +40687,17 @@ function from_candid_record_n204(_uploadFile, _downloadFile, value) {
 		maxUses: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.maxUses))
 	};
 }
-function from_candid_record_n211(_uploadFile, _downloadFile, value) {
+function from_candid_record_n242(_uploadFile, _downloadFile, value) {
 	return {
 		total: value.total,
 		nextOffset: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.nextOffset)),
-		items: from_candid_vec_n212(_uploadFile, _downloadFile, value.items)
+		items: from_candid_vec_n243(_uploadFile, _downloadFile, value.items)
 	};
 }
-function from_candid_record_n214(_uploadFile, _downloadFile, value) {
+function from_candid_record_n245(_uploadFile, _downloadFile, value) {
 	return {
 		id: value.id,
-		status: from_candid_ReplyOptionStatus_n215(_uploadFile, _downloadFile, value.status),
+		status: from_candid_ReplyOptionStatus_n246(_uploadFile, _downloadFile, value.status),
 		topic: value.topic,
 		expiresAt: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.expiresAt)),
 		ruleId: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.ruleId)),
@@ -40252,32 +40719,32 @@ function from_candid_record_n214(_uploadFile, _downloadFile, value) {
 		escalate: value.escalate
 	};
 }
-function from_candid_record_n217(_uploadFile, _downloadFile, value) {
+function from_candid_record_n248(_uploadFile, _downloadFile, value) {
 	return {
 		total: value.total,
 		nextOffset: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.nextOffset)),
-		items: from_candid_vec_n218(_uploadFile, _downloadFile, value.items)
+		items: from_candid_vec_n249(_uploadFile, _downloadFile, value.items)
 	};
 }
-function from_candid_record_n220(_uploadFile, _downloadFile, value) {
+function from_candid_record_n251(_uploadFile, _downloadFile, value) {
 	return {
 		at: value.at,
 		by: value.by,
 		id: value.id,
-		action: from_candid_RevisionAction_n221(_uploadFile, _downloadFile, value.action),
+		action: from_candid_RevisionAction_n252(_uploadFile, _downloadFile, value.action),
 		summary: value.summary,
-		target: from_candid_RevisionTarget_n222(_uploadFile, _downloadFile, value.target),
+		target: from_candid_RevisionTarget_n253(_uploadFile, _downloadFile, value.target),
 		targetId: value.targetId
 	};
 }
-function from_candid_record_n224(_uploadFile, _downloadFile, value) {
+function from_candid_record_n255(_uploadFile, _downloadFile, value) {
 	return {
 		total: value.total,
 		nextOffset: record_opt_to_undefined(from_candid_opt_n47(_uploadFile, _downloadFile, value.nextOffset)),
-		items: from_candid_vec_n225(_uploadFile, _downloadFile, value.items)
+		items: from_candid_vec_n256(_uploadFile, _downloadFile, value.items)
 	};
 }
-function from_candid_record_n227(_uploadFile, _downloadFile, value) {
+function from_candid_record_n258(_uploadFile, _downloadFile, value) {
 	return {
 		id: value.id,
 		templates: from_candid_vec_n103(_uploadFile, _downloadFile, value.templates),
@@ -40287,7 +40754,7 @@ function from_candid_record_n227(_uploadFile, _downloadFile, value) {
 		rules: from_candid_vec_n97(_uploadFile, _downloadFile, value.rules)
 	};
 }
-function from_candid_record_n230(_uploadFile, _downloadFile, value) {
+function from_candid_record_n261(_uploadFile, _downloadFile, value) {
 	return {
 		unverifiedSenders: value.unverifiedSenders,
 		lastAt: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.lastAt)),
@@ -40298,7 +40765,7 @@ function from_candid_record_n230(_uploadFile, _downloadFile, value) {
 		reason: value.reason
 	};
 }
-function from_candid_record_n234(_uploadFile, _downloadFile, value) {
+function from_candid_record_n265(_uploadFile, _downloadFile, value) {
 	return {
 		tab: value.tab,
 		timeStart: record_opt_to_undefined(from_candid_opt_n53(_uploadFile, _downloadFile, value.timeStart)),
@@ -40310,21 +40777,28 @@ function from_candid_record_n234(_uploadFile, _downloadFile, value) {
 		columns: value.columns
 	};
 }
-function from_candid_record_n254(_uploadFile, _downloadFile, value) {
+function from_candid_record_n285(_uploadFile, _downloadFile, value) {
 	return {
 		status: from_candid_PipelineStatus_n131(_uploadFile, _downloadFile, value.status),
 		batchProcessed: value.batchProcessed,
 		done: value.done
 	};
 }
-function from_candid_record_n256(_uploadFile, _downloadFile, value) {
+function from_candid_record_n289(_uploadFile, _downloadFile, value) {
+	return {
+		done: value.done,
+		rowsProcessed: value.rowsProcessed,
+		progress: from_candid_ReportProgress_n170(_uploadFile, _downloadFile, value.progress)
+	};
+}
+function from_candid_record_n291(_uploadFile, _downloadFile, value) {
 	return {
 		templates: from_candid_vec_n103(_uploadFile, _downloadFile, value.templates),
 		cases: from_candid_vec_n48(_uploadFile, _downloadFile, value.cases),
 		rules: from_candid_vec_n97(_uploadFile, _downloadFile, value.rules)
 	};
 }
-function from_candid_record_n272(_uploadFile, _downloadFile, value) {
+function from_candid_record_n307(_uploadFile, _downloadFile, value) {
 	return {
 		customerName: record_opt_to_undefined(from_candid_opt_n55(_uploadFile, _downloadFile, value.customerName)),
 		onPendingList: value.onPendingList,
@@ -40332,20 +40806,20 @@ function from_candid_record_n272(_uploadFile, _downloadFile, value) {
 		totalEvents: value.totalEvents,
 		customerMatched: value.customerMatched,
 		groupRef: value.groupRef,
-		drafts: from_candid_vec_n273(_uploadFile, _downloadFile, value.drafts),
+		drafts: from_candid_vec_n308(_uploadFile, _downloadFile, value.drafts),
 		defaultOwner: record_opt_to_undefined(from_candid_opt_n55(_uploadFile, _downloadFile, value.defaultOwner))
 	};
 }
-function from_candid_record_n275(_uploadFile, _downloadFile, value) {
+function from_candid_record_n310(_uploadFile, _downloadFile, value) {
 	return {
 		unverifiedSenders: value.unverifiedSenders,
 		groupRef: value.groupRef,
 		notes: value.notes,
 		messageCount: value.messageCount,
-		input: from_candid_CaseInput_n276(_uploadFile, _downloadFile, value.input)
+		input: from_candid_CaseInput_n311(_uploadFile, _downloadFile, value.input)
 	};
 }
-function from_candid_record_n277(_uploadFile, _downloadFile, value) {
+function from_candid_record_n312(_uploadFile, _downloadFile, value) {
 	return {
 		startTime: value.startTime,
 		status: from_candid_CaseStatus_n52(_uploadFile, _downloadFile, value.status),
@@ -40629,12 +41103,6 @@ function from_candid_variant_n141(_uploadFile, _downloadFile, value) {
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
 	} : value;
 }
-function from_candid_variant_n167(_uploadFile, _downloadFile, value) {
-	return "Callback" in value ? {
-		__kind__: "Callback",
-		Callback: from_candid_record_n168(_uploadFile, _downloadFile, value.Callback)
-	} : value;
-}
 function from_candid_variant_n17(_uploadFile, _downloadFile, value) {
 	return "ok" in value ? {
 		__kind__: "ok",
@@ -40644,22 +41112,10 @@ function from_candid_variant_n17(_uploadFile, _downloadFile, value) {
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
 	} : value;
 }
-function from_candid_variant_n173(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: value.ok
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
-function from_candid_variant_n175(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: value.ok
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+function from_candid_variant_n198(_uploadFile, _downloadFile, value) {
+	return "Callback" in value ? {
+		__kind__: "Callback",
+		Callback: from_candid_record_n199(_uploadFile, _downloadFile, value.Callback)
 	} : value;
 }
 function from_candid_variant_n2(_uploadFile, _downloadFile, value) {
@@ -40680,7 +41136,7 @@ function from_candid_variant_n20(_uploadFile, _downloadFile, value) {
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
 	} : value;
 }
-function from_candid_variant_n236(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n204(_uploadFile, _downloadFile, value) {
 	return "ok" in value ? {
 		__kind__: "ok",
 		ok: value.ok
@@ -40689,34 +41145,7 @@ function from_candid_variant_n236(_uploadFile, _downloadFile, value) {
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
 	} : value;
 }
-function from_candid_variant_n239(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: from_candid_PipelineStatus_n131(_uploadFile, _downloadFile, value.ok)
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
-function from_candid_variant_n241(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: from_candid_FeedbackRecord_n188(_uploadFile, _downloadFile, value.ok)
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
-function from_candid_variant_n246(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: from_candid_ReplyOption_n213(_uploadFile, _downloadFile, value.ok)
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
-function from_candid_variant_n248(_uploadFile, _downloadFile, value) {
+function from_candid_variant_n206(_uploadFile, _downloadFile, value) {
 	return "ok" in value ? {
 		__kind__: "ok",
 		ok: value.ok
@@ -40734,33 +41163,6 @@ function from_candid_variant_n25(_uploadFile, _downloadFile, value) {
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
 	} : value;
 }
-function from_candid_variant_n250(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: value.ok
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
-function from_candid_variant_n252(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: from_candid_PipelineStepResult_n253(_uploadFile, _downloadFile, value.ok)
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
-function from_candid_variant_n260(_uploadFile, _downloadFile, value) {
-	return "ok" in value ? {
-		__kind__: "ok",
-		ok: from_candid_ShadowResult_n75(_uploadFile, _downloadFile, value.ok)
-	} : "err" in value ? {
-		__kind__: "err",
-		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
-	} : value;
-}
 function from_candid_variant_n267(_uploadFile, _downloadFile, value) {
 	return "ok" in value ? {
 		__kind__: "ok",
@@ -40773,7 +41175,34 @@ function from_candid_variant_n267(_uploadFile, _downloadFile, value) {
 function from_candid_variant_n270(_uploadFile, _downloadFile, value) {
 	return "ok" in value ? {
 		__kind__: "ok",
-		ok: from_candid_DraftSuggestions_n271(_uploadFile, _downloadFile, value.ok)
+		ok: from_candid_PipelineStatus_n131(_uploadFile, _downloadFile, value.ok)
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n272(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: from_candid_FeedbackRecord_n219(_uploadFile, _downloadFile, value.ok)
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n277(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: from_candid_ReplyOption_n244(_uploadFile, _downloadFile, value.ok)
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n279(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: value.ok
 	} : "err" in value ? {
 		__kind__: "err",
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
@@ -40782,7 +41211,25 @@ function from_candid_variant_n270(_uploadFile, _downloadFile, value) {
 function from_candid_variant_n281(_uploadFile, _downloadFile, value) {
 	return "ok" in value ? {
 		__kind__: "ok",
-		ok: from_candid_GroupMapping_n197(_uploadFile, _downloadFile, value.ok)
+		ok: value.ok
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n283(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: from_candid_PipelineStepResult_n284(_uploadFile, _downloadFile, value.ok)
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n287(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: from_candid_ReadReportStepResult_n288(_uploadFile, _downloadFile, value.ok)
 	} : "err" in value ? {
 		__kind__: "err",
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
@@ -40792,6 +41239,42 @@ function from_candid_variant_n29(_uploadFile, _downloadFile, value) {
 	return "ok" in value ? {
 		__kind__: "ok",
 		ok: value.ok
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n295(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: from_candid_ShadowResult_n75(_uploadFile, _downloadFile, value.ok)
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n302(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: value.ok
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n305(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: from_candid_DraftSuggestions_n306(_uploadFile, _downloadFile, value.ok)
+	} : "err" in value ? {
+		__kind__: "err",
+		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
+	} : value;
+}
+function from_candid_variant_n316(_uploadFile, _downloadFile, value) {
+	return "ok" in value ? {
+		__kind__: "ok",
+		ok: from_candid_GroupMapping_n228(_uploadFile, _downloadFile, value.ok)
 	} : "err" in value ? {
 		__kind__: "err",
 		err: from_candid_ApiError_n11(_uploadFile, _downloadFile, value.err)
@@ -40893,47 +41376,65 @@ function from_candid_vec_n147(_uploadFile, _downloadFile, value) {
 function from_candid_vec_n151(_uploadFile, _downloadFile, value) {
 	return value.map((x) => from_candid_PackOption_n152(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n177(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_UserApprovalInfo_n178(_uploadFile, _downloadFile, x));
+function from_candid_vec_n156(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_TabReport_n157(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n187(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_FeedbackRecord_n188(_uploadFile, _downloadFile, x));
+function from_candid_vec_n160(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_ReportIssue_n161(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n193(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_GroupMappingView_n194(_uploadFile, _downloadFile, x));
+function from_candid_vec_n164(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_ColumnReport_n165(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n201(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_GroupMapping_n197(_uploadFile, _downloadFile, x));
+function from_candid_vec_n175(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_TabStandard_n176(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n202(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_InviteInfo_n203(_uploadFile, _downloadFile, x));
+function from_candid_vec_n178(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_StandardField_n179(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n206(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_EscalateTopic_n150(_uploadFile, _downloadFile, x));
+function from_candid_vec_n182(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_ConformanceDefinition_n183(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n207(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_UploadProgress_n158(_uploadFile, _downloadFile, x));
-}
-function from_candid_vec_n212(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_ReplyOption_n213(_uploadFile, _downloadFile, x));
+function from_candid_vec_n208(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_UserApprovalInfo_n209(_uploadFile, _downloadFile, x));
 }
 function from_candid_vec_n218(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_Revision_n219(_uploadFile, _downloadFile, x));
+	return value.map((x) => from_candid_FeedbackRecord_n219(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n225(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_Snapshot_n226(_uploadFile, _downloadFile, x));
-}
-function from_candid_vec_n228(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_UnmatchedGroup_n229(_uploadFile, _downloadFile, x));
-}
-function from_candid_vec_n231(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_UploadSession_n109(_uploadFile, _downloadFile, x));
+function from_candid_vec_n224(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_GroupMappingView_n225(_uploadFile, _downloadFile, x));
 }
 function from_candid_vec_n232(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_TabStat_n233(_uploadFile, _downloadFile, x));
+	return value.map((x) => from_candid_GroupMapping_n228(_uploadFile, _downloadFile, x));
 }
-function from_candid_vec_n273(_uploadFile, _downloadFile, value) {
-	return value.map((x) => from_candid_CaseDraft_n274(_uploadFile, _downloadFile, x));
+function from_candid_vec_n233(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_InviteInfo_n234(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n237(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_EscalateTopic_n150(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n238(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_UploadProgress_n189(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n243(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_ReplyOption_n244(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n249(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_Revision_n250(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n256(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_Snapshot_n257(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n259(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_UnmatchedGroup_n260(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n262(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_UploadSession_n109(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n263(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_TabStat_n264(_uploadFile, _downloadFile, x));
+}
+function from_candid_vec_n308(_uploadFile, _downloadFile, value) {
+	return value.map((x) => from_candid_CaseDraft_n309(_uploadFile, _downloadFile, x));
 }
 function from_candid_vec_n39(_uploadFile, _downloadFile, value) {
 	return value.map((x) => from_candid_vec_n40(_uploadFile, _downloadFile, x));
@@ -40962,11 +41463,11 @@ function from_candid_vec_n89(_uploadFile, _downloadFile, value) {
 function from_candid_vec_n97(_uploadFile, _downloadFile, value) {
 	return value.map((x) => from_candid_Rule_n98(_uploadFile, _downloadFile, x));
 }
-function to_candid_ApprovalStatus_n257(_uploadFile, _downloadFile, value) {
+function to_candid_ApprovalStatus_n292(_uploadFile, _downloadFile, value) {
 	return value == "pending" ? { pending: null } : value == "approved" ? { approved: null } : value == "rejected" ? { rejected: null } : value;
 }
-function to_candid_CaseInput_n261(_uploadFile, _downloadFile, value) {
-	return to_candid_record_n262(_uploadFile, _downloadFile, value);
+function to_candid_CaseInput_n296(_uploadFile, _downloadFile, value) {
+	return to_candid_record_n297(_uploadFile, _downloadFile, value);
 }
 function to_candid_CaseStatus_n34(_uploadFile, _downloadFile, value) {
 	return value == "closed" ? { closed: null } : value == "handledAwaitingNotice" ? { handledAwaitingNotice: null } : value == "acknowledged" ? { acknowledged: null } : value == "unverified" ? { unverified: null } : value == "substantiveReply" ? { substantiveReply: null } : value == "waitingInternal" ? { waitingInternal: null } : value == "waitingCustomer" ? { waitingCustomer: null } : value == "unanswered" ? { unanswered: null } : value;
@@ -40983,40 +41484,40 @@ function to_candid_ExceptionKind_n15(_uploadFile, _downloadFile, value) {
 function to_candid_ExpectedAction_n7(_uploadFile, _downloadFile, value) {
 	return to_candid_variant_n8(_uploadFile, _downloadFile, value);
 }
-function to_candid_FeedbackReviewState_n184(_uploadFile, _downloadFile, value) {
+function to_candid_FeedbackReviewState_n215(_uploadFile, _downloadFile, value) {
 	return value == "pending" ? { pending: null } : value == "ignored" ? { ignored: null } : value == "adopted" ? { adopted: null } : value;
 }
-function to_candid_GroupMappingInput_n278(_uploadFile, _downloadFile, value) {
-	return to_candid_record_n279(_uploadFile, _downloadFile, value);
+function to_candid_GroupMappingInput_n313(_uploadFile, _downloadFile, value) {
+	return to_candid_record_n314(_uploadFile, _downloadFile, value);
 }
-function to_candid_KnowledgeStatus_n258(_uploadFile, _downloadFile, value) {
+function to_candid_KnowledgeStatus_n293(_uploadFile, _downloadFile, value) {
 	return value == "pendingReview" ? { pendingReview: null } : value == "expired" ? { expired: null } : value == "approved" ? { approved: null } : value == "draft" ? { draft: null } : value == "paused" ? { paused: null } : value;
 }
-function to_candid_ReplyDecision_n244(_uploadFile, _downloadFile, value) {
+function to_candid_ReplyDecision_n275(_uploadFile, _downloadFile, value) {
 	return value == "reject" ? { reject: null } : value == "approve" ? { approve: null } : value;
 }
-function to_candid_ReplyOptionStatus_n209(_uploadFile, _downloadFile, value) {
+function to_candid_ReplyOptionStatus_n240(_uploadFile, _downloadFile, value) {
 	return value == "pendingReview" ? { pendingReview: null } : value == "expired" ? { expired: null } : value == "approved" ? { approved: null } : value == "rejected" ? { rejected: null } : value;
 }
-function to_candid_Request_n160(_uploadFile, _downloadFile, value) {
-	return to_candid_record_n161(_uploadFile, _downloadFile, value);
+function to_candid_Request_n191(_uploadFile, _downloadFile, value) {
+	return to_candid_record_n192(_uploadFile, _downloadFile, value);
 }
-function to_candid_ReviewAction_n243(_uploadFile, _downloadFile, value) {
+function to_candid_ReviewAction_n274(_uploadFile, _downloadFile, value) {
 	return value == "reject" ? { reject: null } : value == "approve" ? { approve: null } : value == "sendBack" ? { sendBack: null } : value;
 }
-function to_candid_ReviewTarget_n242(_uploadFile, _downloadFile, value) {
+function to_candid_ReviewTarget_n273(_uploadFile, _downloadFile, value) {
 	return value == "caseItem" ? { caseItem: null } : value == "rule" ? { rule: null } : value == "template" ? { template: null } : value;
 }
-function to_candid_RiskLevel_n263(_uploadFile, _downloadFile, value) {
+function to_candid_RiskLevel_n298(_uploadFile, _downloadFile, value) {
 	return value == "low" ? { low: null } : value == "high" ? { high: null } : value == "medium" ? { medium: null } : value;
 }
-function to_candid_RoleRecord_n264(_uploadFile, _downloadFile, value) {
-	return to_candid_record_n265(_uploadFile, _downloadFile, value);
+function to_candid_RoleRecord_n299(_uploadFile, _downloadFile, value) {
+	return to_candid_record_n300(_uploadFile, _downloadFile, value);
 }
 function to_candid_RuleInput_n30(_uploadFile, _downloadFile, value) {
 	return to_candid_record_n31(_uploadFile, _downloadFile, value);
 }
-function to_candid_ShadowLabel_n176(_uploadFile, _downloadFile, value) {
+function to_candid_ShadowLabel_n207(_uploadFile, _downloadFile, value) {
 	return value == "correct" ? { correct: null } : value == "wrong" ? { wrong: null } : value;
 }
 function to_candid_TemplateInput_n32(_uploadFile, _downloadFile, value) {
@@ -41028,19 +41529,19 @@ function to_candid_UploadMode_n21(_uploadFile, _downloadFile, value) {
 function to_candid_UserRole_n18(_uploadFile, _downloadFile, value) {
 	return value == "admin" ? { admin: null } : value == "user" ? { user: null } : value == "guest" ? { guest: null } : value;
 }
-function to_candid_opt_n183(_uploadFile, _downloadFile, value) {
-	return value === null ? candid_none() : candid_some(to_candid_FeedbackReviewState_n184(_uploadFile, _downloadFile, value));
+function to_candid_opt_n214(_uploadFile, _downloadFile, value) {
+	return value === null ? candid_none() : candid_some(to_candid_FeedbackReviewState_n215(_uploadFile, _downloadFile, value));
 }
-function to_candid_opt_n208(_uploadFile, _downloadFile, value) {
-	return value === null ? candid_none() : candid_some(to_candid_ReplyOptionStatus_n209(_uploadFile, _downloadFile, value));
+function to_candid_opt_n239(_uploadFile, _downloadFile, value) {
+	return value === null ? candid_none() : candid_some(to_candid_ReplyOptionStatus_n240(_uploadFile, _downloadFile, value));
 }
 function to_candid_opt_n26(_uploadFile, _downloadFile, value) {
 	return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n268(_uploadFile, _downloadFile, value) {
+function to_candid_opt_n27(_uploadFile, _downloadFile, value) {
 	return value === null ? candid_none() : candid_some(value);
 }
-function to_candid_opt_n27(_uploadFile, _downloadFile, value) {
+function to_candid_opt_n303(_uploadFile, _downloadFile, value) {
 	return value === null ? candid_none() : candid_some(value);
 }
 function to_candid_opt_n92(_uploadFile, _downloadFile, value) {
@@ -41058,7 +41559,7 @@ function to_candid_record_n14(_uploadFile, _downloadFile, value) {
 		sideB: value.sideB ? candid_some(value.sideB) : candid_none()
 	};
 }
-function to_candid_record_n161(_uploadFile, _downloadFile, value) {
+function to_candid_record_n192(_uploadFile, _downloadFile, value) {
 	return {
 		url: value.url,
 		method: value.method,
@@ -41067,7 +41568,7 @@ function to_candid_record_n161(_uploadFile, _downloadFile, value) {
 		certificate_version: value.certificate_version ? candid_some(value.certificate_version) : candid_none()
 	};
 }
-function to_candid_record_n262(_uploadFile, _downloadFile, value) {
+function to_candid_record_n297(_uploadFile, _downloadFile, value) {
 	return {
 		startTime: value.startTime,
 		status: to_candid_CaseStatus_n34(_uploadFile, _downloadFile, value.status),
@@ -41075,7 +41576,7 @@ function to_candid_record_n262(_uploadFile, _downloadFile, value) {
 		endTime: value.endTime ? candid_some(value.endTime) : candid_none(),
 		customerIntent: value.customerIntent,
 		scores: value.scores,
-		risk: to_candid_RiskLevel_n263(_uploadFile, _downloadFile, value.risk),
+		risk: to_candid_RiskLevel_n298(_uploadFile, _downloadFile, value.risk),
 		tags: value.tags,
 		customerKey: value.customerKey,
 		language: value.language,
@@ -41086,23 +41587,15 @@ function to_candid_record_n262(_uploadFile, _downloadFile, value) {
 		closureEvidence: value.closureEvidence ? candid_some(value.closureEvidence) : candid_none(),
 		outcome: value.outcome,
 		customerScope: value.customerScope,
-		roles: to_candid_RoleRecord_n264(_uploadFile, _downloadFile, value.roles)
+		roles: to_candid_RoleRecord_n299(_uploadFile, _downloadFile, value.roles)
 	};
 }
-function to_candid_record_n265(_uploadFile, _downloadFile, value) {
+function to_candid_record_n300(_uploadFile, _downloadFile, value) {
 	return {
 		itemOwner: value.itemOwner ? candid_some(value.itemOwner) : candid_none(),
 		authorisedDecisionMaker: value.authorisedDecisionMaker ? candid_some(value.authorisedDecisionMaker) : candid_none(),
 		customerFacingReplier: value.customerFacingReplier ? candid_some(value.customerFacingReplier) : candid_none(),
 		speakerRole: value.speakerRole ? candid_some(value.speakerRole) : candid_none()
-	};
-}
-function to_candid_record_n279(_uploadFile, _downloadFile, value) {
-	return {
-		id: value.id ? candid_some(value.id) : candid_none(),
-		customerName: value.customerName,
-		customerKey: value.customerKey ? candid_some(value.customerKey) : candid_none(),
-		groupName: value.groupName
 	};
 }
 function to_candid_record_n31(_uploadFile, _downloadFile, value) {
@@ -41120,6 +41613,14 @@ function to_candid_record_n31(_uploadFile, _downloadFile, value) {
 		customerScope: value.customerScope,
 		effectiveDate: value.effectiveDate ? candid_some(value.effectiveDate) : candid_none(),
 		forbiddenWording: value.forbiddenWording
+	};
+}
+function to_candid_record_n314(_uploadFile, _downloadFile, value) {
+	return {
+		id: value.id ? candid_some(value.id) : candid_none(),
+		customerName: value.customerName,
+		customerKey: value.customerKey ? candid_some(value.customerKey) : candid_none(),
+		groupName: value.groupName
 	};
 }
 function to_candid_record_n33(_uploadFile, _downloadFile, value) {
@@ -41516,6 +42017,34 @@ var BellRing = createLucideIcon("bell-ring", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var BookLock = createLucideIcon("book-lock", [
+	["path", {
+		d: "M18 6V4a2 2 0 1 0-4 0v2",
+		key: "1aquzs"
+	}],
+	["path", {
+		d: "M20 15v6a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20",
+		key: "1rkj32"
+	}],
+	["path", {
+		d: "M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H10",
+		key: "18wgow"
+	}],
+	["rect", {
+		x: "12",
+		y: "6",
+		width: "8",
+		height: "5",
+		rx: "1",
+		key: "73l30o"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var BookOpenCheck = createLucideIcon("book-open-check", [
 	["path", {
 		d: "M12 21V7",
@@ -41848,6 +42377,26 @@ var EyeOff = createLucideIcon("eye-off", [
 	["path", {
 		d: "m2 2 20 20",
 		key: "1ooewy"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var FileCheck2 = createLucideIcon("file-check-2", [
+	["path", {
+		d: "M4 22h14a2 2 0 0 0 2-2V7l-5-5H6a2 2 0 0 0-2 2v4",
+		key: "1pf5j1"
+	}],
+	["path", {
+		d: "M14 2v4a2 2 0 0 0 2 2h4",
+		key: "tnqrlb"
+	}],
+	["path", {
+		d: "m3 15 2 2 4-4",
+		key: "1lhrkk"
 	}]
 ]);
 /**
@@ -42440,6 +42989,34 @@ var Save = createLucideIcon("save", [
 	["path", {
 		d: "M7 3v4a1 1 0 0 0 1 1h7",
 		key: "t51u73"
+	}]
+]);
+/**
+* @license lucide-react v0.511.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Scale = createLucideIcon("scale", [
+	["path", {
+		d: "m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z",
+		key: "7g6ntu"
+	}],
+	["path", {
+		d: "m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z",
+		key: "ijws7r"
+	}],
+	["path", {
+		d: "M7 21h10",
+		key: "1b0cd5"
+	}],
+	["path", {
+		d: "M12 3v18",
+		key: "108xh3"
+	}],
+	["path", {
+		d: "M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2",
+		key: "3gwbw2"
 	}]
 ]);
 /**
@@ -43067,6 +43644,73 @@ function QueryBoundary({ query, isEmpty, emptyTitle, emptyDescription, emptyActi
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: children(query.data) });
 }
 //#endregion
+//#region src/lib/backendError.ts
+/** Shown instead of raw replica errors when the canister is frozen, out of cycles or unreachable. */
+var BACKEND_UNAVAILABLE_MESSAGE = "后台服务暂时不可用（可能余额不足），请在 Caffeine 中为应用充值后刷新";
+var UNAVAILABLE_PATTERNS = [
+	/IC0207/i,
+	/IC0532/i,
+	/IC050[34]/i,
+	/IC0508/i,
+	/out of cycles/i,
+	/insufficient cycles/i,
+	/cycles? (balance|limit)/i,
+	/frozen/i,
+	/freezing threshold/i,
+	/reject[_ ]?code/i,
+	/canister .*is stopp(ed|ing)/i,
+	/Failed to fetch/i,
+	/NetworkError/i,
+	/Network request failed/i,
+	/Load failed/i,
+	/ERR_NETWORK|ERR_CONNECTION|ERR_INTERNET_DISCONNECTED/i,
+	/net::/i,
+	/503 Service Unavailable|502 Bad Gateway|504 Gateway/i
+];
+/** Error raised by guarded backend calls; its message is already the Chinese notice. */
+var BackendUnavailableError = class extends Error {
+	original;
+	constructor(original) {
+		super(BACKEND_UNAVAILABLE_MESSAGE);
+		this.name = "BackendUnavailableError";
+		this.original = original;
+	}
+};
+function rawText(error) {
+	if (error instanceof Error) return `${error.name} ${error.message}`;
+	if (typeof error === "string") return error;
+	return "";
+}
+/** True when the error means the backend cannot be reached (frozen, out of cycles, network down). */
+function isBackendUnavailableError(error) {
+	if (error instanceof BackendUnavailableError) return true;
+	if (error === null || error === void 0) return false;
+	const text = rawText(error);
+	if (text === "") return false;
+	if (text.includes("后台服务暂时不可用（可能余额不足），请在 Caffeine 中为应用充值后刷新")) return true;
+	return UNAVAILABLE_PATTERNS.some((pattern) => pattern.test(text));
+}
+/** Converts an unavailable-backend error into BackendUnavailableError; returns other errors unchanged. */
+function toBackendError(error) {
+	if (error instanceof BackendUnavailableError) return error;
+	return isBackendUnavailableError(error) ? new BackendUnavailableError(error) : error;
+}
+/** Runs a backend call and rethrows unavailable-backend failures with the Chinese notice. */
+async function guardBackend(call) {
+	try {
+		return await call();
+	} catch (error) {
+		throw toBackendError(error);
+	}
+}
+/** User-facing text: the Chinese notice for unavailable backends, otherwise the error message. */
+function backendErrorMessage(error, fallback = "发生未知错误,请稍后重试") {
+	if (isBackendUnavailableError(error)) return BACKEND_UNAVAILABLE_MESSAGE;
+	if (error instanceof Error && error.message) return error.message;
+	if (typeof error === "string" && error) return error;
+	return fallback;
+}
+//#endregion
 //#region src/hooks/useBackend.ts
 /** Root query keys; mutations invalidate by prefix. */
 var QK = {
@@ -43164,10 +43808,10 @@ var PIPELINE_OUTPUT_KEYS = [
 //#endregion
 //#region src/hooks/useAccess.ts
 function useIsCallerAdmin() {
-	return useBackendQuery([...QK.auth, "admin"], (a) => a.isCallerAdmin());
+	return useBackendQuery([...QK.auth, "admin"], (a) => guardBackend(() => a.isCallerAdmin()));
 }
 function useIsCallerApproved(pollWhileUnapproved = false) {
-	return useBackendQuery([...QK.auth, "approved"], (a) => a.isCallerApproved(), { refetchInterval: pollWhileUnapproved ? 1e4 : false });
+	return useBackendQuery([...QK.auth, "approved"], (a) => guardBackend(() => a.isCallerApproved()), { refetchInterval: pollWhileUnapproved ? 1e4 : false });
 }
 /** Role used by the shell: 管理员 (backend admin), 审核员 (approved user), or null (waiting for approval). */
 function useCurrentRole(pollWhileUnapproved = false) {
@@ -43178,13 +43822,15 @@ function useCurrentRole(pollWhileUnapproved = false) {
 	let role = null;
 	if (isAdmin) role = "admin";
 	else if (isApproved) role = "reviewer";
+	const error = admin.error ?? approved.error;
 	return {
 		role,
 		isAdmin,
 		isApproved,
 		isLoading: admin.isLoading || approved.isLoading,
 		isError: admin.isError || approved.isError,
-		error: admin.error ?? approved.error,
+		isBackendUnavailable: isBackendUnavailableError(error),
+		error,
 		refetch: () => {
 			admin.refetch();
 			approved.refetch();
@@ -45408,7 +46054,7 @@ function useUploadBusy() {
 	return (0, import_react.useSyncExternalStore)(subscribeBusy, () => busyCount > 0, () => false);
 }
 var PERMANENT_ERROR = /输入无效|没有执行该操作的权限|未找到对应记录/;
-function sleep$1(ms) {
+function sleep$2(ms) {
 	return new Promise((resolve) => setTimeout(resolve, ms));
 }
 /** Runs `fn`, retrying transient failures with 1 s, 2 s, 4 s ... delays. Permanent API errors are not retried. */
@@ -45419,7 +46065,7 @@ async function withRetry(fn, retries = 3, baseMs = 1e3) {
 	} catch (error) {
 		const message = error instanceof Error ? error.message : "";
 		if (attempt >= retries || PERMANENT_ERROR.test(message)) throw error;
-		await sleep$1(baseMs * 2 ** attempt);
+		await sleep$2(baseMs * 2 ** attempt);
 		attempt++;
 	}
 }
@@ -45526,14 +46172,14 @@ var PIPELINE_STAGE_LABEL = {
 function usePipelineStatus() {
 	return useBackendQuery(PIPELINE_STATUS_KEY, (a) => a.getPipelineStatus());
 }
-var MAX_STEPS = 2e4;
-var LOCK_NAME = "goshippro-pipeline-driver";
+var MAX_STEPS$1 = 2e4;
+var LOCK_NAME$1 = "goshippro-pipeline-driver";
 var driverState = {
 	phase: "idle",
 	steps: 0
 };
-var currentRun = null;
-var restartRequested = false;
+var currentRun$1 = null;
+var restartRequested$1 = false;
 var driverListeners = /* @__PURE__ */ new Set();
 function setDriver(next) {
 	driverState = next;
@@ -45548,11 +46194,11 @@ function subscribeDriver(listener) {
 function usePipelineDriverState() {
 	return (0, import_react.useSyncExternalStore)(subscribeDriver, () => driverState, () => driverState);
 }
-var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+var sleep$1 = (ms) => new Promise((r) => setTimeout(r, ms));
 function refreshOutputs(queryClient) {
 	for (const key of PIPELINE_OUTPUT_KEYS) queryClient.invalidateQueries({ queryKey: key });
 }
-async function driveLoop(actor, queryClient, mode) {
+async function driveLoop$1(actor, queryClient, mode) {
 	let steps = 0;
 	let stage;
 	setDriver({
@@ -45560,15 +46206,15 @@ async function driveLoop(actor, queryClient, mode) {
 		steps
 	});
 	try {
-		if (mode === "restart") restartRequested = true;
+		if (mode === "restart") restartRequested$1 = true;
 		if (mode === "retry") queryClient.setQueryData(PIPELINE_STATUS_KEY, unwrap(await withRetry(() => actor.retryPipeline())));
-		while (steps < MAX_STEPS) {
-			if (restartRequested) {
-				restartRequested = false;
+		while (steps < MAX_STEPS$1) {
+			if (restartRequested$1) {
+				restartRequested$1 = false;
 				queryClient.setQueryData(PIPELINE_STATUS_KEY, unwrap(await withRetry(() => actor.restartPipeline())));
 			}
 			if (isUploadBusy()) {
-				await sleep(2e3);
+				await sleep$1(2e3);
 				continue;
 			}
 			const result = unwrap(await withRetry(() => actor.runPipelineStep()));
@@ -45576,7 +46222,7 @@ async function driveLoop(actor, queryClient, mode) {
 			queryClient.setQueryData(PIPELINE_STATUS_KEY, result.status);
 			if (stage !== void 0 && stage !== result.status.stage) refreshOutputs(queryClient);
 			stage = result.status.stage;
-			if ((result.done || result.status.done) && !restartRequested) {
+			if ((result.done || result.status.done) && !restartRequested$1) {
 				setDriver({
 					phase: "done",
 					steps,
@@ -45623,17 +46269,17 @@ async function driveLoop(actor, queryClient, mode) {
 * is applied before the next step. Uses a Web Lock so only one tab drives at a time.
 */
 function startPipelineDriver(actor, queryClient, mode = "continue") {
-	if (currentRun) {
-		if (mode === "restart") restartRequested = true;
-		return currentRun;
+	if (currentRun$1) {
+		if (mode === "restart") restartRequested$1 = true;
+		return currentRun$1;
 	}
 	const run = async () => {
 		const locks = typeof navigator !== "undefined" ? navigator.locks : void 0;
 		if (!locks) {
-			await driveLoop(actor, queryClient, mode);
+			await driveLoop$1(actor, queryClient, mode);
 			return;
 		}
-		await locks.request(LOCK_NAME, { ifAvailable: true }, async (lock) => {
+		await locks.request(LOCK_NAME$1, { ifAvailable: true }, async (lock) => {
 			if (!lock) {
 				setDriver({
 					phase: "elsewhere",
@@ -45641,13 +46287,13 @@ function startPipelineDriver(actor, queryClient, mode = "continue") {
 				});
 				return;
 			}
-			await driveLoop(actor, queryClient, mode);
+			await driveLoop$1(actor, queryClient, mode);
 		});
 	};
-	currentRun = run().finally(() => {
-		currentRun = null;
+	currentRun$1 = run().finally(() => {
+		currentRun$1 = null;
 	});
-	return currentRun;
+	return currentRun$1;
 }
 /** Stable `kick(mode)` bound to the current actor; resolves when the run ends. */
 function usePipelineKick() {
@@ -45710,6 +46356,199 @@ function useBatchApproveReplyOptions() {
 }
 function useGroupMappingViews() {
 	return useBackendQuery([...QK.groupViews, "all"], (a) => fetchAllPages$1((o, l) => a.listGroupMappingViews(o, l)));
+}
+//#endregion
+//#region src/hooks/useReadStandard.ts
+var READ_STANDARD_KEY = ["readStandard"];
+var READ_REPORT_ROOT = ["readReport"];
+var READ_REPORT_KEY = [...READ_REPORT_ROOT, "full"];
+var READ_REPORT_PROGRESS_KEY = [...READ_REPORT_ROOT, "progress"];
+/** The read-only reading-format standard (version, tabs, fields). */
+function useReadStandard() {
+	return useBackendQuery([...READ_STANDARD_KEY], (a) => a.getReadStandard());
+}
+/** Full conformance report of the stored uploads against the standard. */
+function useReadReport() {
+	return useBackendQuery([...READ_REPORT_KEY], (a) => a.getReadReport());
+}
+/** Lightweight progress of the report run; polls while a run is in progress. */
+function useReadReportProgress(pollWhileRunning = true) {
+	const driver = useReadReportDriverState();
+	const cached = useQueryClient().getQueryData([...READ_REPORT_PROGRESS_KEY]);
+	const poll = pollWhileRunning && driver.phase !== "running" && cached?.status === ReportStatus.running;
+	return useBackendQuery([...READ_REPORT_PROGRESS_KEY], (a) => a.getReadReportProgress(), { refetchInterval: poll ? 5e3 : false });
+}
+var MAX_STEPS = 2e4;
+var LOCK_NAME = "goshippro-read-report-driver";
+var state = {
+	phase: "idle",
+	steps: 0,
+	rowsScanned: 0n,
+	rowsTotal: 0n
+};
+var currentRun = null;
+var restartRequested = false;
+var listeners = /* @__PURE__ */ new Set();
+function setState(next) {
+	state = next;
+	for (const listener of listeners) listener();
+}
+function subscribe$1(listener) {
+	listeners.add(listener);
+	return () => {
+		listeners.delete(listener);
+	};
+}
+function useReadReportDriverState() {
+	return (0, import_react.useSyncExternalStore)(subscribe$1, () => state, () => state);
+}
+var sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+async function driveLoop(actor, queryClient, restart) {
+	let steps = 0;
+	let rowsScanned = 0n;
+	let rowsTotal = 0n;
+	let nextRestart = restart;
+	setState({
+		phase: "running",
+		steps,
+		rowsScanned,
+		rowsTotal
+	});
+	try {
+		while (steps < MAX_STEPS) {
+			if (restartRequested) {
+				restartRequested = false;
+				nextRestart = true;
+			}
+			if (isUploadBusy()) {
+				setState({
+					phase: "waiting",
+					steps,
+					rowsScanned,
+					rowsTotal
+				});
+				await sleep(2e3);
+				continue;
+			}
+			const flag = nextRestart;
+			const result = unwrap(await withRetry(() => actor.runReadReportStep(flag)));
+			nextRestart = false;
+			steps += 1;
+			rowsScanned = result.progress.rowsScanned;
+			rowsTotal = result.progress.rowsTotal;
+			queryClient.setQueryData([...READ_REPORT_PROGRESS_KEY], result.progress);
+			if ((result.done || result.progress.status === ReportStatus.done) && !restartRequested) {
+				setState({
+					phase: "done",
+					steps,
+					rowsScanned,
+					rowsTotal
+				});
+				queryClient.invalidateQueries({ queryKey: [...READ_REPORT_ROOT] });
+				return;
+			}
+			setState({
+				phase: "running",
+				steps,
+				rowsScanned,
+				rowsTotal
+			});
+		}
+		setState({
+			phase: "paused",
+			steps,
+			rowsScanned,
+			rowsTotal,
+			error: "本次读取报告步数已达上限,点击继续即可接着检查"
+		});
+	} catch (error) {
+		setState({
+			phase: "paused",
+			steps,
+			rowsScanned,
+			rowsTotal,
+			error: backendErrorMessage(error)
+		});
+		queryClient.invalidateQueries({ queryKey: [...READ_REPORT_ROOT] });
+	}
+}
+/** Starts the report driver or joins the running one; a Web Lock keeps it to one tab. */
+function startReadReportDriver(actor, queryClient, restart = false) {
+	if (currentRun) {
+		if (restart) restartRequested = true;
+		return currentRun;
+	}
+	const run = async () => {
+		const locks = typeof navigator !== "undefined" ? navigator.locks : void 0;
+		if (!locks) {
+			await driveLoop(actor, queryClient, restart);
+			return;
+		}
+		await locks.request(LOCK_NAME, { ifAvailable: true }, async (lock) => {
+			if (!lock) {
+				setState({
+					...state,
+					phase: "elsewhere"
+				});
+				return;
+			}
+			await driveLoop(actor, queryClient, restart);
+		});
+	};
+	currentRun = run().finally(() => {
+		currentRun = null;
+	});
+	return currentRun;
+}
+/**
+* Admin-only driver that loops runReadReportStep until done, waiting while uploads run.
+* With `auto`, starts by itself when the report is stale, unfinished or not started.
+*/
+function useRunReadReport(auto = false) {
+	const { actor, ready } = useBackendReady();
+	const queryClient = useQueryClient();
+	const isAdmin = useIsCallerAdmin().data === true;
+	const driver = useReadReportDriverState();
+	const uploadBusy = useUploadBusy();
+	const progress = useBackendQuery([...READ_REPORT_PROGRESS_KEY], (a) => a.getReadReportProgress(), { enabled: auto });
+	const lastAutoKey = (0, import_react.useRef)(null);
+	const wasBusy = (0, import_react.useRef)(uploadBusy);
+	(0, import_react.useEffect)(() => {
+		if (wasBusy.current && !uploadBusy) queryClient.invalidateQueries({ queryKey: [...READ_REPORT_ROOT] });
+		wasBusy.current = uploadBusy;
+	}, [uploadBusy, queryClient]);
+	const data = progress.data;
+	const phase = driver.phase;
+	(0, import_react.useEffect)(() => {
+		if (!auto || !isAdmin || !ready || !actor || !data || uploadBusy) return;
+		if (phase === "running" || phase === "waiting" || phase === "paused") return;
+		if (!(data.stale || data.status === ReportStatus.notStarted || data.status === ReportStatus.running)) return;
+		const key = `${data.runId}-${data.status}-${data.stale}-${data.rowsTotal}`;
+		if (lastAutoKey.current === key) return;
+		lastAutoKey.current = key;
+		startReadReportDriver(actor, queryClient, data.stale);
+	}, [
+		auto,
+		isAdmin,
+		ready,
+		actor,
+		data,
+		uploadBusy,
+		phase,
+		queryClient
+	]);
+	return {
+		state: driver,
+		isAdmin,
+		run: (0, import_react.useCallback)(async (restart = false) => {
+			if (!actor || !isAdmin) return;
+			await startReadReportDriver(actor, queryClient, restart);
+		}, [
+			actor,
+			isAdmin,
+			queryClient
+		])
+	};
 }
 //#endregion
 //#region ../../../../../../opt/pnpm-templates/build_template/node_modules/.pnpm/tiny-invariant@1.3.3/node_modules/tiny-invariant/dist/esm/tiny-invariant.js
@@ -50731,14 +51570,54 @@ var APPROVALS_NAV = {
 	label: "回复审批",
 	description: "一键或批量审批自动生成的回复选项"
 };
-/** Sidebar items: the shared list with 回复审批 placed right after 处理方案中心. */
-var SHELL_NAV_ITEMS = NAV_ITEMS.flatMap((item) => item.path === "/plans" ? [item, APPROVALS_NAV] : [item]);
+var READ_STANDARD_NAV = {
+	path: "/read-standard",
+	label: "读取格式标准",
+	description: "上传文件的读取格式标准与按标准检查的报告(只读)"
+};
+/** Sidebar items: 读取格式标准 after 上传, 回复审批 right after 处理方案中心. */
+var SHELL_NAV_ITEMS = NAV_ITEMS.flatMap((item) => {
+	if (item.path === "/plans") return [item, APPROVALS_NAV];
+	if (item.path === "/upload") return [item, READ_STANDARD_NAV];
+	return [item];
+});
+/** True while any cached query failed because the backend is frozen, out of cycles or unreachable. */
+function useBackendUnavailable() {
+	const cache = useQueryClient().getQueryCache();
+	return (0, import_react.useSyncExternalStore)((listener) => cache.subscribe(listener), () => cache.getAll().some((query) => query.state.status === "error" && isBackendUnavailableError(query.state.error)), () => false);
+}
+function OfflineNotice({ onRetry }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		role: "alert",
+		"data-ocid": "layout.offline.error_state",
+		className: "notice-offline flex flex-wrap items-center gap-2 rounded-md px-3 py-2 text-sm",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
+				className: "size-4 shrink-0",
+				"aria-hidden": "true"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "min-w-0 flex-1 font-medium",
+				children: BACKEND_UNAVAILABLE_MESSAGE
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+				type: "button",
+				variant: "outline",
+				size: "sm",
+				"data-ocid": "layout.offline.retry_button",
+				onClick: onRetry,
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, { "aria-hidden": "true" }), "刷新页面"]
+			})
+		]
+	});
+}
 function navItemFor(pathname) {
 	return SHELL_NAV_ITEMS.find((item) => item.path === "/" ? pathname === "/" : pathname.startsWith(item.path)) ?? SHELL_NAV_ITEMS[0];
 }
 var NAV_ICONS = {
 	"/": LayoutDashboard,
 	"/upload": Upload,
+	"/read-standard": FileCheck2,
 	"/cases": Library,
 	"/rules": ScrollText,
 	"/plans": Lightbulb,
@@ -50831,7 +51710,7 @@ function PipelineIndicator() {
 		type: "button",
 		variant: "outline",
 		size: "sm",
-		title: driver.error ?? "自动处理已暂停",
+		title: driver.error ? backendErrorMessage(driver.error) : "自动处理已暂停",
 		"data-ocid": "layout.pipeline.retry_button",
 		className: "shrink-0 border-destructive/40 text-destructive hover:bg-destructive/10",
 		onClick: () => {
@@ -50854,10 +51733,14 @@ function PipelineIndicator() {
 function Layout() {
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 	const current = navItemFor(pathname);
-	const { role, isAdmin } = useCurrentRole();
+	const { role, isAdmin, isBackendUnavailable } = useCurrentRole();
 	const signOut = useSignOut();
 	const kickPipeline = usePipelineKick();
 	useAutoPipeline();
+	useRunReadReport(true);
+	const pipelineDriver = usePipelineDriverState();
+	const queriesUnavailable = useBackendUnavailable();
+	const offline = isBackendUnavailable || queriesUnavailable || isBackendUnavailableError(pipelineDriver.error);
 	const [drawerOpen, setDrawerOpen] = (0, import_react.useState)(false);
 	const year = (/* @__PURE__ */ new Date()).getFullYear();
 	const host = encodeURIComponent(window.location.hostname);
@@ -50990,10 +51873,10 @@ function Layout() {
 							})
 						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 						"data-ocid": "layout.content",
 						className: "min-w-0 flex-1 animate-fade-up space-y-4 bg-background p-4 md:p-6",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
+						children: [offline && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OfflineNotice, { onRetry: () => window.location.reload() }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})]
 					}, pathname),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("footer", {
 						"data-ocid": "layout.footer",
@@ -60541,8 +61424,10 @@ var MANUAL_MARKDOWN = `# 执行手册 v2
 
 ### 2.1 表头与去重
 
-- **按文字识别表头**:根据表头文字判断每一列的含义,不写死列号;表头对不上时记入覆盖报告,不猜。
-- **去重键**:以「群 JID + 消息 ID」为唯一键;同键重复只保留一条,重跑结果必须一致(幂等)。
+- **读取规则以标准为准**:上传文件的读取一律遵循《表格读取格式标准 v1》(应用内页面 /read-standard,只读;交接包内为 standards/read_standard_v1.md)。各类表格的识别方式、必需与可选字段、表头行、主键、时间格式和去重规则均以该标准为准;本节与标准不一致时,以标准为准。
+- **按文字识别表头**:按标准中每个字段「可接受的表头文字」判断每一列的含义,不写死列号;表头对不上时记入按标准导入报告(缺少必需字段、未识别列),不猜。
+- **去重键**:按标准中的主键与去重规则,聊天消息以「群 JID + 消息 ID」为唯一键;同键重复只保留一条,重跑结果必须一致(幂等)。
+- **按标准检查**:已上传文件按标准逐表给出「符合 / 部分符合 / 不符合」结论,最新结果见导入报告(交接包内 standards/read_report_latest.md)。
 - **编辑版本链**:同一条消息被编辑过的,按时间串成版本链,现行内容取最后一个有效版本,旧版本保留可追溯。
 - **撤回不当现行事实**:已撤回的消息不得作为现行事实或规则依据,只在时间线上标注「已撤回」。
 - **缺失证据要标记**:找不到原生消息、附件打不开、上下文断裂时,一律标注「关键证据缺失」,不得补全或推断。
@@ -60664,7 +61549,100 @@ var MANUAL_MARKDOWN = `# 执行手册 v2
 - **部分文件没有群标识**:无法与「群 JID + 消息 ID」对齐,不能参与去重和事件聚合,只作线索使用。
 `;
 //#endregion
+//#region src/lib/readStandardDoc.ts
+var READ_STANDARD_TITLE = "表格读取格式标准";
+var CONFORMANCE_LABEL = {
+	[ConformanceLevel.conformant]: "符合",
+	[ConformanceLevel.partial]: "部分符合",
+	[ConformanceLevel.nonConformant]: "不符合"
+};
+var SEVERITY_LABEL = {
+	[IssueSeverity.high]: "高",
+	[IssueSeverity.medium]: "中",
+	[IssueSeverity.low]: "低"
+};
+var REPORT_STATUS_LABEL = {
+	[ReportStatus.notStarted]: "未开始",
+	[ReportStatus.running]: "检查中",
+	[ReportStatus.done]: "已完成"
+};
+var cell$1 = (text) => text.replace(/\|/g, "/").replace(/\s*\n\s*/g, " ").trim() || "—";
+var joinList = (items) => items.length === 0 ? "—" : items.map(cell$1).join("、");
+/** 《表格读取格式标准》全文(Markdown)。 */
+function buildReadStandardMarkdown(standard, generatedAt) {
+	const lines = [
+		`# 《${READ_STANDARD_TITLE} ${standard.version}》`,
+		"",
+		`- 版本:${standard.version}`,
+		`- 生效日期:${standard.effectiveDate}`,
+		`- 表格类型:${standard.tabs.length} 类`,
+		`- 导出时间:${generatedAt}`,
+		"- 应用内查看:/read-standard(只读)",
+		"",
+		"> 本标准是上传文件的读取规则:按表头文字识别列,不写死列号;按(群 JID, 消息 ID)去重。执行手册 v2 第 2.1 节引用本标准。",
+		"",
+		"## 一、符合程度定义",
+		"",
+		"| 等级 | 定义 |",
+		"| --- | --- |"
+	];
+	for (const level of standard.conformanceLevels) lines.push(`| ${cell$1(level.labelZh)} | ${cell$1(level.definitionZh)} |`);
+	lines.push("", "## 二、通用聊天记录规则", "");
+	if (standard.generalChatRules.length === 0) lines.push("- 暂无");
+	for (const rule of standard.generalChatRules) lines.push(`- ${rule}`);
+	lines.push("", "## 三、各类表格标准", "");
+	standard.tabs.forEach((tab, index) => {
+		lines.push(`### 3.${index + 1} ${tab.tab}`, "", `- 用途:${cell$1(tab.purpose)}`, `- 按文件名识别:${joinList(tab.recognitionByName)}`, `- 按表头识别:${joinList(tab.recognitionByHeader)}`, `- 表头行规则:${cell$1(tab.headerRowRule)}`, `- 主键:${cell$1(tab.primaryKey)}`, `- 去重规则:${cell$1(tab.dedupRule)}`, `- 时间格式:${cell$1(tab.timeFormat)}(时区:${cell$1(tab.timeZone)})`, "", "| 字段 | 要求 | 含义 | 可接受的表头文字 | 排除词 | 值格式 |", "| --- | --- | --- | --- | --- | --- |");
+		for (const f of tab.fields) {
+			const req = f.requirement === FieldRequirement.required ? "必需" : "可选";
+			lines.push(`| ${cell$1(f.name)} | ${req} | ${cell$1(f.meaningZh)} | ${joinList(f.headerSynonyms)} | ${joinList(f.excludedHeaderWords)} | ${cell$1(f.valueFormat)} |`);
+		}
+		lines.push("");
+	});
+	return lines.join("\n");
+}
+function issueLines(issues) {
+	if (issues.length === 0) return ["- 无"];
+	return issues.map((i) => `- [${SEVERITY_LABEL[i.severity]}] ${i.tab}:${i.descriptionZh}`);
+}
+/** 按标准检查已上传文件的最新导入报告(Markdown)。不含样例值。 */
+function buildReadReportMarkdown(report, generatedAt) {
+	const p = report.progress;
+	const s = report.summary;
+	const lines = [
+		"# 按标准导入报告(最新)",
+		"",
+		`- 检查依据:《${s ? `${READ_STANDARD_TITLE} ${s.standardVersion}` : READ_STANDARD_TITLE}》`,
+		`- 检查状态:${REPORT_STATUS_LABEL[p.status]}${p.stale ? "(有新上传,结果已过期,需重新检查)" : ""}`,
+		`- 已扫描行数:${p.rowsScanned} / ${p.rowsTotal}`,
+		`- 开始时间:${formatDateTime(p.startedAt)}`,
+		`- 完成时间:${formatDateTime(p.finishedAt)}`,
+		`- 导出时间:${generatedAt}`,
+		""
+	];
+	if (p.status !== ReportStatus.done) lines.push("> ⚠ 报告尚未完成,以下为当前已有结果。", "");
+	lines.push("## 一、总体结论", "");
+	if (!s) lines.push("- ⚠ 暂无汇总结果");
+	else lines.push(`- 标准要求表格类型:${s.tabsExpected} 类,已上传:${s.tabsUploaded} 类`, `- 符合:${s.conformantCount};部分符合:${s.partialCount};不符合:${s.nonConformantCount}`, "", "### 主要问题", "", ...issueLines(s.issues));
+	lines.push("", "## 二、各表检查结果", "", "| 表格类型 | 文件名 | 已上传 | 结论 | 行数 | 表头行 | 缺少必需字段 | 缺少可选字段 | 未识别列 |", "| --- | --- | --- | --- | --- | --- | --- | --- | --- |");
+	for (const t of report.tabs) {
+		const header = t.headerRowIndex === void 0 ? "—" : `第 ${t.headerRowIndex + 1n} 行`;
+		lines.push(`| ${cell$1(t.tab)} | ${cell$1(t.fileName ?? "")} | ${t.uploaded ? "是" : "否"} | ${CONFORMANCE_LABEL[t.conformance]} | ${t.rowCount} | ${header} | ${joinList(t.missingRequired)} | ${joinList(t.missingOptional)} | ${joinList(t.unrecognizedColumns)} |`);
+	}
+	lines.push("", "## 三、列映射明细", "");
+	for (const t of report.tabs) {
+		if (t.columns.length === 0) continue;
+		lines.push(`### ${t.tab}`, "", `时间范围:${formatDateTime(t.timeStart)} ~ ${formatDateTime(t.timeEnd)}`, "", "| 列序 | 原表头 | 识别为 | 填充率 |", "| --- | --- | --- | --- |");
+		for (const c of t.columns) lines.push(`| ${c.columnIndex + 1n} | ${cell$1(c.originalHeader)} | ${cell$1(c.mappedLabelZh)} | ${formatBasisPoints(c.fillRateBp)} |`);
+		lines.push("", "问题:", "", ...issueLines(t.issues), "");
+	}
+	lines.push("");
+	return lines.join("\n");
+}
+//#endregion
 //#region src/components/export/packageDocs.ts
+var STANDARD_PATH = "standards/read_standard_v1.md";
+var REPORT_PATH = "standards/read_report_latest.md";
 var cell = (text) => text.replace(/\|/g, "/").replace(/\s*\n\s*/g, " ");
 function stepMark(state) {
 	return state === StepState.done ? "已完成" : "⚠ 未完成";
@@ -60694,7 +61672,7 @@ function buildProgressMarkdown(overview, overviewError, generatedAt) {
 	lines.push("");
 	return lines.join("\n");
 }
-function buildReadme(results, overview, generatedAt) {
+function buildReadme(results, overview, generatedAt, docs) {
 	const incompleteSteps = overview?.steps.filter((s) => s.state !== StepState.done) ?? [];
 	const doneSteps = overview?.steps.filter((s) => s.state === StepState.done) ?? [];
 	const lines = [
@@ -60714,21 +61692,31 @@ function buildReadme(results, overview, generatedAt) {
 	lines.push("", "## 二、未完成 / 待处理", "");
 	for (const s of incompleteSteps) lines.push(`- ⚠ ${s.name}(${STEP_STATE_LABEL[s.state]}):${s.detail}`);
 	for (const item of overview?.missingItems ?? []) lines.push(`- ⚠ 缺失项:${item}`);
-	if (overview && incompleteSteps.length === 0 && overview.missingItems.length === 0) lines.push("- 暂无");
+	if (!docs.standard) lines.push(`- ⚠ 读取格式标准未取得:${STANDARD_PATH}`);
+	if (!docs.report) lines.push(`- ⚠ 按标准导入报告未取得:${REPORT_PATH}`);
+	if (overview && docs.standard && docs.report && incompleteSteps.length === 0 && overview.missingItems.length === 0) lines.push("- 暂无");
 	lines.push("", "## 三、数据表清单", "", "| 数据表 | 行数 | CSV | JSONL | 备注 |", "| --- | --- | --- | --- | --- |");
 	for (const { dataset, rows, error } of results) {
 		const base = dataset.fileBase;
 		if (rows === null) lines.push(`| ${dataset.label} | - | - | - | ⚠ 读取失败:${cell(error ?? "未知错误")} |`);
 		else lines.push(`| ${dataset.label} | ${rows.length} | data/csv/${base}.csv | data/jsonl/${base}.jsonl | ${rows.length === 0 ? "暂无数据(文件为空)" : cell(dataset.description)} |`);
 	}
-	lines.push("", "## 四、在哪里导出", "", "- 打开应用左侧导航「导出与交接」。", "- 单表导出:在表格中点击对应行的 CSV 或 JSONL。", "- 完整包:点击「下载完整交接包」,随时可用,哪怕只完成了部分步骤。", "- 原始证据(含手机号、群标识、金额):仅管理员可在页面底部的受限区导出,并需确认风险提示。", "", "## 五、其他 agent 如何继续", "", "1. 先读 manual/execution_manual_v2.md(执行手册 v2:工作标准、流程、验收标准)。", "2. 再读 PROGRESS.md,从标记为「⚠ 未完成」的步骤和缺失项接手。", "3. 数据在 data/jsonl 下(保留完整嵌套结构);data/csv 为同内容的表格版本,多行文本已按 CSV 规范加引号,嵌套字段为 JSON 文本。", "4. 时间字段为 ISO 8601(UTC);标识字段为数字或文本。", "5. 规则与模板进入检索前必须人工审批,过期立即不再检索;指定场景一律转人工。", "6. 影子回复只记录与复制,不得向客户外发。", "7. 增量读取使用 48 小时重叠窗口,按 (群 JID, 消息 ID) 去重;请勿修改源表格。", "", "## 六、目录结构", "", "- README.md:本文件", "- PROGRESS.md:进度与缺失项", "- manual/execution_manual_v2.md:执行手册 v2", "- data/csv/*.csv:各表 CSV(UTF-8,带 BOM)", "- data/jsonl/*.jsonl:各表 JSONL(每行一条记录)", "");
+	lines.push("", "## 四、在哪里导出", "", "- 打开应用左侧导航「导出与交接」。", "- 单表导出:在表格中点击对应行的 CSV 或 JSONL。", "- 完整包:点击「下载完整交接包」,随时可用,哪怕只完成了部分步骤。", "- 原始证据(含手机号、群标识、金额):仅管理员可在页面底部的受限区导出,并需确认风险提示。", "", "## 五、其他 agent 如何继续", "", "1. 先读 manual/execution_manual_v2.md(执行手册 v2:工作标准、流程、验收标准)。", `2. 读取上传文件时以 ${STANDARD_PATH}(《表格读取格式标准 v1》)为准,最新检查结果见 ${REPORT_PATH}。`, "3. 再读 PROGRESS.md,从标记为「⚠ 未完成」的步骤和缺失项接手。", "4. 数据在 data/jsonl 下(保留完整嵌套结构);data/csv 为同内容的表格版本,多行文本已按 CSV 规范加引号,嵌套字段为 JSON 文本。", "5. 时间字段为 ISO 8601(UTC);标识字段为数字或文本。", "6. 规则与模板进入检索前必须人工审批,过期立即不再检索;指定场景一律转人工。", "7. 影子回复只记录与复制,不得向客户外发。", "8. 增量读取使用 48 小时重叠窗口,按 (群 JID, 消息 ID) 去重;请勿修改源表格。", "", "## 六、目录结构", "", "- README.md:本文件", "- PROGRESS.md:进度与缺失项", "- manual/execution_manual_v2.md:执行手册 v2", `- ${STANDARD_PATH}:《表格读取格式标准 v1》(只读)`, `- ${REPORT_PATH}:按标准导入报告(最新)`, "- data/csv/*.csv:各表 CSV(UTF-8,带 BOM)", "- data/jsonl/*.jsonl:各表 JSONL(每行一条记录)", "");
 	return lines.join("\n");
 }
-function buildPackageEntries(results, overview, overviewError, manualText, generatedAt) {
+function unavailableDoc(title, reason) {
+	return [
+		`# ${title}`,
+		"",
+		`> ⚠ 导出时尚未取得(${reason ?? "暂无数据"}),请到应用「表格读取格式标准」页(/read-standard)查看后重新导出。`,
+		""
+	].join("\n");
+}
+function buildPackageEntries(results, overview, overviewError, manualText, generatedAt, docs) {
 	const entries = [
 		{
 			path: "README.md",
-			content: buildReadme(results, overview, generatedAt)
+			content: buildReadme(results, overview, generatedAt, docs)
 		},
 		{
 			path: "PROGRESS.md",
@@ -60737,6 +61725,14 @@ function buildPackageEntries(results, overview, overviewError, manualText, gener
 		{
 			path: "manual/execution_manual_v2.md",
 			content: manualText
+		},
+		{
+			path: STANDARD_PATH,
+			content: docs.standard ? buildReadStandardMarkdown(docs.standard, generatedAt) : unavailableDoc(`《${READ_STANDARD_TITLE} v1》`, docs.standardError)
+		},
+		{
+			path: REPORT_PATH,
+			content: docs.report ? buildReadReportMarkdown(docs.report, generatedAt) : unavailableDoc("按标准导入报告(最新)", docs.reportError)
 		}
 	];
 	for (const { dataset, rows } of results) {
@@ -60756,6 +61752,8 @@ function buildPackageEntries(results, overview, overviewError, manualText, gener
 function PackagePanel({ datasets }) {
 	const { ready } = useBackendReady();
 	const overview = useOverview();
+	const readStandard = useReadStandard();
+	const readReport = useReadReport();
 	const [status, setStatus] = (0, import_react.useState)(null);
 	const [failures, setFailures] = (0, import_react.useState)([]);
 	const building = status !== null;
@@ -60785,11 +61783,25 @@ function PackagePanel({ datasets }) {
 			const latest = await overview.refetch();
 			const data = latest.data ?? overview.data ?? null;
 			const overviewError = data ? null : errorText(latest.error ?? overview.error);
+			setStatus("正在读取读取格式标准与导入报告…");
+			const [stdLatest, reportLatest] = await Promise.all([readStandard.refetch(), readReport.refetch()]);
+			const standardData = stdLatest.data ?? readStandard.data ?? null;
+			const reportData = reportLatest.data ?? readReport.data ?? null;
+			const docs = {
+				standard: standardData,
+				standardError: standardData ? null : errorText(stdLatest.error ?? readStandard.error),
+				report: reportData,
+				reportError: reportData ? null : errorText(reportLatest.error ?? readReport.error)
+			};
 			setStatus("正在打包…");
-			downloadBlob(createZip(buildPackageEntries(results, data, overviewError, MANUAL_MARKDOWN, formatDateTime(nowTimestamp()))), `goshippro_handoff_${fileStamp()}.zip`);
+			downloadBlob(createZip(buildPackageEntries(results, data, overviewError, MANUAL_MARKDOWN, formatDateTime(nowTimestamp()), docs)), `goshippro_handoff_${fileStamp()}.zip`);
 			const failed = results.filter((r) => r.rows === null);
-			setFailures(failed.map((r) => `${r.dataset.label}:${r.error ?? "读取失败"}`));
-			if (failed.length === 0 && data) ue.success("交接包已下载");
+			setFailures([
+				...failed.map((r) => `${r.dataset.label}:${r.error ?? "读取失败"}`),
+				...standardData ? [] : ["读取格式标准:暂未取得"],
+				...reportData ? [] : ["按标准导入报告:暂未取得"]
+			]);
+			if (failed.length === 0 && data && standardData && reportData) ue.success("交接包已下载");
 			else ue.warning("交接包已下载,但部分内容缺失,详见 README");
 		} catch (error) {
 			ue.error(`生成交接包失败:${errorText(error)}`);
@@ -60818,7 +61830,7 @@ function PackagePanel({ datasets }) {
 		}),
 		bodyClassName: "space-y-3 p-4 text-sm",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "一键打包当前已有的全部成果(ZIP):每张表的 CSV 与 JSONL、执行手册 v2、 进度与缺失项清单、交接说明 README。半成品也可以导出,未完成部分会被明确标记。" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "一键打包当前已有的全部成果(ZIP):每张表的 CSV 与 JSONL、执行手册 v2、 《表格读取格式标准 v1》与最新的按标准导入报告、进度与缺失项清单、交接说明 README。半成品也可以导出,未完成部分会被明确标记。" }),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-muted-foreground",
 				children: "案例库、脱敏消息、影子回复记录与评测用例均通过脱敏导出生成,不含手机号、群标识与金额;原始证据不在交接包内。"
@@ -60866,7 +61878,7 @@ function PackagePanel({ datasets }) {
 					"aria-hidden": "true"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "font-medium",
-					children: "以下数据表读取失败,未写入交接包:"
+					children: "以下内容未取得,未写入或已在包内标记:"
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
 					className: "list-inside list-disc",
 					children: failures.map((f) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: f }, f))
@@ -67334,6 +68346,439 @@ function ProjectPlanPage() {
 		]
 	});
 }
+//#endregion
+//#region src/components/standard/ConformanceBadge.tsx
+var CLASS_BY_LEVEL = {
+	[ConformanceLevel.conformant]: "badge-conform-full",
+	[ConformanceLevel.partial]: "badge-conform-partial",
+	[ConformanceLevel.nonConformant]: "badge-conform-none"
+};
+var LABEL_BY_LEVEL = {
+	[ConformanceLevel.conformant]: "符合",
+	[ConformanceLevel.partial]: "部分符合",
+	[ConformanceLevel.nonConformant]: "不符合"
+};
+/** Pill for one of the three conformance levels. */
+function ConformanceBadge({ level, label, className }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: cn("inline-flex shrink-0 items-center rounded-full px-2 py-0.5 text-xs font-medium", CLASS_BY_LEVEL[level], className),
+		children: label || LABEL_BY_LEVEL[level]
+	});
+}
+//#endregion
+//#region src/components/standard/StandardRulesPanel.tsx
+/** Chat general rules plus the three conformance level definitions. */
+function StandardRulesPanel({ generalChatRules, conformanceLevels }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "grid gap-4 lg:grid-cols-5",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Panel, {
+			title: "聊天记录通用规则",
+			className: "lg:col-span-3",
+			bodyClassName: "p-4",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "read_standard.chat_rules.section",
+				children: [generalChatRules.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-sm text-muted-foreground",
+					children: "暂无通用规则。"
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ol", {
+					className: "space-y-2",
+					children: generalChatRules.map((rule, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+						"data-ocid": `read_standard.chat_rule.item.${index + 1}`,
+						className: "flex gap-3 text-sm leading-relaxed",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "num mt-0.5 flex size-5 shrink-0 items-center justify-center rounded bg-secondary text-xs text-secondary-foreground",
+							children: index + 1
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "min-w-0 break-words",
+							children: rule
+						})]
+					}, rule))
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "mt-4 flex items-center gap-1.5 text-xs text-muted-foreground",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessagesSquare, {
+						className: "size-3.5",
+						"aria-hidden": "true"
+					}), "适用于全部 13 类表格中的聊天消息记录"]
+				})]
+			})
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Panel, {
+			title: "符合度等级",
+			className: "lg:col-span-2",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				"data-ocid": "read_standard.conformance.section",
+				children: [conformanceLevels.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					"data-ocid": `read_standard.conformance.item.${index + 1}`,
+					className: "flex flex-col gap-1.5 border-b px-4 py-3 last:border-b-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConformanceBadge, {
+						level: item.level,
+						label: item.labelZh,
+						className: "self-start"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-sm leading-relaxed text-foreground/90",
+						children: item.definitionZh
+					})]
+				}, item.level)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "flex items-center gap-1.5 px-4 py-2.5 text-xs text-muted-foreground",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Scale, {
+						className: "size-3.5",
+						"aria-hidden": "true"
+					}), "检查报告按以上等级判定每份上传文件"]
+				})]
+			})
+		})]
+	});
+}
+//#endregion
+//#region src/components/standard/StandardTabList.tsx
+/** Searchable list of the standard's tab types; selects one for the detail view. */
+function StandardTabList({ tabs, selected, onSelect }) {
+	const [query, setQuery] = (0, import_react.useState)("");
+	const q = query.trim().toLowerCase();
+	const indexed = tabs.map((tab, index) => ({
+		tab,
+		number: index + 1
+	}));
+	const visible = q ? indexed.filter(({ tab }) => tab.tab.toLowerCase().includes(q) || tab.purpose.toLowerCase().includes(q) || tab.recognitionByName.some((n) => n.toLowerCase().includes(q))) : indexed;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
+		"aria-label": "表格类型",
+		className: "rounded-lg border bg-card shadow-subtle lg:sticky lg:top-4",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "border-b px-3 py-2.5",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+				className: "font-display text-base font-semibold",
+				children: [
+					"表格类型",
+					" ",
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "num text-muted-foreground",
+						children: [
+							"(",
+							tabs.length,
+							")"
+						]
+					})
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "relative mt-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, {
+					className: "pointer-events-none absolute left-2.5 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground",
+					"aria-hidden": "true"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Input, {
+					value: query,
+					onChange: (e) => setQuery(e.target.value),
+					placeholder: "搜索表格名称或用途",
+					"aria-label": "搜索表格类型",
+					"data-ocid": "read_standard.tab.search_input",
+					className: "h-8 pl-8 text-sm"
+				})]
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+			className: "max-h-[60vh] overflow-y-auto p-1.5 scrollbar-thin lg:max-h-[calc(100vh-12rem)]",
+			children: [visible.length === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+				"data-ocid": "read_standard.tab.empty_state",
+				className: "px-3 py-6 text-center text-sm text-muted-foreground",
+				children: [
+					"没有匹配「",
+					query,
+					"」的表格"
+				]
+			}), visible.map(({ tab, number }) => {
+				const active = tab.tab === selected;
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					"data-ocid": `read_standard.tab.item.${number}`,
+					"aria-current": active ? "true" : void 0,
+					onClick: () => onSelect(tab.tab),
+					className: cn("flex w-full items-center gap-2 rounded-md px-2.5 py-2 text-left text-sm transition-smooth focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", active ? "bg-accent font-medium text-accent-foreground rail-info" : "hover:bg-muted"),
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "num w-5 shrink-0 text-xs text-muted-foreground",
+							children: [number, "."]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "min-w-0 flex-1 truncate",
+							children: tab.tab
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "num shrink-0 text-xs text-muted-foreground",
+							children: tab.fields.length
+						})
+					]
+				}) }, tab.tab);
+			})]
+		})]
+	});
+}
+//#endregion
+//#region src/components/standard/FieldSpecTable.tsx
+function Chips({ items, strike }) {
+	if (items.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "text-muted-foreground",
+		children: "—"
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "flex flex-wrap gap-1",
+		children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: strike ? "chip-alias text-muted-foreground line-through decoration-destructive/60" : "chip-alias",
+			children: item
+		}, item))
+	});
+}
+/** Standard fields table for one tab. */
+function FieldSpecTable({ fields, tabNumber }) {
+	if (fields.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+		"data-ocid": "read_standard.fields.empty_state",
+		className: "px-4 py-8 text-center text-sm text-muted-foreground",
+		children: "该表格未定义标准字段。"
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "max-h-[70vh] overflow-auto scrollbar-thin",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+			className: "table-spec min-w-[860px]",
+			"data-ocid": `read_standard.fields.table.${tabNumber}`,
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					scope: "col",
+					children: "标准字段"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					scope: "col",
+					children: "中文含义"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					scope: "col",
+					children: "必填"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					scope: "col",
+					children: "可接受表头同义词"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					scope: "col",
+					children: "排除表头词"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					scope: "col",
+					children: "取值格式"
+				})
+			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", { children: fields.map((field, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+				"data-ocid": `read_standard.fields.row.${index + 1}`,
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+						className: "num whitespace-nowrap font-medium",
+						children: field.name
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+						className: "min-w-[7rem]",
+						children: field.meaningZh
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: field.requirement === FieldRequirement.required ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "tag-required inline-flex rounded px-1.5 text-xs",
+						children: "必填"
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "tag-optional inline-flex rounded px-1.5 text-xs",
+						children: "选填"
+					}) }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+						className: "min-w-[12rem]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chips, { items: field.headerSynonyms })
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+						className: "min-w-[8rem]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Chips, {
+							items: field.excludedHeaderWords,
+							strike: true
+						})
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+						className: "num min-w-[10rem] break-words text-xs",
+						children: field.valueFormat || "—"
+					})
+				]
+			}, field.name)) })]
+		})
+	});
+}
+//#endregion
+//#region src/components/standard/TabSpecPanel.tsx
+function Rule({ label, children }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "min-w-0 space-y-1",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+			className: "text-xs font-semibold text-muted-foreground",
+			children: label
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+			className: "break-words text-sm",
+			children
+		})]
+	});
+}
+function ChipRow({ items }) {
+	if (items.length === 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "text-muted-foreground",
+		children: "—"
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "flex flex-wrap gap-1",
+		children: items.map((item) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "chip-alias",
+			children: item
+		}, item))
+	});
+}
+/** Rules and fields specification for one tab type. */
+function TabSpecPanel({ tab, tabNumber }) {
+	const required = tab.fields.filter((f) => f.requirement === FieldRequirement.required).length;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-4",
+		"data-ocid": "read_standard.tab_detail.panel",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Panel, {
+			bodyClassName: "p-4",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex flex-wrap items-baseline justify-between gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h2", {
+						className: "font-display text-lg font-semibold",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "num mr-2 text-muted-foreground",
+							children: [tabNumber, "."]
+						}), tab.tab]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "text-xs text-muted-foreground",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "num",
+								children: tab.fields.length
+							}),
+							" 个标准字段 · 必填",
+							" ",
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "num",
+								children: required
+							})
+						]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-1.5 text-sm leading-relaxed text-foreground/85",
+					children: tab.purpose
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("dl", {
+					className: "mt-4 grid gap-x-6 gap-y-4 border-t pt-4 sm:grid-cols-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rule, {
+							label: "识别方式 · 按表格名称",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChipRow, { items: tab.recognitionByName })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rule, {
+							label: "识别方式 · 按表头特征",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChipRow, { items: tab.recognitionByHeader })
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rule, {
+							label: "表头行查找规则",
+							children: tab.headerRowRule || "—"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rule, {
+							label: "主键",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "num",
+								children: tab.primaryKey || "—"
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Rule, {
+							label: "时间格式与时区",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "num",
+									children: tab.timeFormat || "—"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "mx-1.5 text-muted-foreground",
+									children: "·"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "num",
+									children: tab.timeZone || "—"
+								})
+							]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rule, {
+							label: "去重规则",
+							children: tab.dedupRule || "—"
+						})
+					]
+				})
+			]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Panel, {
+			title: "字段规范",
+			bodyClassName: "p-0",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldSpecTable, {
+				fields: tab.fields,
+				tabNumber
+			})
+		})]
+	});
+}
+//#endregion
+//#region src/pages/ReadStandardPage.tsx
+/** Read-only 《表格读取格式标准》: tab rules, field specs, chat rules and conformance levels. */
+function ReadStandardPage() {
+	const standard = useReadStandard();
+	const data = standard.data;
+	const [selected, setSelected] = (0, import_react.useState)(null);
+	const selectedIndex = data ? Math.max(0, data.tabs.findIndex((t) => t.tab === selected)) : 0;
+	const current = data?.tabs[selectedIndex];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		"data-ocid": "read_standard.page",
+		className: "space-y-4",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PageHeader, {
+			title: data ? `表格读取格式标准 ${data.version}` : "表格读取格式标准",
+			description: data ? `生效日期 ${data.effectiveDate} · 共 ${data.tabs.length} 类表格` : "上传文件的读取格式标准",
+			actions: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+				className: "inline-flex items-center gap-1.5 rounded-md border bg-card px-2.5 py-1 text-xs text-muted-foreground",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookLock, {
+					className: "size-3.5",
+					"aria-hidden": "true"
+				}), "只读 · 当前生效版本"]
+			})
+		}), standard.isError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "rounded-lg border bg-card",
+			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ErrorState, {
+				error: standard.error,
+				onRetry: () => {
+					standard.refetch();
+				}
+			})
+		}) : !data ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-ocid": "read_standard.loading_state",
+			className: "grid gap-4 lg:grid-cols-[15rem_1fr]",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "rounded-lg border bg-card",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoadingState, { rows: 8 })
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "rounded-lg border bg-card",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LoadingState, { rows: 6 })
+			})]
+		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "grid items-start gap-4 lg:grid-cols-[15rem_minmax(0,1fr)]",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StandardTabList, {
+				tabs: data.tabs,
+				selected: current?.tab ?? "",
+				onSelect: setSelected
+			}), current ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabSpecPanel, {
+				tab: current,
+				tabNumber: selectedIndex + 1
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				"data-ocid": "read_standard.empty_state",
+				className: "rounded-lg border bg-card px-4 py-12 text-center text-sm text-muted-foreground",
+				children: "标准中暂无表格类型。"
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StandardRulesPanel, {
+			generalChatRules: data.generalChatRules,
+			conformanceLevels: data.conformanceLevels
+		})] })]
+	});
+}
 /** Multi-line text box value to a trimmed list without blank entries. */
 function linesToList(text) {
 	return text.split(/\r?\n/).map((line) => line.trim()).filter((line) => line.length > 0);
@@ -70078,6 +71523,11 @@ function CoveragePanel() {
 //#region src/components/upload/DataDictionaryPanel.tsx
 var TH$2 = "sticky top-0 z-10 whitespace-nowrap border-b bg-muted px-3 py-2 text-left text-xs font-medium text-muted-foreground";
 var TD$2 = "border-b px-3 py-2 align-top text-sm";
+/** Backend marker for columns the reading-format standard does not cover. */
+var UNCONFIRMED = "含义待人工确认";
+function standardFieldCount(entry) {
+	return entry.fields.filter((f) => f.meaning && f.meaning !== UNCONFIRMED).length;
+}
 function timeRange(entry) {
 	if (entry.timeStart === void 0 && entry.timeEnd === void 0) return "未识别";
 	return `${formatDateTime(entry.timeStart)} ~ ${formatDateTime(entry.timeEnd)}`;
@@ -70172,7 +71622,10 @@ function DictionaryTable({ entries }) {
 							children: [
 								"共 ",
 								entry.fields.length,
-								" 个字段"
+								" 个字段 · 标准含义",
+								" ",
+								standardFieldCount(entry),
+								" 个"
 							]
 						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dl", {
 							className: "mt-1 space-y-0.5 text-xs",
@@ -70182,8 +71635,8 @@ function DictionaryTable({ entries }) {
 									className: "shrink-0 font-medium",
 									children: field.name
 								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
-									className: "text-muted-foreground",
-									children: field.meaning
+									className: field.meaning === UNCONFIRMED ? "rounded px-1 badge-conform-partial" : "text-muted-foreground",
+									children: field.meaning || UNCONFIRMED
 								})]
 							}, key))
 						})] })
@@ -70216,6 +71669,396 @@ function DataDictionaryPanel() {
 			emptyTitle: "还没有数据字典",
 			emptyDescription: "上传并确认 CSV 后,这里会列出每个页签的表头行、主键、时区和时间范围。",
 			children: (entries) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DictionaryTable, { entries })
+		})
+	});
+}
+//#endregion
+//#region src/components/upload/StandardReportPanel.tsx
+var SEVERITY = {
+	[IssueSeverity.high]: {
+		rank: 0,
+		label: "严重",
+		cls: "badge-conform-none"
+	},
+	[IssueSeverity.medium]: {
+		rank: 1,
+		label: "中等",
+		cls: "badge-conform-partial"
+	},
+	[IssueSeverity.low]: {
+		rank: 2,
+		label: "轻微",
+		cls: "badge-conform-unknown"
+	}
+};
+function sortIssues(issues) {
+	return [...issues].sort((a, b) => SEVERITY[a.severity].rank - SEVERITY[b.severity].rank);
+}
+/** Stable keys for names that may repeat (a CSV can carry duplicate headers). */
+function withCounts(names) {
+	const seen = /* @__PURE__ */ new Map();
+	return names.map((name) => {
+		const count = (seen.get(name) ?? 0) + 1;
+		seen.set(name, count);
+		return [`${name}#${count}`, name];
+	});
+}
+function meterClass(bp) {
+	if (bp >= 9000n) return "meter-fill-good";
+	if (bp >= 5000n) return "meter-fill-mid";
+	return "meter-fill-low";
+}
+function ReportProgressBar() {
+	const progress = useReadReportProgress();
+	const { state, isAdmin, run } = useRunReadReport();
+	const data = progress.data;
+	const generating = state.phase === "running" || state.phase === "waiting" || data?.status === ReportStatus.running;
+	const scanned = state.phase === "running" ? state.rowsScanned : data?.rowsScanned ?? 0n;
+	const total = state.phase === "running" ? state.rowsTotal : data?.rowsTotal ?? 0n;
+	const percent = total === 0n ? 0 : Math.min(100, Number(scanned * 100n / total));
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-2 border-b px-4 py-3",
+		"data-ocid": "upload.report.loading_state",
+		"aria-live": "polite",
+		children: [
+			generating && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Progress, {
+					value: percent,
+					className: "h-1.5",
+					"aria-label": "读取报告生成进度"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-muted-foreground tabular-nums",
+					children: state.phase === "waiting" ? "上传进行中,报告将在上传结束后继续生成" : `正在按标准检查已入库数据:已扫描 ${formatCount(scanned)} / ${formatCount(total)} 行(${percent}%)`
+				})]
+			}),
+			!generating && data?.stale && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "text-xs text-foreground",
+				children: [
+					"有新的上传,报告待更新",
+					isAdmin ? "" : ",将由管理员端自动补跑",
+					"。"
+				]
+			}),
+			state.phase === "paused" && state.error && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				role: "alert",
+				className: "text-xs text-destructive",
+				"data-ocid": "upload.report.error_state",
+				children: ["报告生成中断:", state.error]
+			}),
+			isAdmin && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap gap-2",
+				children: [state.phase === "paused" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					type: "button",
+					size: "sm",
+					"data-ocid": "upload.report.primary_button",
+					onClick: () => void run(false),
+					children: "继续生成"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Button, {
+					type: "button",
+					size: "sm",
+					variant: "outline",
+					disabled: generating,
+					"data-ocid": "upload.report.secondary_button",
+					onClick: () => void run(true),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RefreshCw, {
+						className: "mr-1 size-3.5",
+						"aria-hidden": "true"
+					}), "重新检查全部"]
+				})]
+			})
+		]
+	});
+}
+function SummaryBlock({ report }) {
+	const s = report.summary;
+	if (!s) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+		className: "px-4 py-3 text-sm text-muted-foreground",
+		children: "报告尚未生成完成,下方先显示已有的页签结果。"
+	});
+	const tiles = [
+		{
+			label: "已上传页签",
+			value: `${formatCount(s.tabsUploaded)} / ${formatCount(s.tabsExpected)}`,
+			cls: ""
+		},
+		{
+			label: "符合",
+			value: formatCount(s.conformantCount),
+			cls: "badge-conform-full"
+		},
+		{
+			label: "部分符合",
+			value: formatCount(s.partialCount),
+			cls: "badge-conform-partial"
+		},
+		{
+			label: "不符合",
+			value: formatCount(s.nonConformantCount),
+			cls: "badge-conform-none"
+		}
+	];
+	const issues = sortIssues(s.issues);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-3 px-4 py-3",
+		"data-ocid": "upload.report.summary",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "text-xs text-muted-foreground",
+				children: ["标准版本 ", s.standardVersion]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dl", {
+				className: "grid grid-cols-2 gap-2 md:grid-cols-4",
+				children: tiles.map((t) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: cn("rounded-md border px-3 py-2", t.cls),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+						className: "text-xs",
+						children: t.label
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+						className: "font-display text-lg font-semibold tabular-nums",
+						children: t.value
+					})]
+				}, t.label))
+			}),
+			issues.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "notice-issues rounded-md px-3 py-2",
+				"data-ocid": "upload.report.issues_list",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "mb-1 flex items-center gap-1.5 text-sm font-medium text-destructive",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
+							className: "size-4",
+							"aria-hidden": "true"
+						}),
+						"共",
+						" ",
+						issues.length,
+						" 个问题(按严重度排序)"
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+					className: "max-h-56 space-y-1 overflow-auto",
+					children: issues.map((issue, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+						className: "flex items-start gap-2 text-xs",
+						"data-ocid": `upload.report.issue.${i + 1}`,
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: cn("shrink-0 rounded-full px-1.5 py-0.5", SEVERITY[issue.severity].cls),
+								children: SEVERITY[issue.severity].label
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "shrink-0 font-medium",
+								children: issue.tab
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "min-w-0 break-words text-foreground",
+								children: issue.descriptionZh
+							})
+						]
+					}, `${issue.tab}|${issue.descriptionZh}`))
+				})]
+			})
+		]
+	});
+}
+function NameTags({ label, names, cls }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-wrap items-baseline gap-1.5",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "w-20 shrink-0 text-xs text-muted-foreground",
+			children: label
+		}), names.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "text-xs",
+			children: "无"
+		}) : withCounts(names).map(([key, n]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: cn("rounded px-1.5 py-0.5 text-xs", cls),
+			children: n || "(空表头)"
+		}, key))]
+	});
+}
+function ColumnRow({ col, index }) {
+	const percent = Math.min(100, Number(col.fillRateBp) / 100);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+		"data-ocid": `upload.report.column_row.${index + 1}`,
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+				className: "max-w-48 break-words",
+				children: col.originalHeader || "(空表头)"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: col.mappedField ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "font-mono text-xs",
+				children: col.mappedLabelZh
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "badge-conform-unknown rounded px-1.5 py-0.5 text-xs",
+				children: "未识别"
+			}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+				className: "min-w-40",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "meter-track",
+						role: "img",
+						"aria-label": `填充率 ${formatBasisPoints(col.fillRateBp)}`,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: cn("h-full", meterClass(col.fillRateBp)),
+							style: { width: `${percent}%` }
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "w-12 shrink-0 text-right text-xs tabular-nums",
+						children: formatBasisPoints(col.fillRateBp)
+					})]
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+				className: "max-w-56 truncate font-mono text-xs",
+				title: col.sampleValue,
+				children: col.sampleValue ?? "—"
+			})
+		]
+	});
+}
+function TabDetail({ tab }) {
+	const meta = [
+		{
+			label: "识别为",
+			value: tab.recognizedTab ?? "未识别"
+		},
+		{
+			label: "文件",
+			value: tab.fileName ?? (tab.uploaded ? "—" : "未上传")
+		},
+		{
+			label: "表头行",
+			value: tab.headerRowIndex === void 0 ? "—" : `第 ${String(tab.headerRowIndex)} 行`
+		},
+		{
+			label: "行数",
+			value: formatCount(tab.rowCount)
+		},
+		{
+			label: "时间范围",
+			value: tab.timeStart === void 0 && tab.timeEnd === void 0 ? "未识别" : `${formatDateTime(tab.timeStart)} ~ ${formatDateTime(tab.timeEnd)}`
+		}
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "min-w-0 space-y-3 p-4",
+		"data-ocid": "upload.report.tab_detail",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex flex-wrap items-center gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "font-display text-base font-semibold",
+					children: tab.tab
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConformanceBadge, { level: tab.conformance })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dl", {
+				className: "grid gap-x-4 gap-y-1 text-sm sm:grid-cols-2 lg:grid-cols-3",
+				children: meta.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex min-w-0 gap-2",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("dt", {
+						className: "shrink-0 text-muted-foreground",
+						children: m.label
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("dd", {
+						className: "min-w-0 break-words tabular-nums",
+						children: m.value
+					})]
+				}, m.label))
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "space-y-1.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NameTags, {
+						label: "缺少必填",
+						names: tab.missingRequired,
+						cls: "tag-required"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NameTags, {
+						label: "缺少可选",
+						names: tab.missingOptional,
+						cls: "tag-optional"
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NameTags, {
+						label: "未识别列",
+						names: tab.unrecognizedColumns,
+						cls: "badge-conform-unknown"
+					})
+				]
+			}),
+			tab.columns.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "max-h-[28rem] overflow-auto rounded-md border",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+					className: "table-spec min-w-[40rem]",
+					"data-ocid": "upload.report.column_table",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: "原始表头" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: "标准字段" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: "填充率" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: "脱敏样例" })
+					] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", { children: tab.columns.map((col, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColumnRow, {
+						col,
+						index: i
+					}, String(col.columnIndex))) })]
+				})
+			})
+		]
+	});
+}
+function TabsView({ report }) {
+	const [selected, setSelected] = (0, import_react.useState)(0);
+	const tabs = report.tabs;
+	const current = tabs[Math.min(selected, tabs.length - 1)];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "grid border-t md:grid-cols-[15rem_1fr]",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
+			"aria-label": `页签类型 (${tabs.length})`,
+			className: "border-b md:border-b-0 md:border-r",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "px-4 pt-3 text-sm font-semibold",
+				children: [
+					"页签类型 (",
+					tabs.length,
+					")"
+				]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+				className: "p-2",
+				children: tabs.map((tab, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					type: "button",
+					"aria-current": tab === current ? "true" : void 0,
+					"data-ocid": `upload.report.tab.${i + 1}`,
+					onClick: () => setSelected(i),
+					className: cn("flex w-full items-center justify-between gap-2 rounded-md px-2 py-1.5 text-left text-sm transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring", tab === current && "bg-secondary font-medium"),
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+						className: "min-w-0 truncate",
+						children: [
+							i + 1,
+							". ",
+							tab.tab
+						]
+					}), tab.uploaded ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConformanceBadge, { level: tab.conformance }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "badge-conform-unknown shrink-0 rounded-full px-2 py-0.5 text-xs",
+						children: "未上传"
+					})]
+				}) }, tab.tab))
+			})]
+		}), current && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabDetail, { tab: current })]
+	});
+}
+/** Standard-based conformance report of the already stored uploads. */
+function StandardReportPanel() {
+	const report = useReadReport();
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Panel, {
+		title: "按标准的读取报告",
+		bodyClassName: "p-0",
+		className: "overflow-hidden",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			"data-ocid": "upload.report.panel",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ReportProgressBar, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QueryBoundary, {
+				query: report,
+				isEmpty: (data) => data.tabs.length === 0 && !data.summary,
+				emptyTitle: "报告还未生成",
+				emptyDescription: "已入库的上传会自动按读取格式标准检查,无需重新上传;生成后这里会显示每个页签的结果。",
+				children: (data) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SummaryBlock, { report: data }), data.tabs.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabsView, { report: data })] })
+			})]
 		})
 	});
 }
@@ -70579,253 +72422,6 @@ function UploadDropzone({ disabled, onFiles }) {
 	});
 }
 //#endregion
-//#region src/components/upload/UploadQueueTable.tsx
-var TH = "sticky top-0 z-10 whitespace-nowrap border-b bg-muted px-3 py-2 text-left text-xs font-medium text-muted-foreground";
-var TD = "border-b px-3 py-2 align-top text-sm";
-function StatusCell({ item, progress, existing, duplicate, running, onResume }) {
-	if (!item.analysis) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: "text-muted-foreground",
-		children: "解析中…"
-	});
-	if (item.analysis.kind === "blocked") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: "font-medium text-destructive",
-		children: "已停止"
-	});
-	if (duplicate) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: "text-muted-foreground",
-		children: "同一页签已有其他文件,不发送"
-	});
-	if (!progress || progress.phase === "idle") {
-		if (existing?.kind === "complete") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-			className: "text-xs text-foreground",
-			children: "库内已完成,默认不重复上传(开启「重新上传」可增量补传)"
-		});
-		if (existing?.kind === "partial") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-			className: "text-xs text-foreground",
-			children: [
-				"库内已有未完成上传:已确认 ",
-				formatCount(existing.rowsConfirmed),
-				" 行(",
-				formatCount(existing.chunksConfirmed),
-				" 批),上传时将从断点续传"
-			]
-		});
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-			className: "text-muted-foreground",
-			children: "待确认"
-		});
-	}
-	const finishing = progress.phase === "finishing";
-	const percent = progress.chunksTotal === 0 ? 100 : Math.round(progress.chunksDone / progress.chunksTotal * 100);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-		className: "min-w-44 space-y-1",
-		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Progress, {
-				value: progress.phase === "done" || finishing ? 100 : percent,
-				className: "h-1.5",
-				"aria-label": `${item.fileName} 上传进度`
-			}),
-			finishing ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "text-xs font-medium text-foreground",
-				"aria-live": "polite",
-				children: [
-					"收尾中…全部 ",
-					progress.chunksTotal,
-					" 批已发送,等待后端确认"
-				]
-			}) : progress.phase === "done" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "text-xs text-foreground",
-				children: [
-					"已完成:新增 ",
-					formatCount(progress.added),
-					" 行 · 重复",
-					" ",
-					formatCount(progress.duplicates),
-					" 行",
-					progress.messagesAdded > 0 && ` · 消息 ${formatCount(progress.messagesAdded)} 条`
-				]
-			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "text-xs text-muted-foreground",
-				children: [
-					"第 ",
-					progress.chunksDone,
-					"/",
-					progress.chunksTotal,
-					" 批 · ",
-					percent,
-					"%",
-					progress.resumed && " · 已从库内断点续传"
-				]
-			}),
-			progress.phase === "error" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				role: "alert",
-				className: "space-y-1",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-					className: "break-words text-xs text-destructive",
-					children: ["中断:", progress.error]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-					type: "button",
-					size: "sm",
-					variant: "outline",
-					className: "h-7",
-					disabled: running,
-					"data-ocid": "upload.resume_button",
-					onClick: onResume,
-					children: progress.failedStage === "finish" ? "重试收尾" : `从第 ${progress.chunksDone + 1} 批继续`
-				})]
-			})
-		]
-	});
-}
-function UploadQueueTable({ items, progress, previews, existing, duplicateIds, running, onRemove, onReset, onResume }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-		className: "max-h-[28rem] overflow-auto rounded-md border",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
-			className: "w-full min-w-[56rem] border-separate border-spacing-0",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: TH,
-					children: "文件"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: TH,
-					children: "识别页签"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: `${TH} text-right`,
-					children: "表头行"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: TH,
-					children: "列名"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: `${TH} text-right`,
-					children: "数据行"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: `${TH} text-right`,
-					children: "将发送"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: TH,
-					children: "状态"
-				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
-					className: TH,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "sr-only",
-						children: "操作"
-					})
-				})
-			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", { children: items.map((item, index) => {
-				const analysis = item.analysis;
-				const recognized = analysis?.kind === "recognized" ? analysis : null;
-				const plan = previews.get(item.id);
-				const itemProgress = progress[item.id];
-				const phase = itemProgress?.phase;
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
-					"data-ocid": `upload.item.${index + 1}`,
-					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-							className: `${TD} max-w-56 break-all`,
-							children: item.fileName
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-							className: `${TD} whitespace-nowrap font-medium`,
-							children: recognized ? recognized.signature.tab : "—"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-							className: `${TD} text-right tabular-nums`,
-							children: recognized ? `第 ${recognized.headerRow} 行` : "—"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-							className: `${TD} max-w-64`,
-							children: recognized ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("summary", {
-								className: "cursor-pointer text-xs text-muted-foreground",
-								children: [
-									"共 ",
-									recognized.columns.length,
-									" 列"
-								]
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-								className: "mt-1 break-words text-xs",
-								children: recognized.columns.join(" · ")
-							})] }) : "—"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-							className: `${TD} text-right tabular-nums`,
-							children: recognized ? formatCount(recognized.dataRows.length) : "—"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-							className: `${TD} text-right tabular-nums`,
-							children: plan ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [formatCount(plan.rowsPlanned), plan.rowsSkipped > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-								className: "block text-xs text-muted-foreground",
-								children: ["窗口外跳过 ", formatCount(plan.rowsSkipped)]
-							})] }) : "—"
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-							className: TD,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StatusCell, {
-								item,
-								progress: itemProgress,
-								existing: existing.get(item.id),
-								duplicate: duplicateIds.has(item.id),
-								running,
-								onResume
-							})
-						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
-							className: `${TD} whitespace-nowrap text-right`,
-							children: [phase === "done" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								type: "button",
-								size: "icon",
-								variant: "ghost",
-								className: "size-8",
-								"aria-label": `再次上传 ${item.fileName}`,
-								"data-ocid": `upload.reupload_button.${index + 1}`,
-								disabled: running,
-								onClick: () => onReset(item.id),
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
-									className: "size-4",
-									"aria-hidden": "true"
-								})
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
-								type: "button",
-								size: "icon",
-								variant: "ghost",
-								className: "size-8",
-								"aria-label": `移除 ${item.fileName}`,
-								"data-ocid": `upload.delete_button.${index + 1}`,
-								disabled: running || phase === "running" || phase === "finishing",
-								onClick: () => onRemove(item.id),
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
-									className: "size-4",
-									"aria-hidden": "true"
-								})
-							})]
-						})
-					]
-				}), analysis?.kind === "blocked" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
-					"data-ocid": `upload.missing_item.${index + 1}`,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
-						colSpan: 8,
-						className: "border-b bg-destructive/10 px-3 py-2",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-							role: "alert",
-							className: "flex items-start gap-2 text-sm text-destructive",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
-								className: "mt-0.5 size-4 shrink-0",
-								"aria-hidden": "true"
-							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["缺失项:", analysis.message] })]
-						})
-					})
-				})] }, item.id);
-			}) })]
-		})
-	});
-}
-//#endregion
 //#region src/lib/csv.ts
 /** Parses RFC 4180 CSV text: quoted cells may hold commas, quotes ("") and line breaks. A leading BOM is dropped. */
 function parseCsv(input) {
@@ -71038,6 +72634,64 @@ function coveredRowSet(confirmed) {
 }
 //#endregion
 //#region src/components/upload/analysis.ts
+/** The one standard tab whose short headers must match whole-cell. */
+var EXACT_TAB = "工作方法";
+/** Same normalisation as the backend: lower-case, drop spaces, underscores, hyphens and newlines. */
+function normStd(text) {
+	return text.toLowerCase().replace(/[ _\-\n]/g, "");
+}
+function hasAny(header, words) {
+	return words.some((word) => header.includes(normStd(word)));
+}
+function findStandardTab(standard, tabName, headersNorm) {
+	const byName = standard.tabs.find((s) => hasAny(normStd(tabName), s.recognitionByName));
+	if (byName) return byName;
+	return standard.tabs.find((s) => {
+		const exact = s.tab === EXACT_TAB;
+		return s.recognitionByHeader.every((word) => {
+			const n = normStd(word);
+			return headersNorm.some((h) => exact ? h === n : h.includes(n));
+		});
+	}) ?? null;
+}
+function fieldHits(field, header, exact) {
+	if (exact) return field.headerSynonyms.some((s) => normStd(s) === header);
+	return hasAny(header, field.headerSynonyms) && !hasAny(header, field.excludedHeaderWords);
+}
+/** Maps file columns to standard fields (first column per field, first field per column), like the backend. */
+function expectedConformance(standard, file) {
+	const headers = file.columns.map((c) => c.trim());
+	const headersNorm = headers.map(normStd);
+	const std = findStandardTab(standard, file.signature.tab, headersNorm);
+	if (!std) return {
+		standardTab: null,
+		level: ConformanceLevel.nonConformant,
+		missingRequired: [],
+		missingOptional: [],
+		unrecognizedColumns: headers
+	};
+	const exact = std.tab === EXACT_TAB;
+	const fieldCols = std.fields.map((field) => {
+		const index = headersNorm.findIndex((h) => h !== "" && fieldHits(field, h, exact));
+		return index === -1 ? null : index;
+	});
+	const missingRequired = [];
+	const missingOptional = [];
+	std.fields.forEach((field, j) => {
+		if (fieldCols[j] !== null) return;
+		if (field.requirement === FieldRequirement.required) missingRequired.push(field.name);
+		else missingOptional.push(field.name);
+	});
+	const unrecognizedColumns = headers.filter((_, i) => !fieldCols.includes(i));
+	const level = missingRequired.length > 0 ? ConformanceLevel.nonConformant : missingOptional.length > 0 || unrecognizedColumns.length > 0 ? ConformanceLevel.partial : ConformanceLevel.conformant;
+	return {
+		standardTab: std.tab,
+		level,
+		missingRequired,
+		missingOptional,
+		unrecognizedColumns
+	};
+}
 /** Reads the file as text (never writes to it), parses it and detects its tab from header text. */
 async function analyzeFile(file) {
 	let text;
@@ -71093,6 +72747,338 @@ async function analyzeFile(file) {
 		message: "未识别该页签:前 60 行内没有任何已知页签的表头。已停止,不做猜测。",
 		missing: ["可识别的表头行"]
 	};
+}
+//#endregion
+//#region src/components/upload/UploadQueueTable.tsx
+var TH = "sticky top-0 z-10 whitespace-nowrap border-b bg-muted px-3 py-2 text-left text-xs font-medium text-muted-foreground";
+var TD = "border-b px-3 py-2 align-top text-sm";
+function StatusCell({ item, progress, existing, duplicate, running, onResume }) {
+	if (!item.analysis) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "text-muted-foreground",
+		children: "解析中…"
+	});
+	if (item.analysis.kind === "blocked") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "font-medium text-destructive",
+		children: "已停止"
+	});
+	if (duplicate) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		className: "text-muted-foreground",
+		children: "同一页签已有其他文件,不发送"
+	});
+	if (!progress || progress.phase === "idle") {
+		if (existing?.kind === "complete") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "text-xs text-foreground",
+			children: "库内已完成,默认不重复上传(开启「重新上传」可增量补传)"
+		});
+		if (existing?.kind === "partial") return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+			className: "text-xs text-foreground",
+			children: [
+				"库内已有未完成上传:已确认 ",
+				formatCount(existing.rowsConfirmed),
+				" 行(",
+				formatCount(existing.chunksConfirmed),
+				" 批),上传时将从断点续传"
+			]
+		});
+		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "text-muted-foreground",
+			children: "待确认"
+		});
+	}
+	const finishing = progress.phase === "finishing";
+	const percent = progress.chunksTotal === 0 ? 100 : Math.round(progress.chunksDone / progress.chunksTotal * 100);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "min-w-44 space-y-1",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Progress, {
+				value: progress.phase === "done" || finishing ? 100 : percent,
+				className: "h-1.5",
+				"aria-label": `${item.fileName} 上传进度`
+			}),
+			finishing ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "text-xs font-medium text-foreground",
+				"aria-live": "polite",
+				children: [
+					"收尾中…全部 ",
+					progress.chunksTotal,
+					" 批已发送,等待后端确认"
+				]
+			}) : progress.phase === "done" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "text-xs text-foreground",
+				children: [
+					"已完成:新增 ",
+					formatCount(progress.added),
+					" 行 · 重复",
+					" ",
+					formatCount(progress.duplicates),
+					" 行",
+					progress.messagesAdded > 0 && ` · 消息 ${formatCount(progress.messagesAdded)} 条`
+				]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "text-xs text-muted-foreground",
+				children: [
+					"第 ",
+					progress.chunksDone,
+					"/",
+					progress.chunksTotal,
+					" 批 · ",
+					percent,
+					"%",
+					progress.resumed && " · 已从库内断点续传"
+				]
+			}),
+			progress.phase === "error" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				role: "alert",
+				className: "space-y-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "break-words text-xs text-destructive",
+					children: ["中断:", progress.error]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					type: "button",
+					size: "sm",
+					variant: "outline",
+					className: "h-7",
+					disabled: running,
+					"data-ocid": "upload.resume_button",
+					onClick: onResume,
+					children: progress.failedStage === "finish" ? "重试收尾" : `从第 ${progress.chunksDone + 1} 批继续`
+				})]
+			})
+		]
+	});
+}
+function FieldList({ label, names, tone }) {
+	if (names.length === 0) return null;
+	const seen = /* @__PURE__ */ new Map();
+	const keyed = names.map((name) => {
+		const count = (seen.get(name) ?? 0) + 1;
+		seen.set(name, count);
+		return {
+			key: `${name}#${count}`,
+			name
+		};
+	});
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex flex-wrap items-baseline gap-1.5",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+			className: "text-xs text-muted-foreground",
+			children: [label, ":"]
+		}), keyed.map(({ key, name }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: `rounded px-1.5 py-0.5 text-xs ${tone}`,
+			children: name || "(空表头)"
+		}, key))]
+	});
+}
+function ConformanceDetail({ expected }) {
+	if (!expected.standardTab) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+		className: "text-xs text-destructive",
+		children: "标准中没有对应页签,所有列都将记为未识别。"
+	});
+	const clean = expected.missingRequired.length === 0 && expected.missingOptional.length === 0 && expected.unrecognizedColumns.length === 0;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "space-y-1",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "text-xs text-muted-foreground",
+				children: [
+					"按标准「",
+					expected.standardTab,
+					"」预估",
+					clean && ":所有字段均已对应,没有未识别列。"
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldList, {
+				label: "缺少必填",
+				names: expected.missingRequired,
+				tone: "tag-required"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldList, {
+				label: "缺少可选",
+				names: expected.missingOptional,
+				tone: "tag-optional"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FieldList, {
+				label: "未识别列",
+				names: expected.unrecognizedColumns,
+				tone: "badge-conform-unknown"
+			})
+		]
+	});
+}
+function UploadQueueTable({ items, progress, previews, existing, duplicateIds, running, onRemove, onReset, onResume }) {
+	const standard = useReadStandard();
+	const standardData = standard.data;
+	const expectations = (0, import_react.useMemo)(() => {
+		const map = /* @__PURE__ */ new Map();
+		if (!standardData) return map;
+		for (const item of items) if (item.analysis?.kind === "recognized") map.set(item.id, expectedConformance(standardData, item.analysis));
+		return map;
+	}, [items, standardData]);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "max-h-[28rem] overflow-auto rounded-md border",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+			className: "w-full min-w-[70rem] border-separate border-spacing-0",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: TH,
+					children: "文件"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: TH,
+					children: "识别页签"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: `${TH} text-right`,
+					children: "表头行"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: TH,
+					children: "列名"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: `${TH} text-right`,
+					children: "数据行"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: `${TH} text-right`,
+					children: "将发送"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: TH,
+					children: "标准符合度(预估)"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: TH,
+					children: "状态"
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", {
+					className: TH,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "sr-only",
+						children: "操作"
+					})
+				})
+			] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", { children: items.map((item, index) => {
+				const analysis = item.analysis;
+				const recognized = analysis?.kind === "recognized" ? analysis : null;
+				const plan = previews.get(item.id);
+				const itemProgress = progress[item.id];
+				const phase = itemProgress?.phase;
+				const expected = expectations.get(item.id);
+				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_react.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", {
+					"data-ocid": `upload.item.${index + 1}`,
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: `${TD} max-w-56 break-all`,
+							children: item.fileName
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: `${TD} whitespace-nowrap font-medium`,
+							children: recognized ? recognized.signature.tab : "—"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: `${TD} text-right tabular-nums`,
+							children: recognized ? `第 ${recognized.headerRow} 行` : "—"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: `${TD} max-w-64`,
+							children: recognized ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("summary", {
+								className: "cursor-pointer text-xs text-muted-foreground",
+								children: [
+									"共 ",
+									recognized.columns.length,
+									" 列"
+								]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-1 break-words text-xs",
+								children: recognized.columns.join(" · ")
+							})] }) : "—"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: `${TD} text-right tabular-nums`,
+							children: recognized ? formatCount(recognized.dataRows.length) : "—"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: `${TD} text-right tabular-nums`,
+							children: plan ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [formatCount(plan.rowsPlanned), plan.rowsSkipped > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: "block text-xs text-muted-foreground",
+								children: ["窗口外跳过 ", formatCount(plan.rowsSkipped)]
+							})] }) : "—"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: `${TD} min-w-56`,
+							children: !recognized ? "—" : expected ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "space-y-1.5",
+								"data-ocid": `upload.precheck_conformance.${index + 1}`,
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConformanceBadge, { level: expected.level }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ConformanceDetail, { expected })]
+							}) : standard.isError ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs text-muted-foreground",
+								children: "标准读取失败,暂无法预估"
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-xs text-muted-foreground",
+								children: "正在读取标准…"
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+							className: TD,
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StatusCell, {
+								item,
+								progress: itemProgress,
+								existing: existing.get(item.id),
+								duplicate: duplicateIds.has(item.id),
+								running,
+								onResume
+							})
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("td", {
+							className: `${TD} whitespace-nowrap text-right`,
+							children: [phase === "done" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								type: "button",
+								size: "icon",
+								variant: "ghost",
+								className: "size-8",
+								"aria-label": `再次上传 ${item.fileName}`,
+								"data-ocid": `upload.reupload_button.${index + 1}`,
+								disabled: running,
+								onClick: () => onReset(item.id),
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
+									className: "size-4",
+									"aria-hidden": "true"
+								})
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								type: "button",
+								size: "icon",
+								variant: "ghost",
+								className: "size-8",
+								"aria-label": `移除 ${item.fileName}`,
+								"data-ocid": `upload.delete_button.${index + 1}`,
+								disabled: running || phase === "running" || phase === "finishing",
+								onClick: () => onRemove(item.id),
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, {
+									className: "size-4",
+									"aria-hidden": "true"
+								})
+							})]
+						})
+					]
+				}), analysis?.kind === "blocked" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", {
+					"data-ocid": `upload.missing_item.${index + 1}`,
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+						colSpan: 9,
+						className: "border-b bg-destructive/10 px-3 py-2",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+							role: "alert",
+							className: "flex items-start gap-2 text-sm text-destructive",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, {
+								className: "mt-0.5 size-4 shrink-0",
+								"aria-hidden": "true"
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["缺失项:", analysis.message] })]
+						})
+					})
+				})] }, item.id);
+			}) })]
+		})
+	});
 }
 //#endregion
 //#region src/components/upload/useCrossFileSummary.ts
@@ -71695,6 +73681,7 @@ function UploadPage() {
 				className: "grid gap-4 xl:grid-cols-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(UploadedTabsPanel, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UploadSessionsPanel, {})]
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StandardReportPanel, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DataDictionaryPanel, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoveragePanel, {})
 		]
@@ -71725,6 +73712,7 @@ function AdminAccessPage() {
 var pageRoutes = [
 	["/", OverviewPage],
 	["/upload", UploadPage],
+	["/read-standard", ReadStandardPage],
 	["/cases", CasesPage],
 	["/rules", RulesPage],
 	["/groups", GroupMapPage],

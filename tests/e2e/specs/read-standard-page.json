@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "read-standard-page",
+    "kind": "interactive",
+    "goal": "Admin opens the reading standard v1 page and sees the 13 tabs, rules and conformance levels",
+    "requirementIndexes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "acceptanceCriteriaIndexes": [
+      0,
+      1
+    ],
+    "startPath": "/read-standard",
+    "steps": [
+      "Sign in",
+      "Select 原生消息 in the tab list"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "表格读取格式标准"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "导出索引"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "我方公司人员"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "部分符合"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "关键证据缺失"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "原生消息"
+      }
+    ]
+  }
+}

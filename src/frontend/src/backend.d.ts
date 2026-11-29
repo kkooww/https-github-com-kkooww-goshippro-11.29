@@ -123,6 +123,21 @@ export interface ChunkResult {
     messagesAdded: bigint;
     missingKeyEvidence: bigint;
 }
+export interface ColumnReport {
+    mappedField?: string;
+    rowsWithColumn: bigint;
+    originalHeader: string;
+    sampleValue?: string;
+    columnIndex: bigint;
+    mappedLabelZh: string;
+    nonEmpty: bigint;
+    fillRateBp: bigint;
+}
+export interface ConformanceDefinition {
+    labelZh: string;
+    definitionZh: string;
+    level: ConformanceLevel;
+}
 export interface CoverageReport {
     groups: Array<GroupCoverage>;
     groupsWithoutMessages: bigint;
@@ -559,6 +574,23 @@ export interface RawRow {
     rowKey: string;
     uploadedAt: Timestamp;
 }
+export interface ReadReport {
+    tabs: Array<TabReport>;
+    summary?: ReportSummary;
+    progress: ReportProgress;
+}
+export interface ReadReportStepResult {
+    done: boolean;
+    rowsProcessed: bigint;
+    progress: ReportProgress;
+}
+export interface ReadStandard {
+    tabs: Array<TabStandard>;
+    generalChatRules: Array<string>;
+    version: string;
+    conformanceLevels: Array<ConformanceDefinition>;
+    effectiveDate: string;
+}
 export interface Redemption {
     at: Time;
     user: Principal;
@@ -585,6 +617,30 @@ export interface ReplyOption {
     scenario: string;
     basisSummary: string;
     escalate: boolean;
+}
+export interface ReportIssue {
+    tab: string;
+    descriptionZh: string;
+    severity: IssueSeverity;
+}
+export interface ReportProgress {
+    status: ReportStatus;
+    startedAt?: Timestamp;
+    updatedAt?: Timestamp;
+    stale: boolean;
+    rowsTotal: bigint;
+    rowsScanned: bigint;
+    finishedAt?: Timestamp;
+    runId: bigint;
+}
+export interface ReportSummary {
+    partialCount: bigint;
+    tabsExpected: bigint;
+    conformantCount: bigint;
+    issues: Array<ReportIssue>;
+    tabsUploaded: bigint;
+    standardVersion: string;
+    nonConformantCount: bigint;
 }
 export interface Request {
     url: string;
@@ -616,73 +672,73 @@ export type Result_1 = {
 };
 export type Result_10 = {
     __kind__: "ok";
-    ok: PipelineStatus;
+    ok: FeedbackRecord;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_11 = {
     __kind__: "ok";
-    ok: PackExportMeta;
+    ok: PipelineStatus;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_12 = {
     __kind__: "ok";
-    ok: GroupMappingImportResult;
+    ok: PackExportMeta;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_13 = {
     __kind__: "ok";
-    ok: FeedbackImportResult;
+    ok: GroupMappingImportResult;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_14 = {
     __kind__: "ok";
-    ok: PluginPack;
+    ok: FeedbackImportResult;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_15 = {
     __kind__: "ok";
-    ok: UploadSession;
+    ok: PluginPack;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_16 = {
     __kind__: "ok";
-    ok: bigint;
+    ok: UploadSession;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_17 = {
     __kind__: "ok";
-    ok: PluginAccessKeyCreated;
+    ok: bigint;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_18 = {
     __kind__: "ok";
-    ok: {
-        done: boolean;
-        removed: bigint;
-    };
+    ok: PluginAccessKeyCreated;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_19 = {
     __kind__: "ok";
-    ok: BatchApproveResult;
+    ok: {
+        done: boolean;
+        removed: bigint;
+    };
 } | {
     __kind__: "err";
     err: ApiError;
@@ -696,12 +752,19 @@ export type Result_2 = {
 };
 export type Result_20 = {
     __kind__: "ok";
-    ok: ChunkResult;
+    ok: BatchApproveResult;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_21 = {
+    __kind__: "ok";
+    ok: ChunkResult;
+} | {
+    __kind__: "err";
+    err: ApiError;
+};
+export type Result_22 = {
     __kind__: "ok";
     ok: null;
 } | {
@@ -724,35 +787,35 @@ export type Result_4 = {
 };
 export type Result_5 = {
     __kind__: "ok";
-    ok: PipelineStepResult;
+    ok: ReadReportStepResult;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_6 = {
     __kind__: "ok";
-    ok: EvalRun;
+    ok: PipelineStepResult;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_7 = {
     __kind__: "ok";
-    ok: SummaryResult;
+    ok: EvalRun;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_8 = {
     __kind__: "ok";
-    ok: ReplyOption;
+    ok: SummaryResult;
 } | {
     __kind__: "err";
     err: ApiError;
 };
 export type Result_9 = {
     __kind__: "ok";
-    ok: FeedbackRecord;
+    ok: ReplyOption;
 } | {
     __kind__: "err";
     err: ApiError;
@@ -860,6 +923,14 @@ export interface StageView {
     remaining: bigint;
     processed: bigint;
 }
+export interface StandardField {
+    headerSynonyms: Array<string>;
+    name: string;
+    excludedHeaderWords: Array<string>;
+    requirement: FieldRequirement;
+    meaningZh: string;
+    valueFormat: string;
+}
 export interface StreamingCallbackHttpResponse {
     token?: StreamingCallbackToken;
     body: Uint8Array;
@@ -891,6 +962,34 @@ export interface SummaryStatus {
     groupsTracked: bigint;
     legacyRawRowsRemaining: bigint;
     backfillDone: boolean;
+}
+export interface TabReport {
+    tab: string;
+    missingRequired: Array<string>;
+    timeStart?: Timestamp;
+    conformance: ConformanceLevel;
+    unrecognizedColumns: Array<string>;
+    fileName?: string;
+    missingOptional: Array<string>;
+    issues: Array<ReportIssue>;
+    uploaded: boolean;
+    timeEnd?: Timestamp;
+    headerRowIndex?: bigint;
+    recognizedTab?: string;
+    rowCount: bigint;
+    columns: Array<ColumnReport>;
+}
+export interface TabStandard {
+    tab: string;
+    headerRowRule: string;
+    fields: Array<StandardField>;
+    timeFormat: string;
+    recognitionByName: Array<string>;
+    dedupRule: string;
+    purpose: string;
+    timeZone: string;
+    primaryKey: string;
+    recognitionByHeader: Array<string>;
 }
 export interface TabStat {
     tab: string;
@@ -1018,6 +1117,11 @@ export enum CaseStatus {
     waitingCustomer = "waitingCustomer",
     unanswered = "unanswered"
 }
+export enum ConformanceLevel {
+    nonConformant = "nonConformant",
+    conformant = "conformant",
+    partial = "partial"
+}
 export enum EscalateTopic {
     compensation = "compensation",
     privacyRisk = "privacyRisk",
@@ -1039,12 +1143,21 @@ export enum FeedbackReviewState {
     ignored = "ignored",
     adopted = "adopted"
 }
+export enum FieldRequirement {
+    optional = "optional",
+    required = "required"
+}
 export enum InviteStatus {
     revoked = "revoked",
     expired = "expired",
     valid = "valid",
     invalid = "invalid",
     usedUp = "usedUp"
+}
+export enum IssueSeverity {
+    low = "low",
+    high = "high",
+    medium = "medium"
 }
 export enum KnowledgeStatus {
     pendingReview = "pendingReview",
@@ -1084,6 +1197,11 @@ export enum ReplyOptionStatus {
     expired = "expired",
     approved = "approved",
     rejected = "rejected"
+}
+export enum ReportStatus {
+    notStarted = "notStarted",
+    done = "done",
+    running = "running"
 }
 export enum ReviewAction {
     reject = "reject",
@@ -1147,19 +1265,19 @@ export enum UserRole {
     guest = "guest"
 }
 export interface backendInterface {
-    addEvalCase(input: EvalCaseInput): Promise<Result_16>;
-    addException(input: ExceptionInput): Promise<Result_16>;
-    appendChunk(sessionId: bigint, chunk: ChunkInput): Promise<Result_20>;
+    addEvalCase(input: EvalCaseInput): Promise<Result_17>;
+    addException(input: ExceptionInput): Promise<Result_17>;
+    appendChunk(sessionId: bigint, chunk: ChunkInput): Promise<Result_21>;
     assignCallerUserRole(user: Principal, role: UserRole): Promise<void>;
-    batchApproveReplyOptions(ids: Array<bigint>): Promise<Result_19>;
-    beginUpload(tab: string, fileName: string, mode: UploadMode): Promise<Result_16>;
+    batchApproveReplyOptions(ids: Array<bigint>): Promise<Result_20>;
+    beginUpload(tab: string, fileName: string, mode: UploadMode): Promise<Result_17>;
     checkInvite(code: string): Promise<InviteStatus>;
-    compactLegacyStorage(): Promise<Result_18>;
+    compactLegacyStorage(): Promise<Result_19>;
     createInvite(name: string, maxUses: bigint | null, expiresAt: Time | null): Promise<string>;
-    createPluginKey(name: string): Promise<Result_17>;
-    createRule(input: RuleInput): Promise<Result_16>;
-    createSnapshot(note: string): Promise<Result_16>;
-    createTemplate(input: TemplateInput): Promise<Result_16>;
+    createPluginKey(name: string): Promise<Result_18>;
+    createRule(input: RuleInput): Promise<Result_17>;
+    createSnapshot(note: string): Promise<Result_17>;
+    createTemplate(input: TemplateInput): Promise<Result_17>;
     deleteGroupMapping(id: bigint): Promise<Result_1>;
     execute(qJson: string): Promise<Result__1>;
     exportCases(offset: bigint, limit: bigint): Promise<Page_12>;
@@ -1171,7 +1289,7 @@ export interface backendInterface {
     exportRawRows(tab: string | null, offset: bigint, limit: bigint): Promise<Page_13>;
     exportRules(offset: bigint, limit: bigint): Promise<Page_3>;
     exportTemplates(offset: bigint, limit: bigint): Promise<Page>;
-    finishUpload(sessionId: bigint): Promise<Result_15>;
+    finishUpload(sessionId: bigint): Promise<Result_16>;
     getApiDoc(): Promise<string>;
     getCallerUserRole(): Promise<UserRole>;
     getCase(id: bigint): Promise<Case | null>;
@@ -1180,14 +1298,17 @@ export interface backendInterface {
     getLastPackExport(): Promise<PackExportMeta | null>;
     getOverview(): Promise<Overview>;
     getPipelineStatus(): Promise<PipelineStatus>;
-    getPluginPack(): Promise<Result_14>;
+    getPluginPack(): Promise<Result_15>;
+    getReadReport(): Promise<ReadReport>;
+    getReadReportProgress(): Promise<ReportProgress>;
+    getReadStandard(): Promise<ReadStandard>;
     getRule(id: bigint): Promise<Rule | null>;
     getSummaryStatus(): Promise<SummaryStatus>;
     getUploadProgress(sessionId: bigint): Promise<UploadProgress | null>;
     http_request(req: Request): Promise<Response>;
     http_request_update(req: Request): Promise<Response>;
-    importFeedbackRecords(records: Array<FeedbackInput>): Promise<Result_13>;
-    importGroupMappings(rows: Array<GroupMappingRow>): Promise<Result_12>;
+    importFeedbackRecords(records: Array<FeedbackInput>): Promise<Result_14>;
+    importGroupMappings(rows: Array<GroupMappingRow>): Promise<Result_13>;
     isCallerAdmin(): Promise<boolean>;
     isCallerApproved(): Promise<boolean>;
     isShadowPaused(): Promise<boolean>;
@@ -1213,22 +1334,23 @@ export interface backendInterface {
     listUnmatchedGroups(): Promise<Array<UnmatchedGroup>>;
     listUploadSessions(): Promise<Array<UploadSession>>;
     listUploadedTabs(): Promise<Array<TabStat>>;
-    recordPackExport(version: string, generatedAt: Timestamp, approvedOptionIds: Array<string>): Promise<Result_11>;
+    recordPackExport(version: string, generatedAt: Timestamp, approvedOptionIds: Array<string>): Promise<Result_12>;
     redeemInvite(code: string): Promise<RedeemResult>;
     removeApproval(user: Principal): Promise<void>;
     requestApproval(): Promise<void>;
     resolveException(id: bigint, resolution: string, handled: boolean): Promise<Result_1>;
-    restartPipeline(): Promise<Result_10>;
-    retryPipeline(): Promise<Result_10>;
-    reviewFeedbackRecord(id: string, newState: FeedbackReviewState, note: string | null): Promise<Result_9>;
+    restartPipeline(): Promise<Result_11>;
+    retryPipeline(): Promise<Result_11>;
+    reviewFeedbackRecord(id: string, newState: FeedbackReviewState, note: string | null): Promise<Result_10>;
     reviewItem(target: ReviewTarget, id: bigint, action: ReviewAction, note: string): Promise<Result_1>;
-    reviewReplyOption(id: bigint, decision: ReplyDecision, note: string | null): Promise<Result_8>;
+    reviewReplyOption(id: bigint, decision: ReplyDecision, note: string | null): Promise<Result_9>;
     revokeInvite(code: string): Promise<void>;
     revokePluginKey(id: bigint): Promise<Result_1>;
     rollbackToSnapshot(id: bigint): Promise<Result_1>;
-    runCrossFileSummary(): Promise<Result_7>;
-    runEvaluation(): Promise<Result_6>;
-    runPipelineStep(): Promise<Result_5>;
+    runCrossFileSummary(): Promise<Result_8>;
+    runEvaluation(): Promise<Result_7>;
+    runPipelineStep(): Promise<Result_6>;
+    runReadReportStep(restart: boolean): Promise<Result_5>;
     schema(): Promise<string>;
     searchKnowledge(customerScope: string, topic: string | null, keyword: string): Promise<SearchResult>;
     setApproval(user: Principal, status: ApprovalStatus): Promise<void>;

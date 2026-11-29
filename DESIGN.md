@@ -58,6 +58,13 @@ Dense: page padding p-4 md:p-6, section gap 16px, table cells px-3 py-2, base fo
 - Badges: `rounded-sm text-xs px-1.5 py-0.5` using `.badge-risk-high|mid|low`, `.badge-status-approved|pending|expired|escalated`
 - Tables: `.table-dense` in `overflow-x-auto`; on mobile collapse to stacked cards
 - Risk mapping: 高=destructive, 中=warning, 低=success, 待审=info, 过期=muted
+- Spec tables (读取格式标准 v1, 导入报告): `.table-spec` — sticky `bg-secondary` header, ruled columns, zebra rows, inside `overflow-auto max-h-[70vh]`
+- Conformance: `.badge-conform-full` 符合=success, `-partial` 部分符合=warning, `-none` 不符合=destructive, `-unknown` 未检测=dashed muted
+- Field tags: `.tag-required` 必填 solid ink, `.tag-optional` 选填 outline; synonyms/表头别名 as `.chip-alias` mono chips
+- Fill rate: `.meter-track` + `.meter-fill-good|mid|low` (≥90% / 50–89% / <50%) with `.num` percent right-aligned
+- Masked sample values in `font-mono text-muted-foreground`
+- Banners: `.notice-offline` (后台不可用, amber rail, rounded-md px-3 py-2 text-sm) above page content; `.notice-issues` (问题汇总, red rail) atop import report
+- Standard page is read-only reference: 13-table list (left, badge per row) + spec detail (right); stacks on mobile
 
 ## Motion
 

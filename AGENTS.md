@@ -28,6 +28,9 @@
 - 只需上传,其余全部自动;人工最多审批回复选项
 - 已有数据无需重新上传
 - 中文界面;回复草稿使用客户原语言,决策理由使用中文
+- 结果优先，少做测试
+- 只需上传，其余全部自动
+- 先制定标准，再优化
 
 ## Accepted Requirements
 
@@ -65,6 +68,9 @@
 - 自动处理分步进行、可断点续跑，不因容量或计算上限失败
 - 插件自动同步应用中最新的已批准选项，不再手动导出导入 JSON
 - 保留脱敏规则和必须转人工规则
+- 先制定上传文件的读取格式标准
+- 根据应用里已有的读取报告制定标准，不要求重新提供文件
+- 按标准检查已上传文件的读取格式，并给出报告
 
 ## Verified Commands
 
@@ -74,10 +80,6 @@
 
 ## Learnings
 
-- Keyword escalation covers Chinese and English only.
-- Backend list calls cap each page at 200 and return nextOffset; client-side aggregates (usePlanCenter fetchAll) must follow nextOffset.
-- Plan center (/plans, lib/planCenter.ts, hooks/usePlanCenter.ts, components/plans/) derives scenarios client-side from approved cases, rules and templates; /project-plan is a static Markdown page (lib/projectPlanContent.ts).
-- Queries gated on actor readiness have isLoading false and data undefined before the actor exists; show loading before the empty state.
 - 插件关键词匹配(ASCII 拉丁关键词使用词边界)需在 lib/pluginPack.ts、lib/suggestionEngine.ts(keywordInText)、lib/extension/contentScript.ts(inText)三处保持一致
 - 内嵌插件脚本的 String.raw 中不要使用反引号和 ${
 - 反馈记录导入前端按 500 条分批提交(useImportFeedbackRecords)
@@ -99,3 +101,7 @@
 - 插件自动同步:GET /plugin/pack(lib/plugin.mo handlePackHttp),密钥通过 x-plugin-key 传递,只存哈希;插件 backgroundScript.ts 的 TOPIC_KEYWORDS 需与后端 pipeline.mo 的主题词保持一致。
 - Motoko 模块级 let 必须是静态常量,不要写 90 * dayNs 这类运算(M0014)。
 - 前端使用 lib/types 的 PageOf,不要用自动编号的 Page_N 绑定类型。
+- 读取格式标准页为 /read-standard(pages/ReadStandardPage.tsx, components/standard/);标准与对照报告在后端 lib/read-standard.mo,通过 getReadStandard/getReadReport/getReadReportProgress/runReadReportStep 提供,报告有界分步扫描,Layout 挂载 useRunReadReport(true) 自动生成。
+- read-standard.mo 复制了 ingest.mo 的 specFor 表头关键词;前端 analysis.ts expectedConformance 复制了 read-standard.mo 规则,改表头词时三处保持同步。
+- 存储的 headerRowIndex 已是从 1 开始,显示时不要再加 1。
+- 后台不可用提示在 lib/backendError.ts(BACKEND_UNAVAILABLE_MESSAGE、isBackendUnavailableError);交接包在 components/export/PackagePanel.tsx 与 packageDocs.ts,写入 standards/read_standard_v1.md 和 standards/read_report_latest.md。

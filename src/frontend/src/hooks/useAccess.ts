@@ -1,25 +1,26 @@
 import type { ApprovalStatus, UserRole } from "@/backend";
+import { guardBackend, isBackendUnavailableError } from "@/lib/backendError";
 import type { AppRole } from "@/lib/types";
 import type { Principal } from "@icp-sdk/core/principal";
 import { QK, useBackendMutation, useBackendQuery } from "./useBackend";
 
 export function useIsCallerAdmin() {
   return useBackendQuery<boolean>([...QK.auth, "admin"], (a) =>
-    a.isCallerAdmin(),
+    guardBackend(() => a.isCallerAdmin()),
   );
 }
 
 export function useIsCallerApproved(pollWhileUnapproved = false) {
   return useBackendQuery<boolean>(
     [...QK.auth, "approved"],
-    (a) => a.isCallerApproved(),
+    (a) => guardBackend(() => a.isCallerApproved()),
     { refetchInterval: pollWhileUnapproved ? 10_000 : false },
   );
 }
 
 export function useCallerUserRole() {
   return useBackendQuery<UserRole>([...QK.auth, "role"], (a) =>
-    a.getCallerUserRole(),
+    guardBackend(() => a.getCallerUserRole()),
   );
 }
 
@@ -29,6 +30,8 @@ export interface CurrentRole {
   isApproved: boolean;
   isLoading: boolean;
   isError: boolean;
+  /** True when the role check failed because the backend is frozen, out of cycles or unreachable. */
+  isBackendUnavailable: boolean;
   error: Error | null;
   refetch: () => void;
 }
@@ -42,13 +45,15 @@ export function useCurrentRole(pollWhileUnapproved = false): CurrentRole {
   let role: AppRole | null = null;
   if (isAdmin) role = "admin";
   else if (isApproved) role = "reviewer";
+  const error = admin.error ?? approved.error;
   return {
     role,
     isAdmin,
     isApproved,
     isLoading: admin.isLoading || approved.isLoading,
     isError: admin.isError || approved.isError,
-    error: admin.error ?? approved.error,
+    isBackendUnavailable: isBackendUnavailableError(error),
+    error,
     refetch: () => {
       void admin.refetch();
       void approved.refetch();

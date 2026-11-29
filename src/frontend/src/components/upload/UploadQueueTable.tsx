@@ -1,8 +1,11 @@
+import { ConformanceBadge } from "@/components/standard/ConformanceBadge";
 import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
+import { useReadStandard } from "@/hooks/useReadStandard";
 import { formatCount } from "@/lib/format";
 import { AlertTriangle, RotateCcw, X } from "lucide-react";
-import { Fragment } from "react";
+import { Fragment, useMemo } from "react";
+import { type ExpectedConformance, expectedConformance } from "./analysis";
 import type {
   ExistingState,
   UploadItem,
@@ -111,6 +114,71 @@ function StatusCell({
   );
 }
 
+function FieldList({
+  label,
+  names,
+  tone,
+}: {
+  label: string;
+  names: string[];
+  tone: string;
+}) {
+  if (names.length === 0) return null;
+  const seen = new Map<string, number>();
+  const keyed = names.map((name) => {
+    const count = (seen.get(name) ?? 0) + 1;
+    seen.set(name, count);
+    return { key: `${name}#${count}`, name };
+  });
+  return (
+    <div className="flex flex-wrap items-baseline gap-1.5">
+      <span className="text-xs text-muted-foreground">{label}:</span>
+      {keyed.map(({ key, name }) => (
+        <span key={key} className={`rounded px-1.5 py-0.5 text-xs ${tone}`}>
+          {name || "(空表头)"}
+        </span>
+      ))}
+    </div>
+  );
+}
+
+function ConformanceDetail({ expected }: { expected: ExpectedConformance }) {
+  if (!expected.standardTab) {
+    return (
+      <p className="text-xs text-destructive">
+        标准中没有对应页签,所有列都将记为未识别。
+      </p>
+    );
+  }
+  const clean =
+    expected.missingRequired.length === 0 &&
+    expected.missingOptional.length === 0 &&
+    expected.unrecognizedColumns.length === 0;
+  return (
+    <div className="space-y-1">
+      <p className="text-xs text-muted-foreground">
+        按标准「{expected.standardTab}」预估
+        {clean && ":所有字段均已对应,没有未识别列。"}
+      </p>
+      <FieldList
+        label="缺少必填"
+        names={expected.missingRequired}
+        tone="tag-required"
+      />
+      <FieldList
+        label="缺少可选"
+        names={expected.missingOptional}
+        tone="tag-optional"
+      />
+      <FieldList
+        label="未识别列"
+        names={expected.unrecognizedColumns}
+        tone="badge-conform-unknown"
+      />
+    </div>
+  );
+}
+
 export function UploadQueueTable({
   items,
   progress,
@@ -132,9 +200,21 @@ export function UploadQueueTable({
   onReset: (id: string) => void;
   onResume: () => void;
 }) {
+  const standard = useReadStandard();
+  const standardData = standard.data;
+  const expectations = useMemo(() => {
+    const map = new Map<string, ExpectedConformance>();
+    if (!standardData) return map;
+    for (const item of items) {
+      if (item.analysis?.kind === "recognized") {
+        map.set(item.id, expectedConformance(standardData, item.analysis));
+      }
+    }
+    return map;
+  }, [items, standardData]);
   return (
     <div className="max-h-[28rem] overflow-auto rounded-md border">
-      <table className="w-full min-w-[56rem] border-separate border-spacing-0">
+      <table className="w-full min-w-[70rem] border-separate border-spacing-0">
         <thead>
           <tr>
             <th className={TH}>文件</th>
@@ -143,6 +223,7 @@ export function UploadQueueTable({
             <th className={TH}>列名</th>
             <th className={`${TH} text-right`}>数据行</th>
             <th className={`${TH} text-right`}>将发送</th>
+            <th className={TH}>标准符合度(预估)</th>
             <th className={TH}>状态</th>
             <th className={TH}>
               <span className="sr-only">操作</span>
@@ -157,6 +238,7 @@ export function UploadQueueTable({
             const plan = previews.get(item.id);
             const itemProgress = progress[item.id];
             const phase = itemProgress?.phase;
+            const expected = expectations.get(item.id);
             return (
               <Fragment key={item.id}>
                 <tr data-ocid={`upload.item.${index + 1}`}>
@@ -198,6 +280,27 @@ export function UploadQueueTable({
                       </>
                     ) : (
                       "—"
+                    )}
+                  </td>
+                  <td className={`${TD} min-w-56`}>
+                    {!recognized ? (
+                      "—"
+                    ) : expected ? (
+                      <div
+                        className="space-y-1.5"
+                        data-ocid={`upload.precheck_conformance.${index + 1}`}
+                      >
+                        <ConformanceBadge level={expected.level} />
+                        <ConformanceDetail expected={expected} />
+                      </div>
+                    ) : standard.isError ? (
+                      <span className="text-xs text-muted-foreground">
+                        标准读取失败,暂无法预估
+                      </span>
+                    ) : (
+                      <span className="text-xs text-muted-foreground">
+                        正在读取标准…
+                      </span>
                     )}
                   </td>
                   <td className={TD}>
@@ -244,7 +347,7 @@ export function UploadQueueTable({
                 {analysis?.kind === "blocked" && (
                   <tr data-ocid={`upload.missing_item.${index + 1}`}>
                     <td
-                      colSpan={8}
+                      colSpan={9}
                       className="border-b bg-destructive/10 px-3 py-2"
                     >
                       <p

@@ -19,6 +19,7 @@ import OverviewPage from "@/pages/OverviewPage";
 import PlanCenterPage from "@/pages/PlanCenterPage";
 import PluginPage from "@/pages/PluginPage";
 import ProjectPlanPage from "@/pages/ProjectPlanPage";
+import ReadStandardPage from "@/pages/ReadStandardPage";
 import RulesPage from "@/pages/RulesPage";
 import ShadowPage from "@/pages/ShadowPage";
 import SuggestPage from "@/pages/SuggestPage";
@@ -61,6 +62,7 @@ function AdminAccessPage() {
 const pageRoutes: Array<[string, () => ReactElement]> = [
   ["/", OverviewPage],
   ["/upload", UploadPage],
+  ["/read-standard", ReadStandardPage],
   ["/cases", CasesPage],
   ["/rules", RulesPage],
   ["/groups", GroupMapPage],

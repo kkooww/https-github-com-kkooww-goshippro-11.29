@@ -194,6 +194,46 @@ type ChunkResult__717386057 =
     missingKeyEvidence : Nat;
     received : Nat
   };
+type ColumnAccum__362829165 =
+  {
+    header : Text;
+    var nonEmpty : Nat;
+    order : Nat;
+    var rowsWithColumn : Nat;
+    var sample : ?Text
+  };
+type ColumnAccum__659798461 =
+  {
+    header : Text;
+    var nonEmpty : Nat;
+    order : Nat;
+    var rowsWithColumn : Nat;
+    var sample : ?Text
+  };
+type ColumnReport__64425419 =
+  {
+    columnIndex : Nat;
+    fillRateBp : Nat;
+    mappedField : ?Text;
+    mappedLabelZh : Text;
+    nonEmpty : Nat;
+    originalHeader : Text;
+    rowsWithColumn : Nat;
+    sampleValue : ?Text
+  };
+type ColumnReport__772910403 =
+  {
+    columnIndex : Nat;
+    fillRateBp : Nat;
+    mappedField : ?Text;
+    mappedLabelZh : Text;
+    nonEmpty : Nat;
+    originalHeader : Text;
+    rowsWithColumn : Nat;
+    sampleValue : ?Text
+  };
+type ConformanceLevel__171391988 = {#conformant; #nonConformant; #partial};
+type ConformanceLevel__462876236 = {#conformant; #nonConformant; #partial};
 type Counters__351218959 =
   {var nextMessageId : Nat; var nextRawRowId : Nat; var nextSessionId : Nat};
 type Data__277324022<T> = {var count : Nat__428897543; elements : [var ?T]};
@@ -423,6 +463,8 @@ type Invite__556842471 =
   };
 type InvitesState__511333982 =
   {var invites : Map__325781230<Text, Invite__556842471>};
+type IssueSeverity__854409840 = {#high; #low; #medium};
+type IssueSeverity__90377025 = {#high; #low; #medium};
 type KnowledgeState__285797809 =
   {
     cases : Map__325781230<Nat, Case__110161429>;
@@ -458,6 +500,7 @@ type MappingSource__536308389 = {#auto; #manual};
 type MappingSource__651090828 = {#auto; #manual};
 type Nat__428897543 = Nat__920180692;
 type Nat__920180692 = Nat;
+type NewActor__34794428 = {readReport : ReadReportState__663435066};
 type NewActor__358675687 = {ingest : NewIngestState__736788333};
 type NewActor__756381637 = {plugin : PluginState__481124024};
 type NewActor__761834123 =
@@ -494,6 +537,7 @@ type Node__400757006<K, V> =
   {#internal : Internal__617616743<K, V>; #leaf : Leaf__911158411<K, V>};
 type Node__876482753<T> =
   {#internal : Internal__537712869<T>; #leaf : Leaf__570720396<T>};
+type OldActor__1002916056 = {};
 type OldActor__316056104 = {};
 type OldActor__512397517 = {};
 type OldActor__738435302 = {ingest : OldIngestState__218583462};
@@ -725,6 +769,23 @@ type RawRow__455678452 =
     tab : Text;
     uploadedAt : Timestamp__301639476
   };
+type ReadReportState__663435066 =
+  {
+    accum : Map__325781230<Text, TabAccum__91225369>;
+    var basedOnRawRowEnd : Nat;
+    var basedOnSessionEnd : Nat;
+    var cachedSummary : ?ReportSummary__779645703;
+    var cachedTabs : [TabReport__855215784];
+    var finishedAt : ?Timestamp__188235356;
+    var rawRowCursor : Nat;
+    var rawRowEnd : Nat;
+    var rowsScanned : Nat;
+    var runId : Nat;
+    var stale : Bool;
+    var startedAt : ?Timestamp__188235356;
+    var status : ReportStatus__584762101;
+    var updatedAt : ?Timestamp__188235356
+  };
 type Redemption__1040467832 = {at : Time__191353247; user : Principal};
 type ReplyOptionStatus__277996967 =
   {#approved; #expired; #pendingReview; #rejected};
@@ -782,6 +843,32 @@ type ReplyState__818426345 =
   {
     counters : {var nextOptionId : Nat};
     options : Map__325781230<Nat, ReplyOption__815429919>
+  };
+type ReportIssue__1032554642 =
+  {descriptionZh : Text; severity : IssueSeverity__854409840; tab : Text};
+type ReportIssue__584059237 =
+  {descriptionZh : Text; severity : IssueSeverity__90377025; tab : Text};
+type ReportStatus__268462423 = {#done; #notStarted; #running};
+type ReportStatus__584762101 = {#done; #notStarted; #running};
+type ReportSummary__1055882396 =
+  {
+    conformantCount : Nat;
+    issues : [ReportIssue__584059237];
+    nonConformantCount : Nat;
+    partialCount : Nat;
+    standardVersion : Text;
+    tabsExpected : Nat;
+    tabsUploaded : Nat
+  };
+type ReportSummary__779645703 =
+  {
+    conformantCount : Nat;
+    issues : [ReportIssue__1032554642];
+    nonConformantCount : Nat;
+    partialCount : Nat;
+    standardVersion : Text;
+    tabsExpected : Nat;
+    tabsUploaded : Nat
   };
 type ReviewState__878899762 =
   {#approved; #draft; #pendingReview; #rejected; #sentBack};
@@ -976,6 +1063,56 @@ type StageCounter__709712766 =
     var processed : Nat;
     var remaining : Nat
   };
+type TabAccum__722800832 =
+  {
+    columns : Map__325781230<Text, ColumnAccum__362829165>;
+    var rows : Nat;
+    tab : Text;
+    var timeEnd : ?Timestamp__301639476;
+    var timeStart : ?Timestamp__301639476
+  };
+type TabAccum__91225369 =
+  {
+    columns : Map__325781230<Text, ColumnAccum__659798461>;
+    var rows : Nat;
+    tab : Text;
+    var timeEnd : ?Timestamp__188235356;
+    var timeStart : ?Timestamp__188235356
+  };
+type TabReport__693986041 =
+  {
+    columns : [ColumnReport__772910403];
+    conformance : ConformanceLevel__171391988;
+    fileName : ?Text;
+    headerRowIndex : ?Nat;
+    issues : [ReportIssue__584059237];
+    missingOptional : [Text];
+    missingRequired : [Text];
+    recognizedTab : ?Text;
+    rowCount : Nat;
+    tab : Text;
+    timeEnd : ?Timestamp__301639476;
+    timeStart : ?Timestamp__301639476;
+    unrecognizedColumns : [Text];
+    uploaded : Bool
+  };
+type TabReport__855215784 =
+  {
+    columns : [ColumnReport__64425419];
+    conformance : ConformanceLevel__462876236;
+    fileName : ?Text;
+    headerRowIndex : ?Nat;
+    issues : [ReportIssue__1032554642];
+    missingOptional : [Text];
+    missingRequired : [Text];
+    recognizedTab : ?Text;
+    rowCount : Nat;
+    tab : Text;
+    timeEnd : ?Timestamp__188235356;
+    timeStart : ?Timestamp__188235356;
+    unrecognizedColumns : [Text];
+    uploaded : Bool
+  };
 type TabStat__1017166209 =
   {
     columns : [Text];
@@ -1041,6 +1178,7 @@ type Template__83938350 =
   };
 type Time__191353247 = Time__533747515;
 type Time__533747515 = Int__344306731;
+type Timestamp__188235356 = Int;
 type Timestamp__289290640 = Int;
 type Timestamp__301639476 = Int;
 type Timestamp__66994726 = Int;
@@ -1107,7 +1245,8 @@ type UserRole__256279894 = {#admin; #guest; #user};
   "00000000_000000" : OldActor__512397517 -> NewActor__769816496;
   "20261127_063500" : OldActor__741374427 -> NewActor__756381637;
   "20261127_092000" : (old : OldActor__738435302) -> NewActor__358675687;
-  "20261128_170500" : (_old : OldActor__316056104) -> NewActor__761834123
+  "20261128_170500" : (_old : OldActor__316056104) -> NewActor__761834123;
+  "20261128_210000" : (_old : OldActor__1002916056) -> NewActor__34794428
 }
 actor  {
   stable accessControlState :
@@ -1212,6 +1351,23 @@ actor  {
       mappingSources : Map__325781230<Nat, MappingSource__536308389>;
       var packUpdatedAt : ?Timestamp__301639476;
       var packVersion : Nat
+    };
+  stable readReport :
+    {
+      accum : Map__325781230<Text, TabAccum__722800832>;
+      var basedOnRawRowEnd : Nat;
+      var basedOnSessionEnd : Nat;
+      var cachedSummary : ?ReportSummary__1055882396;
+      var cachedTabs : [TabReport__693986041];
+      var finishedAt : ?Timestamp__301639476;
+      var rawRowCursor : Nat;
+      var rawRowEnd : Nat;
+      var rowsScanned : Nat;
+      var runId : Nat;
+      var stale : Bool;
+      var startedAt : ?Timestamp__301639476;
+      var status : ReportStatus__268462423;
+      var updatedAt : ?Timestamp__301639476
     };
   stable replies :
     {

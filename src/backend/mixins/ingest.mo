@@ -5,12 +5,14 @@ import AccessControl "mo:caffeineai-authorization/access-control";
 import UserApproval "mo:caffeineai-user-approval/approval";
 import Types "../types/common";
 import Ingest "../lib/ingest";
+import ReadStandard "../lib/read-standard";
 
 mixin (
   accessControlState : AccessControl.AccessControlState,
   approvalState : UserApproval.UserApprovalState,
   ingest : Types.IngestState,
   knowledge : Types.KnowledgeState,
+  readReport : Types.ReadReportState,
 ) {
   func ingestIsAdmin(caller : Principal) : Bool {
     AccessControl.isAdmin(accessControlState, caller);
@@ -42,7 +44,12 @@ mixin (
   // (its row counts are already on the session); calling again on a finished session returns the same ok result.
   public shared ({ caller }) func finishUpload(sessionId : Nat) : async Result.Result<Types.UploadSession, Types.ApiError> {
     if (not ingestIsAdmin(caller)) { return #err(#unauthorized) };
-    Ingest.finishUpload(ingest, sessionId, Time.now());
+    let result = Ingest.finishUpload(ingest, sessionId, Time.now());
+    switch (result) {
+      case (#ok(_)) { ReadStandard.markStale(readReport) };
+      case (#err(_)) {};
+    };
+    result;
   };
 
   // Administrator: run once after all files finished (repeat while backfillDone is false). Directory and group
@@ -131,5 +138,30 @@ mixin (
   public shared query ({ caller }) func listUnmatchedGroups() : async [Types.UnmatchedGroup] {
     ingestRequireMember(caller);
     Ingest.unmatchedGroups(ingest, Ingest.buildDirectory(ingest));
+  };
+
+  // Approved users: the versioned reading standard (表格读取格式标准 v1).
+  public shared query ({ caller }) func getReadStandard() : async Types.ReadStandard {
+    ingestRequireMember(caller);
+    ReadStandard.standard();
+  };
+
+  // Approved users: cached standard-based import report with its progress (no scanning).
+  public shared query ({ caller }) func getReadReport() : async Types.ReadReport {
+    ingestRequireMember(caller);
+    ReadStandard.report(readReport, ingest);
+  };
+
+  // Approved users: lightweight progress / staleness of the cached report.
+  public shared query ({ caller }) func getReadReportProgress() : async Types.ReportProgress {
+    ingestRequireMember(caller);
+    ReadStandard.progress(readReport, ingest);
+  };
+
+  // Administrator: advance the report computation in a bounded batch (repeat until done is true).
+  // restart = true discards the running run and starts over; a stale report restarts automatically.
+  public shared ({ caller }) func runReadReportStep(restart : Bool) : async Result.Result<Types.ReadReportStepResult, Types.ApiError> {
+    if (not ingestIsAdmin(caller)) { return #err(#unauthorized) };
+    #ok(ReadStandard.step(readReport, ingest, restart, 3000, Time.now()));
   };
 };

@@ -29,7 +29,7 @@ export const Error = IDL.Variant({
     'expected' : IDL.Vec(IDL.Text),
   }),
 });
-export const Result_21 = IDL.Variant({ 'ok' : IDL.Null, 'err' : Error });
+export const Result_22 = IDL.Variant({ 'ok' : IDL.Null, 'err' : Error });
 export const ExpectedAction = IDL.Variant({
   'reply' : IDL.Vec(IDL.Text),
   'escalate' : IDL.Null,
@@ -46,7 +46,7 @@ export const ApiError = IDL.Variant({
   'notFound' : IDL.Null,
   'unauthorized' : IDL.Null,
 });
-export const Result_16 = IDL.Variant({ 'ok' : IDL.Nat, 'err' : ApiError });
+export const Result_17 = IDL.Variant({ 'ok' : IDL.Nat, 'err' : ApiError });
 export const EvidenceRef = IDL.Record({
   'messageId' : IDL.Text,
   'groupRef' : IDL.Text,
@@ -82,7 +82,7 @@ export const ChunkResult = IDL.Record({
   'messagesAdded' : IDL.Nat,
   'missingKeyEvidence' : IDL.Nat,
 });
-export const Result_20 = IDL.Variant({ 'ok' : ChunkResult, 'err' : ApiError });
+export const Result_21 = IDL.Variant({ 'ok' : ChunkResult, 'err' : ApiError });
 export const UserRole = IDL.Variant({
   'admin' : IDL.Null,
   'user' : IDL.Null,
@@ -96,7 +96,7 @@ export const BatchApproveResult = IDL.Record({
   'skipped' : IDL.Vec(SkippedOption),
   'approved' : IDL.Vec(IDL.Nat),
 });
-export const Result_19 = IDL.Variant({
+export const Result_20 = IDL.Variant({
   'ok' : BatchApproveResult,
   'err' : ApiError,
 });
@@ -111,7 +111,7 @@ export const InviteStatus = IDL.Variant({
   'invalid' : IDL.Null,
   'usedUp' : IDL.Null,
 });
-export const Result_18 = IDL.Variant({
+export const Result_19 = IDL.Variant({
   'ok' : IDL.Record({ 'done' : IDL.Bool, 'removed' : IDL.Nat }),
   'err' : ApiError,
 });
@@ -128,7 +128,7 @@ export const PluginAccessKeyCreated = IDL.Record({
   'key' : PluginAccessKeyView,
   'secret' : IDL.Text,
 });
-export const Result_17 = IDL.Variant({
+export const Result_18 = IDL.Variant({
   'ok' : PluginAccessKeyCreated,
   'err' : ApiError,
 });
@@ -430,7 +430,7 @@ export const UploadSession = IDL.Record({
   'headerRowIndex' : IDL.Opt(IDL.Nat),
   'columns' : IDL.Vec(IDL.Text),
 });
-export const Result_15 = IDL.Variant({
+export const Result_16 = IDL.Variant({
   'ok' : UploadSession,
   'err' : ApiError,
 });
@@ -596,7 +596,113 @@ export const PluginPack = IDL.Record({
   'mustEscalate' : IDL.Vec(PackEscalation),
   'options' : IDL.Vec(PackOption),
 });
-export const Result_14 = IDL.Variant({ 'ok' : PluginPack, 'err' : ApiError });
+export const Result_15 = IDL.Variant({ 'ok' : PluginPack, 'err' : ApiError });
+export const ConformanceLevel = IDL.Variant({
+  'nonConformant' : IDL.Null,
+  'conformant' : IDL.Null,
+  'partial' : IDL.Null,
+});
+export const IssueSeverity = IDL.Variant({
+  'low' : IDL.Null,
+  'high' : IDL.Null,
+  'medium' : IDL.Null,
+});
+export const ReportIssue = IDL.Record({
+  'tab' : IDL.Text,
+  'descriptionZh' : IDL.Text,
+  'severity' : IssueSeverity,
+});
+export const ColumnReport = IDL.Record({
+  'mappedField' : IDL.Opt(IDL.Text),
+  'rowsWithColumn' : IDL.Nat,
+  'originalHeader' : IDL.Text,
+  'sampleValue' : IDL.Opt(IDL.Text),
+  'columnIndex' : IDL.Nat,
+  'mappedLabelZh' : IDL.Text,
+  'nonEmpty' : IDL.Nat,
+  'fillRateBp' : IDL.Nat,
+});
+export const TabReport = IDL.Record({
+  'tab' : IDL.Text,
+  'missingRequired' : IDL.Vec(IDL.Text),
+  'timeStart' : IDL.Opt(Timestamp),
+  'conformance' : ConformanceLevel,
+  'unrecognizedColumns' : IDL.Vec(IDL.Text),
+  'fileName' : IDL.Opt(IDL.Text),
+  'missingOptional' : IDL.Vec(IDL.Text),
+  'issues' : IDL.Vec(ReportIssue),
+  'uploaded' : IDL.Bool,
+  'timeEnd' : IDL.Opt(Timestamp),
+  'headerRowIndex' : IDL.Opt(IDL.Nat),
+  'recognizedTab' : IDL.Opt(IDL.Text),
+  'rowCount' : IDL.Nat,
+  'columns' : IDL.Vec(ColumnReport),
+});
+export const ReportSummary = IDL.Record({
+  'partialCount' : IDL.Nat,
+  'tabsExpected' : IDL.Nat,
+  'conformantCount' : IDL.Nat,
+  'issues' : IDL.Vec(ReportIssue),
+  'tabsUploaded' : IDL.Nat,
+  'standardVersion' : IDL.Text,
+  'nonConformantCount' : IDL.Nat,
+});
+export const ReportStatus = IDL.Variant({
+  'notStarted' : IDL.Null,
+  'done' : IDL.Null,
+  'running' : IDL.Null,
+});
+export const ReportProgress = IDL.Record({
+  'status' : ReportStatus,
+  'startedAt' : IDL.Opt(Timestamp),
+  'updatedAt' : IDL.Opt(Timestamp),
+  'stale' : IDL.Bool,
+  'rowsTotal' : IDL.Nat,
+  'rowsScanned' : IDL.Nat,
+  'finishedAt' : IDL.Opt(Timestamp),
+  'runId' : IDL.Nat,
+});
+export const ReadReport = IDL.Record({
+  'tabs' : IDL.Vec(TabReport),
+  'summary' : IDL.Opt(ReportSummary),
+  'progress' : ReportProgress,
+});
+export const FieldRequirement = IDL.Variant({
+  'optional' : IDL.Null,
+  'required' : IDL.Null,
+});
+export const StandardField = IDL.Record({
+  'headerSynonyms' : IDL.Vec(IDL.Text),
+  'name' : IDL.Text,
+  'excludedHeaderWords' : IDL.Vec(IDL.Text),
+  'requirement' : FieldRequirement,
+  'meaningZh' : IDL.Text,
+  'valueFormat' : IDL.Text,
+});
+export const TabStandard = IDL.Record({
+  'tab' : IDL.Text,
+  'headerRowRule' : IDL.Text,
+  'fields' : IDL.Vec(StandardField),
+  'timeFormat' : IDL.Text,
+  'recognitionByName' : IDL.Vec(IDL.Text),
+  'dedupRule' : IDL.Text,
+  'purpose' : IDL.Text,
+  'timeZone' : IDL.Text,
+  'primaryKey' : IDL.Text,
+  'recognitionByHeader' : IDL.Vec(IDL.Text),
+});
+export const ConformanceDefinition = IDL.Record({
+  'labelZh' : IDL.Text,
+  'definitionZh' : IDL.Text,
+  'level' : ConformanceLevel,
+});
+export const ReadStandard = IDL.Record({
+  'tabs' : IDL.Vec(TabStandard),
+  'generalChatRules' : IDL.Vec(IDL.Text),
+  'version' : IDL.Text,
+  'conformanceLevels' : IDL.Vec(ConformanceDefinition),
+  'effectiveDate' : IDL.Text,
+});
 export const SummaryStatus = IDL.Record({
   'legacyMessagesRemaining' : IDL.Nat,
   'lastSummaryAt' : IDL.Opt(Timestamp),
@@ -669,7 +775,7 @@ export const FeedbackImportResult = IDL.Record({
   'added' : IDL.Nat,
   'skipped' : IDL.Nat,
 });
-export const Result_13 = IDL.Variant({
+export const Result_14 = IDL.Variant({
   'ok' : FeedbackImportResult,
   'err' : ApiError,
 });
@@ -682,7 +788,7 @@ export const GroupMappingImportResult = IDL.Record({
   'skipped' : IDL.Nat,
   'updated' : IDL.Nat,
 });
-export const Result_12 = IDL.Variant({
+export const Result_13 = IDL.Variant({
   'ok' : GroupMappingImportResult,
   'err' : ApiError,
 });
@@ -878,7 +984,7 @@ export const TabStat = IDL.Record({
   'rowCount' : IDL.Nat,
   'columns' : IDL.Vec(IDL.Text),
 });
-export const Result_11 = IDL.Variant({
+export const Result_12 = IDL.Variant({
   'ok' : PackExportMeta,
   'err' : ApiError,
 });
@@ -891,11 +997,11 @@ export const RedeemResult = IDL.Variant({
   'joined' : IDL.Null,
   'alreadyMember' : IDL.Null,
 });
-export const Result_10 = IDL.Variant({
+export const Result_11 = IDL.Variant({
   'ok' : PipelineStatus,
   'err' : ApiError,
 });
-export const Result_9 = IDL.Variant({
+export const Result_10 = IDL.Variant({
   'ok' : FeedbackRecord,
   'err' : ApiError,
 });
@@ -913,7 +1019,7 @@ export const ReplyDecision = IDL.Variant({
   'reject' : IDL.Null,
   'approve' : IDL.Null,
 });
-export const Result_8 = IDL.Variant({ 'ok' : ReplyOption, 'err' : ApiError });
+export const Result_9 = IDL.Variant({ 'ok' : ReplyOption, 'err' : ApiError });
 export const SummaryResult = IDL.Record({
   'exceptionsAdded' : IDL.Nat,
   'groupsTracked' : IDL.Nat,
@@ -922,15 +1028,24 @@ export const SummaryResult = IDL.Record({
   'unmatchedGroups' : IDL.Nat,
   'hasLedgerTab' : IDL.Bool,
 });
-export const Result_7 = IDL.Variant({ 'ok' : SummaryResult, 'err' : ApiError });
-export const Result_6 = IDL.Variant({ 'ok' : EvalRun, 'err' : ApiError });
+export const Result_8 = IDL.Variant({ 'ok' : SummaryResult, 'err' : ApiError });
+export const Result_7 = IDL.Variant({ 'ok' : EvalRun, 'err' : ApiError });
 export const PipelineStepResult = IDL.Record({
   'status' : PipelineStatus,
   'batchProcessed' : IDL.Nat,
   'done' : IDL.Bool,
 });
-export const Result_5 = IDL.Variant({
+export const Result_6 = IDL.Variant({
   'ok' : PipelineStepResult,
+  'err' : ApiError,
+});
+export const ReadReportStepResult = IDL.Record({
+  'done' : IDL.Bool,
+  'rowsProcessed' : IDL.Nat,
+  'progress' : ReportProgress,
+});
+export const Result_5 = IDL.Variant({
+  'ok' : ReadReportStepResult,
   'err' : ApiError,
 });
 export const SearchResult = IDL.Record({
@@ -999,25 +1114,25 @@ export const Result = IDL.Variant({ 'ok' : GroupMapping, 'err' : ApiError });
 
 export const idlService = IDL.Service({
   '_initialize_access_control' : IDL.Func([], [], []),
-  '_internet_identity_sign_in_finish' : IDL.Func([], [Result_21], []),
+  '_internet_identity_sign_in_finish' : IDL.Func([], [Result_22], []),
   '_internet_identity_sign_in_start' : IDL.Func([], [IDL.Vec(IDL.Nat8)], []),
-  'addEvalCase' : IDL.Func([EvalCaseInput], [Result_16], []),
-  'addException' : IDL.Func([ExceptionInput], [Result_16], []),
-  'appendChunk' : IDL.Func([IDL.Nat, ChunkInput], [Result_20], []),
+  'addEvalCase' : IDL.Func([EvalCaseInput], [Result_17], []),
+  'addException' : IDL.Func([ExceptionInput], [Result_17], []),
+  'appendChunk' : IDL.Func([IDL.Nat, ChunkInput], [Result_21], []),
   'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
-  'batchApproveReplyOptions' : IDL.Func([IDL.Vec(IDL.Nat)], [Result_19], []),
-  'beginUpload' : IDL.Func([IDL.Text, IDL.Text, UploadMode], [Result_16], []),
+  'batchApproveReplyOptions' : IDL.Func([IDL.Vec(IDL.Nat)], [Result_20], []),
+  'beginUpload' : IDL.Func([IDL.Text, IDL.Text, UploadMode], [Result_17], []),
   'checkInvite' : IDL.Func([IDL.Text], [InviteStatus], ['query']),
-  'compactLegacyStorage' : IDL.Func([], [Result_18], []),
+  'compactLegacyStorage' : IDL.Func([], [Result_19], []),
   'createInvite' : IDL.Func(
       [IDL.Text, IDL.Opt(IDL.Nat), IDL.Opt(Time)],
       [IDL.Text],
       [],
     ),
-  'createPluginKey' : IDL.Func([IDL.Text], [Result_17], []),
-  'createRule' : IDL.Func([RuleInput], [Result_16], []),
-  'createSnapshot' : IDL.Func([IDL.Text], [Result_16], []),
-  'createTemplate' : IDL.Func([TemplateInput], [Result_16], []),
+  'createPluginKey' : IDL.Func([IDL.Text], [Result_18], []),
+  'createRule' : IDL.Func([RuleInput], [Result_17], []),
+  'createSnapshot' : IDL.Func([IDL.Text], [Result_17], []),
+  'createTemplate' : IDL.Func([TemplateInput], [Result_17], []),
   'deleteGroupMapping' : IDL.Func([IDL.Nat], [Result_1], []),
   'execute' : IDL.Func([IDL.Text], [Result__1], ['query']),
   'exportCases' : IDL.Func([IDL.Nat, IDL.Nat], [Page_12], ['query']),
@@ -1033,7 +1148,7 @@ export const idlService = IDL.Service({
     ),
   'exportRules' : IDL.Func([IDL.Nat, IDL.Nat], [Page_3], ['query']),
   'exportTemplates' : IDL.Func([IDL.Nat, IDL.Nat], [Page], ['query']),
-  'finishUpload' : IDL.Func([IDL.Nat], [Result_15], []),
+  'finishUpload' : IDL.Func([IDL.Nat], [Result_16], []),
   'getApiDoc' : IDL.Func([], [IDL.Text], ['query']),
   'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
   'getCase' : IDL.Func([IDL.Nat], [IDL.Opt(Case)], ['query']),
@@ -1042,7 +1157,10 @@ export const idlService = IDL.Service({
   'getLastPackExport' : IDL.Func([], [IDL.Opt(PackExportMeta)], ['query']),
   'getOverview' : IDL.Func([], [Overview], ['query']),
   'getPipelineStatus' : IDL.Func([], [PipelineStatus], ['query']),
-  'getPluginPack' : IDL.Func([], [Result_14], ['query']),
+  'getPluginPack' : IDL.Func([], [Result_15], ['query']),
+  'getReadReport' : IDL.Func([], [ReadReport], ['query']),
+  'getReadReportProgress' : IDL.Func([], [ReportProgress], ['query']),
+  'getReadStandard' : IDL.Func([], [ReadStandard], ['query']),
   'getRule' : IDL.Func([IDL.Nat], [IDL.Opt(Rule)], ['query']),
   'getSummaryStatus' : IDL.Func([], [SummaryStatus], ['query']),
   'getUploadProgress' : IDL.Func(
@@ -1052,8 +1170,8 @@ export const idlService = IDL.Service({
     ),
   'http_request' : IDL.Func([Request], [Response], ['query']),
   'http_request_update' : IDL.Func([Request], [Response], []),
-  'importFeedbackRecords' : IDL.Func([IDL.Vec(FeedbackInput)], [Result_13], []),
-  'importGroupMappings' : IDL.Func([IDL.Vec(GroupMappingRow)], [Result_12], []),
+  'importFeedbackRecords' : IDL.Func([IDL.Vec(FeedbackInput)], [Result_14], []),
+  'importGroupMappings' : IDL.Func([IDL.Vec(GroupMappingRow)], [Result_13], []),
   'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
   'isCallerApproved' : IDL.Func([], [IDL.Bool], ['query']),
   'isShadowPaused' : IDL.Func([], [IDL.Bool], ['query']),
@@ -1093,18 +1211,18 @@ export const idlService = IDL.Service({
   'listUploadedTabs' : IDL.Func([], [IDL.Vec(TabStat)], ['query']),
   'recordPackExport' : IDL.Func(
       [IDL.Text, Timestamp, IDL.Vec(IDL.Text)],
-      [Result_11],
+      [Result_12],
       [],
     ),
   'redeemInvite' : IDL.Func([IDL.Text], [RedeemResult], []),
   'removeApproval' : IDL.Func([IDL.Principal], [], []),
   'requestApproval' : IDL.Func([], [], []),
   'resolveException' : IDL.Func([IDL.Nat, IDL.Text, IDL.Bool], [Result_1], []),
-  'restartPipeline' : IDL.Func([], [Result_10], []),
-  'retryPipeline' : IDL.Func([], [Result_10], []),
+  'restartPipeline' : IDL.Func([], [Result_11], []),
+  'retryPipeline' : IDL.Func([], [Result_11], []),
   'reviewFeedbackRecord' : IDL.Func(
       [IDL.Text, FeedbackReviewState, IDL.Opt(IDL.Text)],
-      [Result_9],
+      [Result_10],
       [],
     ),
   'reviewItem' : IDL.Func(
@@ -1114,15 +1232,16 @@ export const idlService = IDL.Service({
     ),
   'reviewReplyOption' : IDL.Func(
       [IDL.Nat, ReplyDecision, IDL.Opt(IDL.Text)],
-      [Result_8],
+      [Result_9],
       [],
     ),
   'revokeInvite' : IDL.Func([IDL.Text], [], []),
   'revokePluginKey' : IDL.Func([IDL.Nat], [Result_1], []),
   'rollbackToSnapshot' : IDL.Func([IDL.Nat], [Result_1], []),
-  'runCrossFileSummary' : IDL.Func([], [Result_7], []),
-  'runEvaluation' : IDL.Func([], [Result_6], []),
-  'runPipelineStep' : IDL.Func([], [Result_5], []),
+  'runCrossFileSummary' : IDL.Func([], [Result_8], []),
+  'runEvaluation' : IDL.Func([], [Result_7], []),
+  'runPipelineStep' : IDL.Func([], [Result_6], []),
+  'runReadReportStep' : IDL.Func([IDL.Bool], [Result_5], []),
   'schema' : IDL.Func([], [IDL.Text], ['query']),
   'searchKnowledge' : IDL.Func(
       [IDL.Text, IDL.Opt(IDL.Text), IDL.Text],
@@ -1170,7 +1289,7 @@ export const idlFactory = ({ IDL }) => {
       'expected' : IDL.Vec(IDL.Text),
     }),
   });
-  const Result_21 = IDL.Variant({ 'ok' : IDL.Null, 'err' : Error });
+  const Result_22 = IDL.Variant({ 'ok' : IDL.Null, 'err' : Error });
   const ExpectedAction = IDL.Variant({
     'reply' : IDL.Vec(IDL.Text),
     'escalate' : IDL.Null,
@@ -1187,7 +1306,7 @@ export const idlFactory = ({ IDL }) => {
     'notFound' : IDL.Null,
     'unauthorized' : IDL.Null,
   });
-  const Result_16 = IDL.Variant({ 'ok' : IDL.Nat, 'err' : ApiError });
+  const Result_17 = IDL.Variant({ 'ok' : IDL.Nat, 'err' : ApiError });
   const EvidenceRef = IDL.Record({
     'messageId' : IDL.Text,
     'groupRef' : IDL.Text,
@@ -1223,7 +1342,7 @@ export const idlFactory = ({ IDL }) => {
     'messagesAdded' : IDL.Nat,
     'missingKeyEvidence' : IDL.Nat,
   });
-  const Result_20 = IDL.Variant({ 'ok' : ChunkResult, 'err' : ApiError });
+  const Result_21 = IDL.Variant({ 'ok' : ChunkResult, 'err' : ApiError });
   const UserRole = IDL.Variant({
     'admin' : IDL.Null,
     'user' : IDL.Null,
@@ -1234,7 +1353,7 @@ export const idlFactory = ({ IDL }) => {
     'skipped' : IDL.Vec(SkippedOption),
     'approved' : IDL.Vec(IDL.Nat),
   });
-  const Result_19 = IDL.Variant({
+  const Result_20 = IDL.Variant({
     'ok' : BatchApproveResult,
     'err' : ApiError,
   });
@@ -1249,7 +1368,7 @@ export const idlFactory = ({ IDL }) => {
     'invalid' : IDL.Null,
     'usedUp' : IDL.Null,
   });
-  const Result_18 = IDL.Variant({
+  const Result_19 = IDL.Variant({
     'ok' : IDL.Record({ 'done' : IDL.Bool, 'removed' : IDL.Nat }),
     'err' : ApiError,
   });
@@ -1266,7 +1385,7 @@ export const idlFactory = ({ IDL }) => {
     'key' : PluginAccessKeyView,
     'secret' : IDL.Text,
   });
-  const Result_17 = IDL.Variant({
+  const Result_18 = IDL.Variant({
     'ok' : PluginAccessKeyCreated,
     'err' : ApiError,
   });
@@ -1565,7 +1684,7 @@ export const idlFactory = ({ IDL }) => {
     'headerRowIndex' : IDL.Opt(IDL.Nat),
     'columns' : IDL.Vec(IDL.Text),
   });
-  const Result_15 = IDL.Variant({ 'ok' : UploadSession, 'err' : ApiError });
+  const Result_16 = IDL.Variant({ 'ok' : UploadSession, 'err' : ApiError });
   const GroupCoverage = IDL.Record({
     'lastAt' : IDL.Opt(Timestamp),
     'firstAt' : IDL.Opt(Timestamp),
@@ -1728,7 +1847,113 @@ export const idlFactory = ({ IDL }) => {
     'mustEscalate' : IDL.Vec(PackEscalation),
     'options' : IDL.Vec(PackOption),
   });
-  const Result_14 = IDL.Variant({ 'ok' : PluginPack, 'err' : ApiError });
+  const Result_15 = IDL.Variant({ 'ok' : PluginPack, 'err' : ApiError });
+  const ConformanceLevel = IDL.Variant({
+    'nonConformant' : IDL.Null,
+    'conformant' : IDL.Null,
+    'partial' : IDL.Null,
+  });
+  const IssueSeverity = IDL.Variant({
+    'low' : IDL.Null,
+    'high' : IDL.Null,
+    'medium' : IDL.Null,
+  });
+  const ReportIssue = IDL.Record({
+    'tab' : IDL.Text,
+    'descriptionZh' : IDL.Text,
+    'severity' : IssueSeverity,
+  });
+  const ColumnReport = IDL.Record({
+    'mappedField' : IDL.Opt(IDL.Text),
+    'rowsWithColumn' : IDL.Nat,
+    'originalHeader' : IDL.Text,
+    'sampleValue' : IDL.Opt(IDL.Text),
+    'columnIndex' : IDL.Nat,
+    'mappedLabelZh' : IDL.Text,
+    'nonEmpty' : IDL.Nat,
+    'fillRateBp' : IDL.Nat,
+  });
+  const TabReport = IDL.Record({
+    'tab' : IDL.Text,
+    'missingRequired' : IDL.Vec(IDL.Text),
+    'timeStart' : IDL.Opt(Timestamp),
+    'conformance' : ConformanceLevel,
+    'unrecognizedColumns' : IDL.Vec(IDL.Text),
+    'fileName' : IDL.Opt(IDL.Text),
+    'missingOptional' : IDL.Vec(IDL.Text),
+    'issues' : IDL.Vec(ReportIssue),
+    'uploaded' : IDL.Bool,
+    'timeEnd' : IDL.Opt(Timestamp),
+    'headerRowIndex' : IDL.Opt(IDL.Nat),
+    'recognizedTab' : IDL.Opt(IDL.Text),
+    'rowCount' : IDL.Nat,
+    'columns' : IDL.Vec(ColumnReport),
+  });
+  const ReportSummary = IDL.Record({
+    'partialCount' : IDL.Nat,
+    'tabsExpected' : IDL.Nat,
+    'conformantCount' : IDL.Nat,
+    'issues' : IDL.Vec(ReportIssue),
+    'tabsUploaded' : IDL.Nat,
+    'standardVersion' : IDL.Text,
+    'nonConformantCount' : IDL.Nat,
+  });
+  const ReportStatus = IDL.Variant({
+    'notStarted' : IDL.Null,
+    'done' : IDL.Null,
+    'running' : IDL.Null,
+  });
+  const ReportProgress = IDL.Record({
+    'status' : ReportStatus,
+    'startedAt' : IDL.Opt(Timestamp),
+    'updatedAt' : IDL.Opt(Timestamp),
+    'stale' : IDL.Bool,
+    'rowsTotal' : IDL.Nat,
+    'rowsScanned' : IDL.Nat,
+    'finishedAt' : IDL.Opt(Timestamp),
+    'runId' : IDL.Nat,
+  });
+  const ReadReport = IDL.Record({
+    'tabs' : IDL.Vec(TabReport),
+    'summary' : IDL.Opt(ReportSummary),
+    'progress' : ReportProgress,
+  });
+  const FieldRequirement = IDL.Variant({
+    'optional' : IDL.Null,
+    'required' : IDL.Null,
+  });
+  const StandardField = IDL.Record({
+    'headerSynonyms' : IDL.Vec(IDL.Text),
+    'name' : IDL.Text,
+    'excludedHeaderWords' : IDL.Vec(IDL.Text),
+    'requirement' : FieldRequirement,
+    'meaningZh' : IDL.Text,
+    'valueFormat' : IDL.Text,
+  });
+  const TabStandard = IDL.Record({
+    'tab' : IDL.Text,
+    'headerRowRule' : IDL.Text,
+    'fields' : IDL.Vec(StandardField),
+    'timeFormat' : IDL.Text,
+    'recognitionByName' : IDL.Vec(IDL.Text),
+    'dedupRule' : IDL.Text,
+    'purpose' : IDL.Text,
+    'timeZone' : IDL.Text,
+    'primaryKey' : IDL.Text,
+    'recognitionByHeader' : IDL.Vec(IDL.Text),
+  });
+  const ConformanceDefinition = IDL.Record({
+    'labelZh' : IDL.Text,
+    'definitionZh' : IDL.Text,
+    'level' : ConformanceLevel,
+  });
+  const ReadStandard = IDL.Record({
+    'tabs' : IDL.Vec(TabStandard),
+    'generalChatRules' : IDL.Vec(IDL.Text),
+    'version' : IDL.Text,
+    'conformanceLevels' : IDL.Vec(ConformanceDefinition),
+    'effectiveDate' : IDL.Text,
+  });
   const SummaryStatus = IDL.Record({
     'legacyMessagesRemaining' : IDL.Nat,
     'lastSummaryAt' : IDL.Opt(Timestamp),
@@ -1801,7 +2026,7 @@ export const idlFactory = ({ IDL }) => {
     'added' : IDL.Nat,
     'skipped' : IDL.Nat,
   });
-  const Result_13 = IDL.Variant({
+  const Result_14 = IDL.Variant({
     'ok' : FeedbackImportResult,
     'err' : ApiError,
   });
@@ -1814,7 +2039,7 @@ export const idlFactory = ({ IDL }) => {
     'skipped' : IDL.Nat,
     'updated' : IDL.Nat,
   });
-  const Result_12 = IDL.Variant({
+  const Result_13 = IDL.Variant({
     'ok' : GroupMappingImportResult,
     'err' : ApiError,
   });
@@ -2007,7 +2232,7 @@ export const idlFactory = ({ IDL }) => {
     'rowCount' : IDL.Nat,
     'columns' : IDL.Vec(IDL.Text),
   });
-  const Result_11 = IDL.Variant({ 'ok' : PackExportMeta, 'err' : ApiError });
+  const Result_12 = IDL.Variant({ 'ok' : PackExportMeta, 'err' : ApiError });
   const RedeemResult = IDL.Variant({
     'revoked' : IDL.Null,
     'expired' : IDL.Null,
@@ -2017,8 +2242,8 @@ export const idlFactory = ({ IDL }) => {
     'joined' : IDL.Null,
     'alreadyMember' : IDL.Null,
   });
-  const Result_10 = IDL.Variant({ 'ok' : PipelineStatus, 'err' : ApiError });
-  const Result_9 = IDL.Variant({ 'ok' : FeedbackRecord, 'err' : ApiError });
+  const Result_11 = IDL.Variant({ 'ok' : PipelineStatus, 'err' : ApiError });
+  const Result_10 = IDL.Variant({ 'ok' : FeedbackRecord, 'err' : ApiError });
   const ReviewTarget = IDL.Variant({
     'caseItem' : IDL.Null,
     'rule' : IDL.Null,
@@ -2033,7 +2258,7 @@ export const idlFactory = ({ IDL }) => {
     'reject' : IDL.Null,
     'approve' : IDL.Null,
   });
-  const Result_8 = IDL.Variant({ 'ok' : ReplyOption, 'err' : ApiError });
+  const Result_9 = IDL.Variant({ 'ok' : ReplyOption, 'err' : ApiError });
   const SummaryResult = IDL.Record({
     'exceptionsAdded' : IDL.Nat,
     'groupsTracked' : IDL.Nat,
@@ -2042,14 +2267,23 @@ export const idlFactory = ({ IDL }) => {
     'unmatchedGroups' : IDL.Nat,
     'hasLedgerTab' : IDL.Bool,
   });
-  const Result_7 = IDL.Variant({ 'ok' : SummaryResult, 'err' : ApiError });
-  const Result_6 = IDL.Variant({ 'ok' : EvalRun, 'err' : ApiError });
+  const Result_8 = IDL.Variant({ 'ok' : SummaryResult, 'err' : ApiError });
+  const Result_7 = IDL.Variant({ 'ok' : EvalRun, 'err' : ApiError });
   const PipelineStepResult = IDL.Record({
     'status' : PipelineStatus,
     'batchProcessed' : IDL.Nat,
     'done' : IDL.Bool,
   });
-  const Result_5 = IDL.Variant({ 'ok' : PipelineStepResult, 'err' : ApiError });
+  const Result_6 = IDL.Variant({ 'ok' : PipelineStepResult, 'err' : ApiError });
+  const ReadReportStepResult = IDL.Record({
+    'done' : IDL.Bool,
+    'rowsProcessed' : IDL.Nat,
+    'progress' : ReportProgress,
+  });
+  const Result_5 = IDL.Variant({
+    'ok' : ReadReportStepResult,
+    'err' : ApiError,
+  });
   const SearchResult = IDL.Record({
     'templates' : IDL.Vec(Template),
     'cases' : IDL.Vec(Case),
@@ -2110,25 +2344,25 @@ export const idlFactory = ({ IDL }) => {
   
   return IDL.Service({
     '_initialize_access_control' : IDL.Func([], [], []),
-    '_internet_identity_sign_in_finish' : IDL.Func([], [Result_21], []),
+    '_internet_identity_sign_in_finish' : IDL.Func([], [Result_22], []),
     '_internet_identity_sign_in_start' : IDL.Func([], [IDL.Vec(IDL.Nat8)], []),
-    'addEvalCase' : IDL.Func([EvalCaseInput], [Result_16], []),
-    'addException' : IDL.Func([ExceptionInput], [Result_16], []),
-    'appendChunk' : IDL.Func([IDL.Nat, ChunkInput], [Result_20], []),
+    'addEvalCase' : IDL.Func([EvalCaseInput], [Result_17], []),
+    'addException' : IDL.Func([ExceptionInput], [Result_17], []),
+    'appendChunk' : IDL.Func([IDL.Nat, ChunkInput], [Result_21], []),
     'assignCallerUserRole' : IDL.Func([IDL.Principal, UserRole], [], []),
-    'batchApproveReplyOptions' : IDL.Func([IDL.Vec(IDL.Nat)], [Result_19], []),
-    'beginUpload' : IDL.Func([IDL.Text, IDL.Text, UploadMode], [Result_16], []),
+    'batchApproveReplyOptions' : IDL.Func([IDL.Vec(IDL.Nat)], [Result_20], []),
+    'beginUpload' : IDL.Func([IDL.Text, IDL.Text, UploadMode], [Result_17], []),
     'checkInvite' : IDL.Func([IDL.Text], [InviteStatus], ['query']),
-    'compactLegacyStorage' : IDL.Func([], [Result_18], []),
+    'compactLegacyStorage' : IDL.Func([], [Result_19], []),
     'createInvite' : IDL.Func(
         [IDL.Text, IDL.Opt(IDL.Nat), IDL.Opt(Time)],
         [IDL.Text],
         [],
       ),
-    'createPluginKey' : IDL.Func([IDL.Text], [Result_17], []),
-    'createRule' : IDL.Func([RuleInput], [Result_16], []),
-    'createSnapshot' : IDL.Func([IDL.Text], [Result_16], []),
-    'createTemplate' : IDL.Func([TemplateInput], [Result_16], []),
+    'createPluginKey' : IDL.Func([IDL.Text], [Result_18], []),
+    'createRule' : IDL.Func([RuleInput], [Result_17], []),
+    'createSnapshot' : IDL.Func([IDL.Text], [Result_17], []),
+    'createTemplate' : IDL.Func([TemplateInput], [Result_17], []),
     'deleteGroupMapping' : IDL.Func([IDL.Nat], [Result_1], []),
     'execute' : IDL.Func([IDL.Text], [Result__1], ['query']),
     'exportCases' : IDL.Func([IDL.Nat, IDL.Nat], [Page_12], ['query']),
@@ -2148,7 +2382,7 @@ export const idlFactory = ({ IDL }) => {
       ),
     'exportRules' : IDL.Func([IDL.Nat, IDL.Nat], [Page_3], ['query']),
     'exportTemplates' : IDL.Func([IDL.Nat, IDL.Nat], [Page], ['query']),
-    'finishUpload' : IDL.Func([IDL.Nat], [Result_15], []),
+    'finishUpload' : IDL.Func([IDL.Nat], [Result_16], []),
     'getApiDoc' : IDL.Func([], [IDL.Text], ['query']),
     'getCallerUserRole' : IDL.Func([], [UserRole], ['query']),
     'getCase' : IDL.Func([IDL.Nat], [IDL.Opt(Case)], ['query']),
@@ -2161,7 +2395,10 @@ export const idlFactory = ({ IDL }) => {
     'getLastPackExport' : IDL.Func([], [IDL.Opt(PackExportMeta)], ['query']),
     'getOverview' : IDL.Func([], [Overview], ['query']),
     'getPipelineStatus' : IDL.Func([], [PipelineStatus], ['query']),
-    'getPluginPack' : IDL.Func([], [Result_14], ['query']),
+    'getPluginPack' : IDL.Func([], [Result_15], ['query']),
+    'getReadReport' : IDL.Func([], [ReadReport], ['query']),
+    'getReadReportProgress' : IDL.Func([], [ReportProgress], ['query']),
+    'getReadStandard' : IDL.Func([], [ReadStandard], ['query']),
     'getRule' : IDL.Func([IDL.Nat], [IDL.Opt(Rule)], ['query']),
     'getSummaryStatus' : IDL.Func([], [SummaryStatus], ['query']),
     'getUploadProgress' : IDL.Func(
@@ -2173,12 +2410,12 @@ export const idlFactory = ({ IDL }) => {
     'http_request_update' : IDL.Func([Request], [Response], []),
     'importFeedbackRecords' : IDL.Func(
         [IDL.Vec(FeedbackInput)],
-        [Result_13],
+        [Result_14],
         [],
       ),
     'importGroupMappings' : IDL.Func(
         [IDL.Vec(GroupMappingRow)],
-        [Result_12],
+        [Result_13],
         [],
       ),
     'isCallerAdmin' : IDL.Func([], [IDL.Bool], ['query']),
@@ -2224,7 +2461,7 @@ export const idlFactory = ({ IDL }) => {
     'listUploadedTabs' : IDL.Func([], [IDL.Vec(TabStat)], ['query']),
     'recordPackExport' : IDL.Func(
         [IDL.Text, Timestamp, IDL.Vec(IDL.Text)],
-        [Result_11],
+        [Result_12],
         [],
       ),
     'redeemInvite' : IDL.Func([IDL.Text], [RedeemResult], []),
@@ -2235,11 +2472,11 @@ export const idlFactory = ({ IDL }) => {
         [Result_1],
         [],
       ),
-    'restartPipeline' : IDL.Func([], [Result_10], []),
-    'retryPipeline' : IDL.Func([], [Result_10], []),
+    'restartPipeline' : IDL.Func([], [Result_11], []),
+    'retryPipeline' : IDL.Func([], [Result_11], []),
     'reviewFeedbackRecord' : IDL.Func(
         [IDL.Text, FeedbackReviewState, IDL.Opt(IDL.Text)],
-        [Result_9],
+        [Result_10],
         [],
       ),
     'reviewItem' : IDL.Func(
@@ -2249,15 +2486,16 @@ export const idlFactory = ({ IDL }) => {
       ),
     'reviewReplyOption' : IDL.Func(
         [IDL.Nat, ReplyDecision, IDL.Opt(IDL.Text)],
-        [Result_8],
+        [Result_9],
         [],
       ),
     'revokeInvite' : IDL.Func([IDL.Text], [], []),
     'revokePluginKey' : IDL.Func([IDL.Nat], [Result_1], []),
     'rollbackToSnapshot' : IDL.Func([IDL.Nat], [Result_1], []),
-    'runCrossFileSummary' : IDL.Func([], [Result_7], []),
-    'runEvaluation' : IDL.Func([], [Result_6], []),
-    'runPipelineStep' : IDL.Func([], [Result_5], []),
+    'runCrossFileSummary' : IDL.Func([], [Result_8], []),
+    'runEvaluation' : IDL.Func([], [Result_7], []),
+    'runPipelineStep' : IDL.Func([], [Result_6], []),
+    'runReadReportStep' : IDL.Func([IDL.Bool], [Result_5], []),
     'schema' : IDL.Func([], [IDL.Text], ['query']),
     'searchKnowledge' : IDL.Func(
         [IDL.Text, IDL.Opt(IDL.Text), IDL.Text],

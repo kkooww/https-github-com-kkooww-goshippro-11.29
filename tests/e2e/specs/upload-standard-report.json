@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "spec": {
+    "id": "upload-standard-report",
+    "kind": "interactive",
+    "goal": "Upload page shows the standard-based import report and data dictionary, and existing panels still work after reload",
+    "requirementIndexes": [
+      7,
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "acceptanceCriteriaIndexes": [
+      2,
+      3,
+      4,
+      9
+    ],
+    "startPath": "/upload",
+    "steps": [
+      "Sign in",
+      "Reload the page"
+    ],
+    "checks": [
+      {
+        "afterStep": 0,
+        "expectText": "数据字典"
+      },
+      {
+        "afterStep": 0,
+        "expectText": "读取格式标准"
+      },
+      {
+        "afterStep": 1,
+        "expectText": "数据字典"
+      }
+    ]
+  }
+}

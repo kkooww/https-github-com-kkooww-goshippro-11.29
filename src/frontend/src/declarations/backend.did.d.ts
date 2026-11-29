@@ -125,6 +125,24 @@ export interface ChunkResult {
   'messagesAdded' : bigint,
   'missingKeyEvidence' : bigint,
 }
+export interface ColumnReport {
+  'mappedField' : [] | [string],
+  'rowsWithColumn' : bigint,
+  'originalHeader' : string,
+  'sampleValue' : [] | [string],
+  'columnIndex' : bigint,
+  'mappedLabelZh' : string,
+  'nonEmpty' : bigint,
+  'fillRateBp' : bigint,
+}
+export interface ConformanceDefinition {
+  'labelZh' : string,
+  'definitionZh' : string,
+  'level' : ConformanceLevel,
+}
+export type ConformanceLevel = { 'nonConformant' : null } |
+  { 'conformant' : null } |
+  { 'partial' : null };
 export interface CoverageReport {
   'groups' : Array<GroupCoverage>,
   'groupsWithoutMessages' : bigint,
@@ -300,6 +318,8 @@ export interface FeedbackRecord {
 export type FeedbackReviewState = { 'pending' : null } |
   { 'ignored' : null } |
   { 'adopted' : null };
+export type FieldRequirement = { 'optional' : null } |
+  { 'required' : null };
 export interface GroupCoverage {
   'lastAt' : [] | [Timestamp],
   'firstAt' : [] | [Timestamp],
@@ -350,6 +370,9 @@ export type InviteStatus = { 'revoked' : null } |
   { 'valid' : null } |
   { 'invalid' : null } |
   { 'usedUp' : null };
+export type IssueSeverity = { 'low' : null } |
+  { 'high' : null } |
+  { 'medium' : null };
 export type KnowledgeStatus = { 'pendingReview' : null } |
   { 'expired' : null } |
   { 'approved' : null } |
@@ -552,6 +575,23 @@ export interface RawRow {
   'rowKey' : string,
   'uploadedAt' : Timestamp,
 }
+export interface ReadReport {
+  'tabs' : Array<TabReport>,
+  'summary' : [] | [ReportSummary],
+  'progress' : ReportProgress,
+}
+export interface ReadReportStepResult {
+  'done' : boolean,
+  'rowsProcessed' : bigint,
+  'progress' : ReportProgress,
+}
+export interface ReadStandard {
+  'tabs' : Array<TabStandard>,
+  'generalChatRules' : Array<string>,
+  'version' : string,
+  'conformanceLevels' : Array<ConformanceDefinition>,
+  'effectiveDate' : string,
+}
 export type RedeemResult = { 'revoked' : null } |
   { 'expired' : null } |
   { 'invalid' : null } |
@@ -589,6 +629,33 @@ export type ReplyOptionStatus = { 'pendingReview' : null } |
   { 'expired' : null } |
   { 'approved' : null } |
   { 'rejected' : null };
+export interface ReportIssue {
+  'tab' : string,
+  'descriptionZh' : string,
+  'severity' : IssueSeverity,
+}
+export interface ReportProgress {
+  'status' : ReportStatus,
+  'startedAt' : [] | [Timestamp],
+  'updatedAt' : [] | [Timestamp],
+  'stale' : boolean,
+  'rowsTotal' : bigint,
+  'rowsScanned' : bigint,
+  'finishedAt' : [] | [Timestamp],
+  'runId' : bigint,
+}
+export type ReportStatus = { 'notStarted' : null } |
+  { 'done' : null } |
+  { 'running' : null };
+export interface ReportSummary {
+  'partialCount' : bigint,
+  'tabsExpected' : bigint,
+  'conformantCount' : bigint,
+  'issues' : Array<ReportIssue>,
+  'tabsUploaded' : bigint,
+  'standardVersion' : string,
+  'nonConformantCount' : bigint,
+}
 export interface Request {
   'url' : string,
   'method' : string,
@@ -607,45 +674,47 @@ export type Result = { 'ok' : GroupMapping } |
   { 'err' : ApiError };
 export type Result_1 = { 'ok' : null } |
   { 'err' : ApiError };
-export type Result_10 = { 'ok' : PipelineStatus } |
+export type Result_10 = { 'ok' : FeedbackRecord } |
   { 'err' : ApiError };
-export type Result_11 = { 'ok' : PackExportMeta } |
+export type Result_11 = { 'ok' : PipelineStatus } |
   { 'err' : ApiError };
-export type Result_12 = { 'ok' : GroupMappingImportResult } |
+export type Result_12 = { 'ok' : PackExportMeta } |
   { 'err' : ApiError };
-export type Result_13 = { 'ok' : FeedbackImportResult } |
+export type Result_13 = { 'ok' : GroupMappingImportResult } |
   { 'err' : ApiError };
-export type Result_14 = { 'ok' : PluginPack } |
+export type Result_14 = { 'ok' : FeedbackImportResult } |
   { 'err' : ApiError };
-export type Result_15 = { 'ok' : UploadSession } |
+export type Result_15 = { 'ok' : PluginPack } |
   { 'err' : ApiError };
-export type Result_16 = { 'ok' : bigint } |
+export type Result_16 = { 'ok' : UploadSession } |
   { 'err' : ApiError };
-export type Result_17 = { 'ok' : PluginAccessKeyCreated } |
+export type Result_17 = { 'ok' : bigint } |
   { 'err' : ApiError };
-export type Result_18 = { 'ok' : { 'done' : boolean, 'removed' : bigint } } |
+export type Result_18 = { 'ok' : PluginAccessKeyCreated } |
   { 'err' : ApiError };
-export type Result_19 = { 'ok' : BatchApproveResult } |
+export type Result_19 = { 'ok' : { 'done' : boolean, 'removed' : bigint } } |
   { 'err' : ApiError };
 export type Result_2 = { 'ok' : CaseSubmitResult } |
   { 'err' : ApiError };
-export type Result_20 = { 'ok' : ChunkResult } |
+export type Result_20 = { 'ok' : BatchApproveResult } |
   { 'err' : ApiError };
-export type Result_21 = { 'ok' : null } |
+export type Result_21 = { 'ok' : ChunkResult } |
+  { 'err' : ApiError };
+export type Result_22 = { 'ok' : null } |
   { 'err' : Error };
 export type Result_3 = { 'ok' : DraftSuggestions } |
   { 'err' : ApiError };
 export type Result_4 = { 'ok' : ShadowResult } |
   { 'err' : ApiError };
-export type Result_5 = { 'ok' : PipelineStepResult } |
+export type Result_5 = { 'ok' : ReadReportStepResult } |
   { 'err' : ApiError };
-export type Result_6 = { 'ok' : EvalRun } |
+export type Result_6 = { 'ok' : PipelineStepResult } |
   { 'err' : ApiError };
-export type Result_7 = { 'ok' : SummaryResult } |
+export type Result_7 = { 'ok' : EvalRun } |
   { 'err' : ApiError };
-export type Result_8 = { 'ok' : ReplyOption } |
+export type Result_8 = { 'ok' : SummaryResult } |
   { 'err' : ApiError };
-export type Result_9 = { 'ok' : FeedbackRecord } |
+export type Result_9 = { 'ok' : ReplyOption } |
   { 'err' : ApiError };
 export interface Result__1 { 'hasMore' : boolean, 'rows' : Array<Array<Cell>> }
 export type ReviewAction = { 'reject' : null } |
@@ -771,6 +840,14 @@ export interface StageView {
   'remaining' : bigint,
   'processed' : bigint,
 }
+export interface StandardField {
+  'headerSynonyms' : Array<string>,
+  'name' : string,
+  'excludedHeaderWords' : Array<string>,
+  'requirement' : FieldRequirement,
+  'meaningZh' : string,
+  'valueFormat' : string,
+}
 export type StepState = { 'notStarted' : null } |
   { 'done' : null } |
   { 'inProgress' : null } |
@@ -805,6 +882,34 @@ export interface SummaryStatus {
   'groupsTracked' : bigint,
   'legacyRawRowsRemaining' : bigint,
   'backfillDone' : boolean,
+}
+export interface TabReport {
+  'tab' : string,
+  'missingRequired' : Array<string>,
+  'timeStart' : [] | [Timestamp],
+  'conformance' : ConformanceLevel,
+  'unrecognizedColumns' : Array<string>,
+  'fileName' : [] | [string],
+  'missingOptional' : Array<string>,
+  'issues' : Array<ReportIssue>,
+  'uploaded' : boolean,
+  'timeEnd' : [] | [Timestamp],
+  'headerRowIndex' : [] | [bigint],
+  'recognizedTab' : [] | [string],
+  'rowCount' : bigint,
+  'columns' : Array<ColumnReport>,
+}
+export interface TabStandard {
+  'tab' : string,
+  'headerRowRule' : string,
+  'fields' : Array<StandardField>,
+  'timeFormat' : string,
+  'recognitionByName' : Array<string>,
+  'dedupRule' : string,
+  'purpose' : string,
+  'timeZone' : string,
+  'primaryKey' : string,
+  'recognitionByHeader' : Array<string>,
 }
 export interface TabStat {
   'tab' : string,
@@ -904,21 +1009,21 @@ export interface WeeklyReviewCount {
 }
 export interface _SERVICE {
   '_initialize_access_control' : ActorMethod<[], undefined>,
-  '_internet_identity_sign_in_finish' : ActorMethod<[], Result_21>,
+  '_internet_identity_sign_in_finish' : ActorMethod<[], Result_22>,
   '_internet_identity_sign_in_start' : ActorMethod<[], Uint8Array>,
-  'addEvalCase' : ActorMethod<[EvalCaseInput], Result_16>,
-  'addException' : ActorMethod<[ExceptionInput], Result_16>,
-  'appendChunk' : ActorMethod<[bigint, ChunkInput], Result_20>,
+  'addEvalCase' : ActorMethod<[EvalCaseInput], Result_17>,
+  'addException' : ActorMethod<[ExceptionInput], Result_17>,
+  'appendChunk' : ActorMethod<[bigint, ChunkInput], Result_21>,
   'assignCallerUserRole' : ActorMethod<[Principal, UserRole], undefined>,
-  'batchApproveReplyOptions' : ActorMethod<[Array<bigint>], Result_19>,
-  'beginUpload' : ActorMethod<[string, string, UploadMode], Result_16>,
+  'batchApproveReplyOptions' : ActorMethod<[Array<bigint>], Result_20>,
+  'beginUpload' : ActorMethod<[string, string, UploadMode], Result_17>,
   'checkInvite' : ActorMethod<[string], InviteStatus>,
-  'compactLegacyStorage' : ActorMethod<[], Result_18>,
+  'compactLegacyStorage' : ActorMethod<[], Result_19>,
   'createInvite' : ActorMethod<[string, [] | [bigint], [] | [Time]], string>,
-  'createPluginKey' : ActorMethod<[string], Result_17>,
-  'createRule' : ActorMethod<[RuleInput], Result_16>,
-  'createSnapshot' : ActorMethod<[string], Result_16>,
-  'createTemplate' : ActorMethod<[TemplateInput], Result_16>,
+  'createPluginKey' : ActorMethod<[string], Result_18>,
+  'createRule' : ActorMethod<[RuleInput], Result_17>,
+  'createSnapshot' : ActorMethod<[string], Result_17>,
+  'createTemplate' : ActorMethod<[TemplateInput], Result_17>,
   'deleteGroupMapping' : ActorMethod<[bigint], Result_1>,
   'execute' : ActorMethod<[string], Result__1>,
   'exportCases' : ActorMethod<[bigint, bigint], Page_12>,
@@ -930,7 +1035,7 @@ export interface _SERVICE {
   'exportRawRows' : ActorMethod<[[] | [string], bigint, bigint], Page_13>,
   'exportRules' : ActorMethod<[bigint, bigint], Page_3>,
   'exportTemplates' : ActorMethod<[bigint, bigint], Page>,
-  'finishUpload' : ActorMethod<[bigint], Result_15>,
+  'finishUpload' : ActorMethod<[bigint], Result_16>,
   'getApiDoc' : ActorMethod<[], string>,
   'getCallerUserRole' : ActorMethod<[], UserRole>,
   'getCase' : ActorMethod<[bigint], [] | [Case]>,
@@ -939,14 +1044,17 @@ export interface _SERVICE {
   'getLastPackExport' : ActorMethod<[], [] | [PackExportMeta]>,
   'getOverview' : ActorMethod<[], Overview>,
   'getPipelineStatus' : ActorMethod<[], PipelineStatus>,
-  'getPluginPack' : ActorMethod<[], Result_14>,
+  'getPluginPack' : ActorMethod<[], Result_15>,
+  'getReadReport' : ActorMethod<[], ReadReport>,
+  'getReadReportProgress' : ActorMethod<[], ReportProgress>,
+  'getReadStandard' : ActorMethod<[], ReadStandard>,
   'getRule' : ActorMethod<[bigint], [] | [Rule]>,
   'getSummaryStatus' : ActorMethod<[], SummaryStatus>,
   'getUploadProgress' : ActorMethod<[bigint], [] | [UploadProgress]>,
   'http_request' : ActorMethod<[Request], Response>,
   'http_request_update' : ActorMethod<[Request], Response>,
-  'importFeedbackRecords' : ActorMethod<[Array<FeedbackInput>], Result_13>,
-  'importGroupMappings' : ActorMethod<[Array<GroupMappingRow>], Result_12>,
+  'importFeedbackRecords' : ActorMethod<[Array<FeedbackInput>], Result_14>,
+  'importGroupMappings' : ActorMethod<[Array<GroupMappingRow>], Result_13>,
   'isCallerAdmin' : ActorMethod<[], boolean>,
   'isCallerApproved' : ActorMethod<[], boolean>,
   'isShadowPaused' : ActorMethod<[], boolean>,
@@ -983,17 +1091,17 @@ export interface _SERVICE {
   'listUploadedTabs' : ActorMethod<[], Array<TabStat>>,
   'recordPackExport' : ActorMethod<
     [string, Timestamp, Array<string>],
-    Result_11
+    Result_12
   >,
   'redeemInvite' : ActorMethod<[string], RedeemResult>,
   'removeApproval' : ActorMethod<[Principal], undefined>,
   'requestApproval' : ActorMethod<[], undefined>,
   'resolveException' : ActorMethod<[bigint, string, boolean], Result_1>,
-  'restartPipeline' : ActorMethod<[], Result_10>,
-  'retryPipeline' : ActorMethod<[], Result_10>,
+  'restartPipeline' : ActorMethod<[], Result_11>,
+  'retryPipeline' : ActorMethod<[], Result_11>,
   'reviewFeedbackRecord' : ActorMethod<
     [string, FeedbackReviewState, [] | [string]],
-    Result_9
+    Result_10
   >,
   'reviewItem' : ActorMethod<
     [ReviewTarget, bigint, ReviewAction, string],
@@ -1001,14 +1109,15 @@ export interface _SERVICE {
   >,
   'reviewReplyOption' : ActorMethod<
     [bigint, ReplyDecision, [] | [string]],
-    Result_8
+    Result_9
   >,
   'revokeInvite' : ActorMethod<[string], undefined>,
   'revokePluginKey' : ActorMethod<[bigint], Result_1>,
   'rollbackToSnapshot' : ActorMethod<[bigint], Result_1>,
-  'runCrossFileSummary' : ActorMethod<[], Result_7>,
-  'runEvaluation' : ActorMethod<[], Result_6>,
-  'runPipelineStep' : ActorMethod<[], Result_5>,
+  'runCrossFileSummary' : ActorMethod<[], Result_8>,
+  'runEvaluation' : ActorMethod<[], Result_7>,
+  'runPipelineStep' : ActorMethod<[], Result_6>,
+  'runReadReportStep' : ActorMethod<[boolean], Result_5>,
   'schema' : ActorMethod<[], string>,
   'searchKnowledge' : ActorMethod<
     [string, [] | [string], string],
