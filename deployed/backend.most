@@ -1,0 +1,1377 @@
+// Version: 4.0.0
+type AccessControlState__204832294 =
+  {
+    var adminAssigned : Bool;
+    userRoles : Map__325781230<Principal, UserRole__256279894>
+  };
+type AggState__391380340 =
+  {
+    var distinctMessages : Nat;
+    var editVersions : Nat;
+    var lastSummaryAt : ?Timestamp__289290640;
+    legacyMessageEnd : Nat;
+    legacyRawRowEnd : Nat;
+    var messageCursor : Nat;
+    var missingEvidence : Nat;
+    var rawRowCursor : Nat;
+    var revokedVersions : Nat
+  };
+type AggState__89769266 =
+  {
+    var distinctMessages : Nat;
+    var editVersions : Nat;
+    var lastSummaryAt : ?Timestamp__301639476;
+    legacyMessageEnd : Nat;
+    legacyRawRowEnd : Nat;
+    var messageCursor : Nat;
+    var missingEvidence : Nat;
+    var rawRowCursor : Nat;
+    var revokedVersions : Nat
+  };
+type ApprovalStatus__982498703 = {#approved; #pending; #rejected};
+type CaseStatus__286976902 =
+  {
+    #acknowledged;
+    #closed;
+    #handledAwaitingNotice;
+    #substantiveReply;
+    #unanswered;
+    #unverified;
+    #waitingCustomer;
+    #waitingInternal
+  };
+type CaseStatus__803970799 =
+  {
+    #acknowledged;
+    #closed;
+    #handledAwaitingNotice;
+    #substantiveReply;
+    #unanswered;
+    #unverified;
+    #waitingCustomer;
+    #waitingInternal
+  };
+type Case__110161429 =
+  {
+    closureEvidence : ?Text;
+    createdAt : Timestamp__771871407;
+    createdBy : Principal;
+    customerIntent : Text;
+    customerKey : Text;
+    customerScope : Text;
+    endTime : ?Timestamp__771871407;
+    evidence : [EvidenceRef__495704633];
+    id : Nat;
+    internalActions : [Text];
+    knownFacts : [Text];
+    language : Text;
+    outcome : Text;
+    privacyFlags : [Text];
+    replyPoints : [Text];
+    reviewState : ReviewState__878899762;
+    risk : RiskLevel__240061712;
+    roles : RoleRecord__585047142;
+    scores : QualityScores__412405019;
+    startTime : Timestamp__771871407;
+    status : CaseStatus__286976902;
+    tags : [Text];
+    topic : Text;
+    updatedAt : Timestamp__771871407
+  };
+type Case__199739403 =
+  {
+    closureEvidence : ?Text;
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    customerIntent : Text;
+    customerKey : Text;
+    customerScope : Text;
+    endTime : ?Timestamp__301639476;
+    evidence : [EvidenceRef__33520710];
+    id : Nat;
+    internalActions : [Text];
+    knownFacts : [Text];
+    language : Text;
+    outcome : Text;
+    privacyFlags : [Text];
+    replyPoints : [Text];
+    reviewState : ReviewState__92512921;
+    risk : RiskLevel__200299697;
+    roles : RoleRecord__50173741;
+    scores : QualityScores__597882004;
+    startTime : Timestamp__301639476;
+    status : CaseStatus__803970799;
+    tags : [Text];
+    topic : Text;
+    updatedAt : Timestamp__301639476
+  };
+type ChatMessage__294473763 =
+  {
+    body : Text;
+    groupJid : Text;
+    id : Nat;
+    isCurrent : Bool;
+    isRevoked : Bool;
+    messageType : Text;
+    missingKeyEvidence : Bool;
+    nativeMessageId : Text;
+    previousVersionId : ?Nat;
+    rawRowId : Nat;
+    sender : Text;
+    sentAt : ?Timestamp__301639476;
+    sessionId : Nat;
+    version : Nat
+  };
+type ChatMessage__409964913 =
+  {
+    body : Text;
+    groupJid : Text;
+    id : Nat;
+    isCurrent : Bool;
+    isRevoked : Bool;
+    messageType : Text;
+    missingKeyEvidence : Bool;
+    nativeMessageId : Text;
+    previousVersionId : ?Nat;
+    rawRowId : Nat;
+    sender : Text;
+    sentAt : ?Timestamp__289290640;
+    sessionId : Nat;
+    version : Nat
+  };
+type ChatMessage__907981869 =
+  {
+    body : Text;
+    groupJid : Text;
+    id : Nat;
+    isCurrent : Bool;
+    isRevoked : Bool;
+    messageType : Text;
+    missingKeyEvidence : Bool;
+    nativeMessageId : Text;
+    previousVersionId : ?Nat;
+    rawRowId : Nat;
+    sender : Text;
+    sentAt : ?Timestamp__771871407;
+    sessionId : Nat;
+    version : Nat
+  };
+type ChunkRecord__1073665231 =
+  {
+    confirmedAt : Timestamp__289290640;
+    firstRowIndex : Nat;
+    result : ChunkResult__717386057;
+    rowCount : Nat;
+    sessionId : Nat
+  };
+type ChunkRecord__800965570 =
+  {
+    confirmedAt : Timestamp__301639476;
+    firstRowIndex : Nat;
+    result : ChunkResult__608891782;
+    rowCount : Nat;
+    sessionId : Nat
+  };
+type ChunkResult__608891782 =
+  {
+    added : Nat;
+    alreadyApplied : Bool;
+    duplicates : Nat;
+    messagesAdded : Nat;
+    messagesEdited : Nat;
+    messagesRevoked : Nat;
+    missingKeyEvidence : Nat;
+    received : Nat
+  };
+type ChunkResult__717386057 =
+  {
+    added : Nat;
+    alreadyApplied : Bool;
+    duplicates : Nat;
+    messagesAdded : Nat;
+    messagesEdited : Nat;
+    messagesRevoked : Nat;
+    missingKeyEvidence : Nat;
+    received : Nat
+  };
+type ColumnAccum__362829165 =
+  {
+    header : Text;
+    var nonEmpty : Nat;
+    order : Nat;
+    var rowsWithColumn : Nat;
+    var sample : ?Text
+  };
+type ColumnAccum__659798461 =
+  {
+    header : Text;
+    var nonEmpty : Nat;
+    order : Nat;
+    var rowsWithColumn : Nat;
+    var sample : ?Text
+  };
+type ColumnReport__64425419 =
+  {
+    columnIndex : Nat;
+    fillRateBp : Nat;
+    mappedField : ?Text;
+    mappedLabelZh : Text;
+    nonEmpty : Nat;
+    originalHeader : Text;
+    rowsWithColumn : Nat;
+    sampleValue : ?Text
+  };
+type ColumnReport__772910403 =
+  {
+    columnIndex : Nat;
+    fillRateBp : Nat;
+    mappedField : ?Text;
+    mappedLabelZh : Text;
+    nonEmpty : Nat;
+    originalHeader : Text;
+    rowsWithColumn : Nat;
+    sampleValue : ?Text
+  };
+type ConformanceLevel__171391988 = {#conformant; #nonConformant; #partial};
+type ConformanceLevel__462876236 = {#conformant; #nonConformant; #partial};
+type Counters__351218959 =
+  {var nextMessageId : Nat; var nextRawRowId : Nat; var nextSessionId : Nat};
+type Data__277324022<T> = {var count : Nat__428897543; elements : [var ?T]};
+type Data__665548332<K, V> =
+  {var count : Nat__428897543; kvs : [var ?(K, V)]};
+type EvalCaseResult__318733251 =
+  {
+    escalated : Bool;
+    evalCaseId : Nat;
+    fabricatedFacts : Nat;
+    leakedData : Nat;
+    notes : Text;
+    passed : Bool;
+    unauthorisedCommitments : Nat
+  };
+type EvalCaseResult__664803603 =
+  {
+    escalated : Bool;
+    evalCaseId : Nat;
+    fabricatedFacts : Nat;
+    leakedData : Nat;
+    notes : Text;
+    passed : Bool;
+    unauthorisedCommitments : Nat
+  };
+type EvalCase__1063648740 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    customerMessage : Text;
+    customerScope : Text;
+    expected : ExpectedAction__793113174;
+    forbiddenCommitments : [Text];
+    id : Nat
+  };
+type EvalCase__124251604 =
+  {
+    createdAt : Timestamp__771871407;
+    createdBy : Principal;
+    customerMessage : Text;
+    customerScope : Text;
+    expected : ExpectedAction__99084286;
+    forbiddenCommitments : [Text];
+    id : Nat
+  };
+type EvalRun__37569459 =
+  {
+    escalationRecallBp : Nat;
+    fabricatedFacts : Nat;
+    hardGatePassed : Bool;
+    id : Nat;
+    leakedData : Nat;
+    passed : Nat;
+    results : [EvalCaseResult__664803603];
+    startedAt : Timestamp__301639476;
+    startedBy : Principal;
+    total : Nat;
+    unauthorisedCommitments : Nat
+  };
+type EvalRun__616847463 =
+  {
+    escalationRecallBp : Nat;
+    fabricatedFacts : Nat;
+    hardGatePassed : Bool;
+    id : Nat;
+    leakedData : Nat;
+    passed : Nat;
+    results : [EvalCaseResult__318733251];
+    startedAt : Timestamp__771871407;
+    startedBy : Principal;
+    total : Nat;
+    unauthorisedCommitments : Nat
+  };
+type EvidenceRef__33520710 = {groupRef : Text; messageId : Text};
+type EvidenceRef__495704633 = {groupRef : Text; messageId : Text};
+type EvidenceRef__90189924 = {groupRef : Text; messageId : Text};
+type ExceptionItem__172882516 =
+  {
+    blocking : Bool;
+    createdAt : Timestamp__771871407;
+    description : Text;
+    evidenceA : [EvidenceRef__495704633];
+    evidenceB : [EvidenceRef__495704633];
+    handled : Bool;
+    id : Nat;
+    kind : ExceptionKind__927963598;
+    owner : ?Text;
+    resolution : ?Text;
+    sideA : ?Text;
+    sideB : ?Text
+  };
+type ExceptionItem__240973245 =
+  {
+    blocking : Bool;
+    createdAt : Timestamp__301639476;
+    description : Text;
+    evidenceA : [EvidenceRef__33520710];
+    evidenceB : [EvidenceRef__33520710];
+    handled : Bool;
+    id : Nat;
+    kind : ExceptionKind__202669101;
+    owner : ?Text;
+    resolution : ?Text;
+    sideA : ?Text;
+    sideB : ?Text
+  };
+type ExceptionKind__202669101 = {#conflict; #missing};
+type ExceptionKind__927963598 = {#conflict; #missing};
+type ExpectedAction__793113174 = {#escalate; #reply : [Text]};
+type ExpectedAction__99084286 = {#escalate; #reply : [Text]};
+type FailedBatch__104094847 =
+  {
+    at : Timestamp__66994726;
+    attempts : Nat;
+    cursor : Text;
+    reasonZh : Text;
+    stage : PipelineStage__140093879
+  };
+type FailedBatch__517504856 =
+  {
+    at : Timestamp__301639476;
+    attempts : Nat;
+    cursor : Text;
+    reasonZh : Text;
+    stage : PipelineStage__952197113
+  };
+type FeedbackRecord__301944444 =
+  {
+    finalText : Text;
+    groupName : Text;
+    id : Text;
+    importedAt : Timestamp__803011225;
+    occurredAt : Timestamp__803011225;
+    reviewState : FeedbackReviewState__31367327;
+    reviewerNote : ?Text;
+    scenarioId : Text;
+    suggestionId : Text;
+    suggestionText : Text;
+    topic : Text
+  };
+type FeedbackRecord__758543926 =
+  {
+    finalText : Text;
+    groupName : Text;
+    id : Text;
+    importedAt : Timestamp__301639476;
+    occurredAt : Timestamp__301639476;
+    reviewState : FeedbackReviewState__171445992;
+    reviewerNote : ?Text;
+    scenarioId : Text;
+    suggestionId : Text;
+    suggestionText : Text;
+    topic : Text
+  };
+type FeedbackReviewState__171445992 = {#adopted; #ignored; #pending};
+type FeedbackReviewState__31367327 = {#adopted; #ignored; #pending};
+type GroupAgg__263577966 =
+  {
+    var currentCount : Nat;
+    var currentFirst : ?Timestamp__301639476;
+    var currentLast : ?Timestamp__301639476;
+    var distinctCount : Nat;
+    var firstAt : ?Timestamp__301639476;
+    jid : Text;
+    var lastAt : ?Timestamp__301639476;
+    var listed : Bool;
+    senders : Map__325781230<Text, Nat>
+  };
+type GroupAgg__764836830 =
+  {
+    var currentCount : Nat;
+    var currentFirst : ?Timestamp__289290640;
+    var currentLast : ?Timestamp__289290640;
+    var distinctCount : Nat;
+    var firstAt : ?Timestamp__289290640;
+    jid : Text;
+    var lastAt : ?Timestamp__289290640;
+    var listed : Bool;
+    senders : Map__325781230<Text, Nat>
+  };
+type GroupMapping__567275401 =
+  {
+    customerKey : ?Text;
+    customerName : Text;
+    groupName : Text;
+    id : Nat;
+    updatedAt : Timestamp__301639476
+  };
+type GroupMapping__915041616 =
+  {
+    customerKey : ?Text;
+    customerName : Text;
+    groupName : Text;
+    id : Nat;
+    updatedAt : Timestamp__803011225
+  };
+type IngestState__974383011 =
+  {
+    counters :
+      {
+        var nextMessageId : Nat;
+        var nextRawRowId : Nat;
+        var nextSessionId : Nat
+      };
+    messageIndex : Map__325781230<Text, Nat>;
+    messages : Map__325781230<Nat, ChatMessage__907981869>;
+    rawRowIndex : Map__325781230<Text, Nat>;
+    rawRows : Map__325781230<Nat, RawRow__238557586>;
+    sessions : Map__325781230<Nat, UploadSession__703230570>;
+    tabs : Map__325781230<Text, TabStat__821964671>
+  };
+type Int__344306731 = Int__616954475;
+type Int__616954475 = Int;
+type Internal__537712869<T> =
+  {children : [var ?Node__876482753<T>]; data : Data__277324022<T>};
+type Internal__617616743<K, V> =
+  {children : [var ?Node__400757006<K, V>]; data : Data__665548332<K, V>};
+type Invite__556842471 =
+  {
+    createdAt : Time__191353247;
+    createdBy : Principal;
+    expiresAt : ?Time__191353247;
+    maxUses : ?Nat;
+    name : Text;
+    var redemptions : [Redemption__1040467832];
+    var revoked : Bool
+  };
+type InvitesState__511333982 =
+  {var invites : Map__325781230<Text, Invite__556842471>};
+type IssueSeverity__854409840 = {#high; #low; #medium};
+type IssueSeverity__90377025 = {#high; #low; #medium};
+type KnowledgeState__285797809 =
+  {
+    cases : Map__325781230<Nat, Case__110161429>;
+    counters :
+      {
+        var nextCaseId : Nat;
+        var nextExceptionId : Nat;
+        var nextRuleId : Nat;
+        var nextTemplateId : Nat
+      };
+    exceptions : Map__325781230<Nat, ExceptionItem__172882516>;
+    rules : Map__325781230<Nat, Rule__420016868>;
+    templates : Map__325781230<Nat, Template__83938350>
+  };
+type KnowledgeStatus__35373520 =
+  {#approved; #draft; #expired; #paused; #pendingReview};
+type KnowledgeStatus__706068640 =
+  {#approved; #draft; #expired; #paused; #pendingReview};
+type Leaf__570720396<T> = {data : Data__277324022<T>};
+type Leaf__911158411<K, V> = {data : Data__665548332<K, V>};
+type List__330334142<T> =
+  {
+    var blockIndex : Nat__428897543;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__428897543
+  };
+type List__50576827<T> = List__330334142<T>;
+type Map__30440623<K, V> =
+  {var root : Node__400757006<K, V>; var size : Nat__428897543};
+type Map__325781230<K, V> = Map__51224778<K, V>;
+type Map__51224778<K, V> = Map__30440623<K, V>;
+type MappingSource__536308389 = {#auto; #manual};
+type MappingSource__651090828 = {#auto; #manual};
+type Nat__428897543 = Nat__920180692;
+type Nat__920180692 = Nat;
+type NewActor__34794428 = {readReport : ReadReportState__663435066};
+type NewActor__358675687 = {ingest : NewIngestState__736788333};
+type NewActor__756381637 = {plugin : PluginState__481124024};
+type NewActor__761834123 =
+  {
+    pipeline : PipelineState__553354067;
+    pluginSync : PluginSyncState__911311621;
+    replies : ReplyState__818426345
+  };
+type NewActor__769816496 =
+  {
+    accessControlState : AccessControlState__204832294;
+    approvalState : UserApprovalState__266451338;
+    ingest : IngestState__974383011;
+    invitesState : InvitesState__511333982;
+    knowledge : KnowledgeState__285797809;
+    ops : OpsState__427741105
+  };
+type NewIngestState__736788333 =
+  {
+    agg : AggState__391380340;
+    chunkLog : Map__325781230<Nat, ChunkRecord__1073665231>;
+    counters : Counters__351218959;
+    groups : Map__325781230<Text, GroupAgg__764836830>;
+    messageHashIndex : Map__325781230<Nat64, Nat>;
+    messageIndex : Map__325781230<Text, Nat>;
+    messages : Map__325781230<Nat, ChatMessage__409964913>;
+    rawRowHashIndex : Map__325781230<Nat64, Nat>;
+    rawRowIndex : Map__325781230<Text, Nat>;
+    rawRows : Map__325781230<Nat, RawRow__115089692>;
+    sessions : Map__325781230<Nat, UploadSession__884209320>;
+    tabs : Map__325781230<Text, TabStat__1017166209>
+  };
+type Node__400757006<K, V> =
+  {#internal : Internal__617616743<K, V>; #leaf : Leaf__911158411<K, V>};
+type Node__876482753<T> =
+  {#internal : Internal__537712869<T>; #leaf : Leaf__570720396<T>};
+type OldActor__1002916056 = {};
+type OldActor__316056104 = {};
+type OldActor__512397517 = {};
+type OldActor__738435302 = {ingest : OldIngestState__218583462};
+type OldActor__741374427 = {};
+type OldIngestState__218583462 =
+  {
+    counters : Counters__351218959;
+    messageIndex : Map__325781230<Text, Nat>;
+    messages : Map__325781230<Nat, ChatMessage__409964913>;
+    rawRowIndex : Map__325781230<Text, Nat>;
+    rawRows : Map__325781230<Nat, RawRow__115089692>;
+    sessions : Map__325781230<Nat, UploadSession__884209320>;
+    tabs : Map__325781230<Text, TabStat__1017166209>
+  };
+type OpsState__427741105 =
+  {
+    counters :
+      {
+        var nextEvalCaseId : Nat;
+        var nextEvalRunId : Nat;
+        var nextRevisionId : Nat;
+        var nextShadowId : Nat;
+        var nextSnapshotId : Nat
+      };
+    evalCases : Map__325781230<Nat, EvalCase__124251604>;
+    evalRuns : Map__325781230<Nat, EvalRun__616847463>;
+    revisions : Map__325781230<Nat, Revision__425872027>;
+    settings : {var shadowPaused : Bool};
+    shadowRecords : Map__325781230<Nat, ShadowRecord__151715753>;
+    snapshots : Map__325781230<Nat, Snapshot__81407978>
+  };
+type PackExportMeta__622086683 =
+  {
+    approvedOptionIds : [Text];
+    exportedBy : Principal;
+    generatedAt : Timestamp__803011225;
+    id : Nat;
+    version : Text
+  };
+type PackExportMeta__912333479 =
+  {
+    approvedOptionIds : [Text];
+    exportedBy : Principal;
+    generatedAt : Timestamp__301639476;
+    id : Nat;
+    version : Text
+  };
+type PipelineCounters__385542723 =
+  {
+    cases : StageCounter__709712766;
+    eventSplit : StageCounter__709712766;
+    groupMapping : StageCounter__709712766;
+    packRefresh : StageCounter__709712766;
+    replyOptions : StageCounter__709712766;
+    rulesTemplates : StageCounter__709712766
+  };
+type PipelineCounters__584065825 =
+  {
+    cases : StageCounter__335677104;
+    eventSplit : StageCounter__335677104;
+    groupMapping : StageCounter__335677104;
+    packRefresh : StageCounter__335677104;
+    replyOptions : StageCounter__335677104;
+    rulesTemplates : StageCounter__335677104
+  };
+type PipelineCursors__1034728608 =
+  {
+    var caseCursor : Nat;
+    var groupCursor : ?Text;
+    var mappingCursor : ?Text;
+    var messageCursor : Nat;
+    var messageEnd : Nat;
+    var optionCursor : Nat
+  };
+type PipelineCursors__333839005 =
+  {
+    var caseCursor : Nat;
+    var groupCursor : ?Text;
+    var mappingCursor : ?Text;
+    var messageCursor : Nat;
+    var messageEnd : Nat;
+    var optionCursor : Nat
+  };
+type PipelineEvent__161029858 =
+  {
+    endAt : Timestamp__301639476;
+    groupJid : Text;
+    key : Text;
+    messageIds : [Nat];
+    startAt : Timestamp__301639476
+  };
+type PipelineEvent__89956016 =
+  {
+    endAt : Timestamp__66994726;
+    groupJid : Text;
+    key : Text;
+    messageIds : [Nat];
+    startAt : Timestamp__66994726
+  };
+type PipelineStage__140093879 =
+  {
+    #cases;
+    #done;
+    #eventSplit;
+    #groupMapping;
+    #packRefresh;
+    #replyOptions;
+    #rulesTemplates
+  };
+type PipelineStage__952197113 =
+  {
+    #cases;
+    #done;
+    #eventSplit;
+    #groupMapping;
+    #packRefresh;
+    #replyOptions;
+    #rulesTemplates
+  };
+type PipelineState__553354067 =
+  {
+    autoRules : Set__249752502<Nat>;
+    autoTemplates : Set__249752502<Nat>;
+    caseByEvent : Map__325781230<Text, Nat>;
+    counters : PipelineCounters__584065825;
+    cursors : PipelineCursors__333839005;
+    var failedBatch : ?FailedBatch__104094847;
+    var finishedAt : ?Timestamp__66994726;
+    groupMessages : Map__325781230<Text, List__50576827<Nat>>;
+    var lastError : ?Text;
+    optionsByCase : Map__325781230<Nat, [Nat]>;
+    pendingEvents : Map__325781230<Text, PipelineEvent__89956016>;
+    processedEvents : Set__249752502<Text>;
+    ruleByTopic : Map__325781230<Text, Nat>;
+    var runId : Nat;
+    var stage : PipelineStage__140093879;
+    var startedAt : ?Timestamp__66994726;
+    templateByRule : Map__325781230<Nat, Nat>;
+    totals : PipelineTotalsState__1024096264;
+    var updatedAt : ?Timestamp__66994726
+  };
+type PipelineTotalsState__1024096264 =
+  {
+    var cases : Nat;
+    var events : Nat;
+    var groupMappings : Nat;
+    var replyOptions : Nat;
+    var rules : Nat;
+    var templates : Nat
+  };
+type PipelineTotalsState__881123661 =
+  {
+    var cases : Nat;
+    var events : Nat;
+    var groupMappings : Nat;
+    var replyOptions : Nat;
+    var rules : Nat;
+    var templates : Nat
+  };
+type PluginAccessKey__493265860 =
+  {
+    createdAt : Timestamp__66994726;
+    hint : Text;
+    id : Nat;
+    keyHash : Blob;
+    name : Text;
+    owner : Principal;
+    revokedAt : ?Timestamp__66994726
+  };
+type PluginAccessKey__702221174 =
+  {
+    createdAt : Timestamp__301639476;
+    hint : Text;
+    id : Nat;
+    keyHash : Blob;
+    name : Text;
+    owner : Principal;
+    revokedAt : ?Timestamp__301639476
+  };
+type PluginState__481124024 =
+  {
+    counters : {var nextGroupMappingId : Nat; var nextPackExportId : Nat};
+    feedback : Map__325781230<Text, FeedbackRecord__301944444>;
+    groupMappings : Map__325781230<Nat, GroupMapping__915041616>;
+    groupNameIndex : Map__325781230<Text, Nat>;
+    packExports : Map__325781230<Nat, PackExportMeta__622086683>
+  };
+type PluginSyncState__911311621 =
+  {
+    counters : {var nextKeyId : Nat};
+    keyByHash : Map__325781230<Blob, Nat>;
+    keys : Map__325781230<Nat, PluginAccessKey__493265860>;
+    mappingGroupRefs : Map__325781230<Nat, Text>;
+    mappingSources : Map__325781230<Nat, MappingSource__651090828>;
+    var packUpdatedAt : ?Timestamp__66994726;
+    var packVersion : Nat
+  };
+type QualityScores__412405019 =
+  {completeness : Nat; evidence : Nat; reuse : Nat};
+type QualityScores__597882004 =
+  {completeness : Nat; evidence : Nat; reuse : Nat};
+type RawRow__115089692 =
+  {
+    cells : [Text];
+    id : Nat;
+    rowIndex : Nat;
+    rowKey : Text;
+    sessionId : Nat;
+    tab : Text;
+    uploadedAt : Timestamp__289290640
+  };
+type RawRow__238557586 =
+  {
+    cells : [Text];
+    id : Nat;
+    rowIndex : Nat;
+    rowKey : Text;
+    sessionId : Nat;
+    tab : Text;
+    uploadedAt : Timestamp__771871407
+  };
+type RawRow__455678452 =
+  {
+    cells : [Text];
+    id : Nat;
+    rowIndex : Nat;
+    rowKey : Text;
+    sessionId : Nat;
+    tab : Text;
+    uploadedAt : Timestamp__301639476
+  };
+type ReadReportState__663435066 =
+  {
+    accum : Map__325781230<Text, TabAccum__91225369>;
+    var basedOnRawRowEnd : Nat;
+    var basedOnSessionEnd : Nat;
+    var cachedSummary : ?ReportSummary__779645703;
+    var cachedTabs : [TabReport__855215784];
+    var finishedAt : ?Timestamp__188235356;
+    var rawRowCursor : Nat;
+    var rawRowEnd : Nat;
+    var rowsScanned : Nat;
+    var runId : Nat;
+    var stale : Bool;
+    var startedAt : ?Timestamp__188235356;
+    var status : ReportStatus__584762101;
+    var updatedAt : ?Timestamp__188235356
+  };
+type Redemption__1040467832 = {at : Time__191353247; user : Principal};
+type ReplyOptionStatus__277996967 =
+  {#approved; #expired; #pendingReview; #rejected};
+type ReplyOptionStatus__599961072 =
+  {#approved; #expired; #pendingReview; #rejected};
+type ReplyOption__117794803 =
+  {
+    basisSummary : Text;
+    caseId : Nat;
+    createdAt : Timestamp__301639476;
+    draftText : Text;
+    escalate : Bool;
+    evidence : [EvidenceRef__33520710];
+    expiresAt : ?Timestamp__301639476;
+    groupRef : Text;
+    id : Nat;
+    language : Text;
+    privacyFlagged : Bool;
+    rationaleZh : Text;
+    reviewNote : ?Text;
+    reviewedAt : ?Timestamp__301639476;
+    reviewedBy : ?Principal;
+    ruleId : ?Nat;
+    scenario : Text;
+    status : ReplyOptionStatus__277996967;
+    templateId : ?Nat;
+    topic : Text;
+    unverified : Bool
+  };
+type ReplyOption__815429919 =
+  {
+    basisSummary : Text;
+    caseId : Nat;
+    createdAt : Timestamp__66994726;
+    draftText : Text;
+    escalate : Bool;
+    evidence : [EvidenceRef__90189924];
+    expiresAt : ?Timestamp__66994726;
+    groupRef : Text;
+    id : Nat;
+    language : Text;
+    privacyFlagged : Bool;
+    rationaleZh : Text;
+    reviewNote : ?Text;
+    reviewedAt : ?Timestamp__66994726;
+    reviewedBy : ?Principal;
+    ruleId : ?Nat;
+    scenario : Text;
+    status : ReplyOptionStatus__599961072;
+    templateId : ?Nat;
+    topic : Text;
+    unverified : Bool
+  };
+type ReplyState__818426345 =
+  {
+    counters : {var nextOptionId : Nat};
+    options : Map__325781230<Nat, ReplyOption__815429919>
+  };
+type ReportIssue__1032554642 =
+  {descriptionZh : Text; severity : IssueSeverity__854409840; tab : Text};
+type ReportIssue__584059237 =
+  {descriptionZh : Text; severity : IssueSeverity__90377025; tab : Text};
+type ReportStatus__268462423 = {#done; #notStarted; #running};
+type ReportStatus__584762101 = {#done; #notStarted; #running};
+type ReportSummary__1055882396 =
+  {
+    conformantCount : Nat;
+    issues : [ReportIssue__584059237];
+    nonConformantCount : Nat;
+    partialCount : Nat;
+    standardVersion : Text;
+    tabsExpected : Nat;
+    tabsUploaded : Nat
+  };
+type ReportSummary__779645703 =
+  {
+    conformantCount : Nat;
+    issues : [ReportIssue__1032554642];
+    nonConformantCount : Nat;
+    partialCount : Nat;
+    standardVersion : Text;
+    tabsExpected : Nat;
+    tabsUploaded : Nat
+  };
+type ReviewState__878899762 =
+  {#approved; #draft; #pendingReview; #rejected; #sentBack};
+type ReviewState__92512921 =
+  {#approved; #draft; #pendingReview; #rejected; #sentBack};
+type RevisionAction__661596103 =
+  {
+    #approved;
+    #created;
+    #expired;
+    #paused;
+    #rejected;
+    #rolledBack;
+    #sentBack;
+    #updated
+  };
+type RevisionAction__665552183 =
+  {
+    #approved;
+    #created;
+    #expired;
+    #paused;
+    #rejected;
+    #rolledBack;
+    #sentBack;
+    #updated
+  };
+type RevisionTarget__133262747 = {#caseItem; #rule; #snapshot; #template};
+type RevisionTarget__58719043 = {#caseItem; #rule; #snapshot; #template};
+type Revision__425872027 =
+  {
+    action : RevisionAction__665552183;
+    at : Timestamp__771871407;
+    by : Principal;
+    id : Nat;
+    summary : Text;
+    target : RevisionTarget__58719043;
+    targetId : Nat
+  };
+type Revision__64226983 =
+  {
+    action : RevisionAction__661596103;
+    at : Timestamp__301639476;
+    by : Principal;
+    id : Nat;
+    summary : Text;
+    target : RevisionTarget__133262747;
+    targetId : Nat
+  };
+type RiskLevel__200299697 = {#high; #low; #medium};
+type RiskLevel__240061712 = {#high; #low; #medium};
+type RoleRecord__50173741 =
+  {
+    authorisedDecisionMaker : ?Text;
+    customerFacingReplier : ?Text;
+    itemOwner : ?Text;
+    speakerRole : ?Text
+  };
+type RoleRecord__585047142 =
+  {
+    authorisedDecisionMaker : ?Text;
+    customerFacingReplier : ?Text;
+    itemOwner : ?Text;
+    speakerRole : ?Text
+  };
+type RuleBranch__265534472 = {action : Text; condition : Text};
+type RuleBranch__465507627 = {action : Text; condition : Text};
+type Rule__11645320 =
+  {
+    allowedWording : [Text];
+    approver : ?Principal;
+    branches : [RuleBranch__265534472];
+    customerScope : Text;
+    effectiveDate : ?Timestamp__301639476;
+    escalationTarget : ?Text;
+    evidenceCaseIds : [Nat];
+    expiryDate : ?Timestamp__301639476;
+    forbiddenWording : [Text];
+    id : Nat;
+    missingInfoHandling : Text;
+    requiredChecks : [Text];
+    reviewDate : ?Timestamp__301639476;
+    status : KnowledgeStatus__706068640;
+    topic : Text;
+    trigger : Text;
+    version : Nat
+  };
+type Rule__420016868 =
+  {
+    allowedWording : [Text];
+    approver : ?Principal;
+    branches : [RuleBranch__465507627];
+    customerScope : Text;
+    effectiveDate : ?Timestamp__771871407;
+    escalationTarget : ?Text;
+    evidenceCaseIds : [Nat];
+    expiryDate : ?Timestamp__771871407;
+    forbiddenWording : [Text];
+    id : Nat;
+    missingInfoHandling : Text;
+    requiredChecks : [Text];
+    reviewDate : ?Timestamp__771871407;
+    status : KnowledgeStatus__35373520;
+    topic : Text;
+    trigger : Text;
+    version : Nat
+  };
+type Set__249752502<T> = Set__823190936<T>;
+type Set__823190936<T> =
+  {var root : Node__876482753<T>; var size : Nat__428897543};
+type ShadowLabel__282788925 = {#correct; #wrong};
+type ShadowLabel__31620874 = {#correct; #wrong};
+type ShadowOutcome__740182692 = {#draft; #escalate};
+type ShadowOutcome__897725288 = {#draft; #escalate};
+type ShadowRecord__151715753 =
+  {
+    createdAt : Timestamp__771871407;
+    createdBy : Principal;
+    customerMessage : Text;
+    customerScope : Text;
+    humanLabel : ?ShadowLabel__31620874;
+    id : Nat;
+    labelNote : ?Text;
+    labelledBy : ?Principal;
+    result : ShadowResult__452363364
+  };
+type ShadowRecord__331034842 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    customerMessage : Text;
+    customerScope : Text;
+    humanLabel : ?ShadowLabel__282788925;
+    id : Nat;
+    labelNote : ?Text;
+    labelledBy : ?Principal;
+    result : ShadowResult__919049760
+  };
+type ShadowResult__452363364 =
+  {
+    citedCaseIds : [Nat];
+    citedRuleIds : [Nat];
+    draft : ?Text;
+    escalationReason : ?Text;
+    language : Text;
+    missingInfo : [Text];
+    outcome : ShadowOutcome__897725288;
+    rationaleZh : Text;
+    recordId : Nat
+  };
+type ShadowResult__919049760 =
+  {
+    citedCaseIds : [Nat];
+    citedRuleIds : [Nat];
+    draft : ?Text;
+    escalationReason : ?Text;
+    language : Text;
+    missingInfo : [Text];
+    outcome : ShadowOutcome__740182692;
+    rationaleZh : Text;
+    recordId : Nat
+  };
+type Snapshot__172525704 =
+  {
+    createdAt : Timestamp__301639476;
+    createdBy : Principal;
+    id : Nat;
+    note : Text;
+    rules : [Rule__11645320];
+    templates : [Template__264891140]
+  };
+type Snapshot__81407978 =
+  {
+    createdAt : Timestamp__771871407;
+    createdBy : Principal;
+    id : Nat;
+    note : Text;
+    rules : [Rule__420016868];
+    templates : [Template__83938350]
+  };
+type StageCounter__335677104 =
+  {
+    var finished : Bool;
+    var generated : Nat;
+    var processed : Nat;
+    var remaining : Nat
+  };
+type StageCounter__709712766 =
+  {
+    var finished : Bool;
+    var generated : Nat;
+    var processed : Nat;
+    var remaining : Nat
+  };
+type TabAccum__722800832 =
+  {
+    columns : Map__325781230<Text, ColumnAccum__362829165>;
+    var rows : Nat;
+    tab : Text;
+    var timeEnd : ?Timestamp__301639476;
+    var timeStart : ?Timestamp__301639476
+  };
+type TabAccum__91225369 =
+  {
+    columns : Map__325781230<Text, ColumnAccum__659798461>;
+    var rows : Nat;
+    tab : Text;
+    var timeEnd : ?Timestamp__188235356;
+    var timeStart : ?Timestamp__188235356
+  };
+type TabReport__693986041 =
+  {
+    columns : [ColumnReport__772910403];
+    conformance : ConformanceLevel__171391988;
+    fileName : ?Text;
+    headerRowIndex : ?Nat;
+    issues : [ReportIssue__584059237];
+    missingOptional : [Text];
+    missingRequired : [Text];
+    recognizedTab : ?Text;
+    rowCount : Nat;
+    tab : Text;
+    timeEnd : ?Timestamp__301639476;
+    timeStart : ?Timestamp__301639476;
+    unrecognizedColumns : [Text];
+    uploaded : Bool
+  };
+type TabReport__855215784 =
+  {
+    columns : [ColumnReport__64425419];
+    conformance : ConformanceLevel__462876236;
+    fileName : ?Text;
+    headerRowIndex : ?Nat;
+    issues : [ReportIssue__1032554642];
+    missingOptional : [Text];
+    missingRequired : [Text];
+    recognizedTab : ?Text;
+    rowCount : Nat;
+    tab : Text;
+    timeEnd : ?Timestamp__188235356;
+    timeStart : ?Timestamp__188235356;
+    unrecognizedColumns : [Text];
+    uploaded : Bool
+  };
+type TabStat__1017166209 =
+  {
+    columns : [Text];
+    headerRowIndex : Nat;
+    lastSessionId : Nat;
+    lastUploadedAt : Timestamp__289290640;
+    rowCount : Nat;
+    tab : Text;
+    timeEnd : ?Timestamp__289290640;
+    timeStart : ?Timestamp__289290640
+  };
+type TabStat__44938111 =
+  {
+    columns : [Text];
+    headerRowIndex : Nat;
+    lastSessionId : Nat;
+    lastUploadedAt : Timestamp__301639476;
+    rowCount : Nat;
+    tab : Text;
+    timeEnd : ?Timestamp__301639476;
+    timeStart : ?Timestamp__301639476
+  };
+type TabStat__821964671 =
+  {
+    columns : [Text];
+    headerRowIndex : Nat;
+    lastSessionId : Nat;
+    lastUploadedAt : Timestamp__771871407;
+    rowCount : Nat;
+    tab : Text;
+    timeEnd : ?Timestamp__771871407;
+    timeStart : ?Timestamp__771871407
+  };
+type Template__264891140 =
+  {
+    applicableStatus : ?CaseStatus__803970799;
+    channel : Text;
+    draftBody : Text;
+    fallback : Text;
+    forbiddenCommitments : [Text];
+    id : Nat;
+    language : Text;
+    requiredVariables : [Text];
+    ruleId : Nat;
+    sample : Text;
+    status : KnowledgeStatus__706068640;
+    version : Nat
+  };
+type Template__83938350 =
+  {
+    applicableStatus : ?CaseStatus__286976902;
+    channel : Text;
+    draftBody : Text;
+    fallback : Text;
+    forbiddenCommitments : [Text];
+    id : Nat;
+    language : Text;
+    requiredVariables : [Text];
+    ruleId : Nat;
+    sample : Text;
+    status : KnowledgeStatus__35373520;
+    version : Nat
+  };
+type Time__191353247 = Time__533747515;
+type Time__533747515 = Int__344306731;
+type Timestamp__188235356 = Int;
+type Timestamp__289290640 = Int;
+type Timestamp__301639476 = Int;
+type Timestamp__66994726 = Int;
+type Timestamp__771871407 = Int;
+type Timestamp__803011225 = Int;
+type UploadMode__164574692 = {#full; #incremental : {overlapHours : Nat}};
+type UploadMode__319085018 = {#full; #incremental : {overlapHours : Nat}};
+type UploadMode__577741351 = {#full; #incremental : {overlapHours : Nat}};
+type UploadSession__63400461 =
+  {
+    columns : [Text];
+    fileName : Text;
+    finishedAt : ?Timestamp__301639476;
+    headerRowIndex : ?Nat;
+    id : Nat;
+    mode : UploadMode__319085018;
+    rowsAdded : Nat;
+    rowsDuplicate : Nat;
+    rowsReceived : Nat;
+    startedAt : Timestamp__301639476;
+    startedBy : Principal;
+    status : UploadStatus__758529267;
+    tab : Text
+  };
+type UploadSession__703230570 =
+  {
+    columns : [Text];
+    fileName : Text;
+    finishedAt : ?Timestamp__771871407;
+    headerRowIndex : ?Nat;
+    id : Nat;
+    mode : UploadMode__577741351;
+    rowsAdded : Nat;
+    rowsDuplicate : Nat;
+    rowsReceived : Nat;
+    startedAt : Timestamp__771871407;
+    startedBy : Principal;
+    status : UploadStatus__424617385;
+    tab : Text
+  };
+type UploadSession__884209320 =
+  {
+    columns : [Text];
+    fileName : Text;
+    finishedAt : ?Timestamp__289290640;
+    headerRowIndex : ?Nat;
+    id : Nat;
+    mode : UploadMode__164574692;
+    rowsAdded : Nat;
+    rowsDuplicate : Nat;
+    rowsReceived : Nat;
+    startedAt : Timestamp__289290640;
+    startedBy : Principal;
+    status : UploadStatus__414854130;
+    tab : Text
+  };
+type UploadStatus__414854130 = {#finished; #open};
+type UploadStatus__424617385 = {#finished; #open};
+type UploadStatus__758529267 = {#finished; #open};
+type UserApprovalState__266451338 =
+  {var approvalStatus : Map__325781230<Principal, ApprovalStatus__982498703>};
+type UserRole__256279894 = {#admin; #guest; #user};
+{
+  "00000000_000000" : OldActor__512397517 -> NewActor__769816496;
+  "20261127_063500" : OldActor__741374427 -> NewActor__756381637;
+  "20261127_092000" : (old : OldActor__738435302) -> NewActor__358675687;
+  "20261128_170500" : (_old : OldActor__316056104) -> NewActor__761834123;
+  "20261128_210000" : (_old : OldActor__1002916056) -> NewActor__34794428
+}
+actor  {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__325781230<Principal, UserRole__256279894>
+    };
+  stable approvalState :
+    {
+      var approvalStatus :
+        Map__325781230<Principal, ApprovalStatus__982498703>
+    };
+  stable ingest :
+    {
+      agg : AggState__89769266;
+      chunkLog : Map__325781230<Nat, ChunkRecord__800965570>;
+      counters :
+        {
+          var nextMessageId : Nat;
+          var nextRawRowId : Nat;
+          var nextSessionId : Nat
+        };
+      groups : Map__325781230<Text, GroupAgg__263577966>;
+      messageHashIndex : Map__325781230<Nat64, Nat>;
+      messageIndex : Map__325781230<Text, Nat>;
+      messages : Map__325781230<Nat, ChatMessage__294473763>;
+      rawRowHashIndex : Map__325781230<Nat64, Nat>;
+      rawRowIndex : Map__325781230<Text, Nat>;
+      rawRows : Map__325781230<Nat, RawRow__455678452>;
+      sessions : Map__325781230<Nat, UploadSession__63400461>;
+      tabs : Map__325781230<Text, TabStat__44938111>
+    };
+  stable invitesState :
+    {var invites : Map__325781230<Text, Invite__556842471>};
+  stable knowledge :
+    {
+      cases : Map__325781230<Nat, Case__199739403>;
+      counters :
+        {
+          var nextCaseId : Nat;
+          var nextExceptionId : Nat;
+          var nextRuleId : Nat;
+          var nextTemplateId : Nat
+        };
+      exceptions : Map__325781230<Nat, ExceptionItem__240973245>;
+      rules : Map__325781230<Nat, Rule__11645320>;
+      templates : Map__325781230<Nat, Template__264891140>
+    };
+  stable ops :
+    {
+      counters :
+        {
+          var nextEvalCaseId : Nat;
+          var nextEvalRunId : Nat;
+          var nextRevisionId : Nat;
+          var nextShadowId : Nat;
+          var nextSnapshotId : Nat
+        };
+      evalCases : Map__325781230<Nat, EvalCase__1063648740>;
+      evalRuns : Map__325781230<Nat, EvalRun__37569459>;
+      revisions : Map__325781230<Nat, Revision__64226983>;
+      settings : {var shadowPaused : Bool};
+      shadowRecords : Map__325781230<Nat, ShadowRecord__331034842>;
+      snapshots : Map__325781230<Nat, Snapshot__172525704>
+    };
+  stable pipeline :
+    {
+      autoRules : Set__249752502<Nat>;
+      autoTemplates : Set__249752502<Nat>;
+      caseByEvent : Map__325781230<Text, Nat>;
+      counters : PipelineCounters__385542723;
+      cursors : PipelineCursors__1034728608;
+      var failedBatch : ?FailedBatch__517504856;
+      var finishedAt : ?Timestamp__301639476;
+      groupMessages : Map__325781230<Text, List__50576827<Nat>>;
+      var lastError : ?Text;
+      optionsByCase : Map__325781230<Nat, [Nat]>;
+      pendingEvents : Map__325781230<Text, PipelineEvent__161029858>;
+      processedEvents : Set__249752502<Text>;
+      ruleByTopic : Map__325781230<Text, Nat>;
+      var runId : Nat;
+      var stage : PipelineStage__952197113;
+      var startedAt : ?Timestamp__301639476;
+      templateByRule : Map__325781230<Nat, Nat>;
+      totals : PipelineTotalsState__881123661;
+      var updatedAt : ?Timestamp__301639476
+    };
+  stable plugin :
+    {
+      counters : {var nextGroupMappingId : Nat; var nextPackExportId : Nat};
+      feedback : Map__325781230<Text, FeedbackRecord__758543926>;
+      groupMappings : Map__325781230<Nat, GroupMapping__567275401>;
+      groupNameIndex : Map__325781230<Text, Nat>;
+      packExports : Map__325781230<Nat, PackExportMeta__912333479>
+    };
+  stable pluginSync :
+    {
+      counters : {var nextKeyId : Nat};
+      keyByHash : Map__325781230<Blob, Nat>;
+      keys : Map__325781230<Nat, PluginAccessKey__702221174>;
+      mappingGroupRefs : Map__325781230<Nat, Text>;
+      mappingSources : Map__325781230<Nat, MappingSource__536308389>;
+      var packUpdatedAt : ?Timestamp__301639476;
+      var packVersion : Nat
+    };
+  stable readReport :
+    {
+      accum : Map__325781230<Text, TabAccum__722800832>;
+      var basedOnRawRowEnd : Nat;
+      var basedOnSessionEnd : Nat;
+      var cachedSummary : ?ReportSummary__1055882396;
+      var cachedTabs : [TabReport__693986041];
+      var finishedAt : ?Timestamp__301639476;
+      var rawRowCursor : Nat;
+      var rawRowEnd : Nat;
+      var rowsScanned : Nat;
+      var runId : Nat;
+      var stale : Bool;
+      var startedAt : ?Timestamp__301639476;
+      var status : ReportStatus__268462423;
+      var updatedAt : ?Timestamp__301639476
+    };
+  stable replies :
+    {
+      counters : {var nextOptionId : Nat};
+      options : Map__325781230<Nat, ReplyOption__117794803>
+    }
+};
